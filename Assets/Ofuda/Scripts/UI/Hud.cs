@@ -1,0 +1,243 @@
+using System.Text;
+using Ofuda.Combat;
+using Ofuda.Core;
+using Ofuda.Enemies;
+using Ofuda.Player;
+using Ofuda.Stages;
+using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+namespace Ofuda.UI
+{
+    /// <summary>
+    /// Nine Sols sized HUD (prototype hud.ts): a thin top-left cluster (ink wash, brush health
+    /// bar with a trailing loss line, gourds, talisman slips, talisman names, souls), the mode
+    /// label and controls legend top right, the low-health vignette, the
+    /// boss bar, and the bag / result / ending screens. Reads <c>World.Player</c>,
+    /// <c>World.Combat.HurtPulse</c> and whichever of <c>CampaignDirector.Instance</c> /
+    /// <c>DuelDirector.Instance</c> exists. Every picture is an Image in the prefab; this only sets
+    /// fill amounts, colours, visibility and the positions of pooled copies. Runs on real time.
+    /// </summary>
+    public class Hud : MonoBehaviour, IRealTick
+    {
+        [Header("Player cluster (top left)")]
+        [Tooltip("Parent of the cluster; hidden while there is no player.")]
+        public GameObject cluster;
+        public Image wash;
+        [Tooltip("Wash height with the souls line (stage) and without it (duel).")]
+        public float washHeightStage = 240f, washHeightDuel = 190f;
+        [Tooltip("Image Type Filled, Horizontal. Tinted dark.")]
+        public Image hpBack;
+        [Tooltip("Image Type Filled, Horizontal. Follows the health down slowly.")]
+        public Image hpTrail;
+        [Tooltip("Image Type Filled, Horizontal.")]
+        public Image hpFill;
+        public Color hpColor = UiUtil.Hex(0xf3ece2), hpLowColor = UiUtil.Hex(0xff9a9a), trailColor = UiUtil.Hex(0x8a1c26);
+        [Range(0, 1)] public float lowHpFraction = 0.3f;
+        public float trailSpeed = 2.5f;
+
+        [Tooltip("Hidden template; one copy per potion slot.")]
+        public Image gourdTemplate;
+        public Sprite gourdFull, gourdEmpty;
+        public Vector2 gourdStep = new(32, 0);
+
+        [Tooltip("Hidden template; one paper slip per talisman.")]
+        public Image talismanTemplate;
+        public Sprite talismanFull, talismanEmpty;
+        public Vector2 talismanStep = new(30, 0);
+        [Tooltip("Every other slip sits this much lower (fanned).")]
+        public float talismanFan = 3f;
+
+        public TMP_Text slots, souls;
+
+        [Header("Top right")]
+        public TMP_Text modeLabel;
+        public TMP_Text legend;
+        [Tooltip("Stage mode: the legend shows this long, fading over the last legendFade seconds. Always on in the duel.")]
+        public float legendTime = 14f, legendFade = 3f;
+
+        [Header("Centre")]
+        [Tooltip("hud_vignette: low-health pulse and the hurt flash.")]
+        public Image vignette;
+        [Tooltip("The prototype tints its vignette red, but its picture is black, so it shows as a dark edge. Black matches that; red gives a red edge.")]
+        public Color vignetteColor = Color.black;
+
+        [Header("Screens")]
+        public BossBar bossBar;
+        public BagScreen bag;
+        public ResultScreen result;
+        public EndingScreen ending;
+
+        [Header("Debug (F1, shared with the hitbox view)")]
+        public TMP_Text debugText;
+
+        UiPool<Image> gourds, talismans;
+        Vector2 gourd0, tal0;
+        float trail = -1, legendT;
+        bool showLegend = true;
+        readonly StringBuilder sb = new();
+
+        public int TickOrder => Ofuda.Core.TickOrder.Camera + 60;
+
+        void Awake() => Init();
+
+        void Init()
+        {
+            if (gourds != null) return;
+            gourds = new UiPool<Image>(gourdTemplate);
+            talismans = new UiPool<Image>(talismanTemplate);
+            if (gourdTemplate) gourd0 = gourdTemplate.rectTransform.anchoredPosition;
+            if (talismanTemplate) tal0 = talismanTemplate.rectTransform.anchoredPosition;
+            if (bag) bag.Hide();
+            if (result) result.Hide();
+            if (ending) ending.Hide();
+            if (bossBar) bossBar.Hide();
+        }
+
+        void OnEnable() => GameLoop.Register(this);
+        void OnDisable() => GameLoop.Unregister(this);
+
+        public void RealTick(float dt)
+        {
+            Init();
+            var camp = CampaignDirector.Instance;
+            var duel = camp ? null : DuelDirector.Instance;
+            bool stage = camp;
+            var p = World.Player;
+            UiUtil.Show(cluster, p);
+            if (!p) return;
+
+            HandleKeys(camp, p);
+
+            // legend: fades out in the stage mode, stays in the duel; Tab toggles it in the duel
+            legendT += dt;
+            if (legend)
+            {
+                bool on = showLegend && (legendT < legendTime || !stage);
+                UiUtil.Show(legend, on);
+                UiUtil.Alpha(legend, legendT > legendTime - legendFade && stage ? Mathf.Max(0, legendTime - legendT) / legendFade : 1f);
+            }
+
+            DrawCluster(p, stage, camp);
+
+            string label = stage ? camp.Label : duel ? duel.Label : "";
+            UiUtil.Text(modeLabel, label + (CombatDirector.ShowHitboxes ? "  [디버그]" : ""));
+
+            // low-health pulse and hurt flash
+            if (vignette)
+            {
+                float low = p.Hp < p.MaxHp * lowHpFraction ? 0.35f + Mathf.Sin(GameClock.Real * 5) * 0.1f : 0f;
+                float pulse = World.Combat ? World.Combat.HurtPulse : 0f;
+                UiUtil.Tint(vignette, vignetteColor, Mathf.Max(low, pulse * 0.75f));
+            }
+
+            if (bossBar) bossBar.Tick(stage ? camp.BossForBar : DuelBoss());
+
+            // result / ending
+            var over = stage ? camp.Over : null;
+            if (over != null)
+            {
+                bool end = over.ending && ending;
+                var show = end ? (ResultScreen)ending : result;
+                var other = end ? result : (ResultScreen)ending;
+                if (show) show.Show(over.title, over.lines, over.hasNext);
+                if (other) other.Hide();
+            }
+            else { if (result) result.Hide(); if (ending) ending.Hide(); }
+
+            if (bag) { if (stage && camp.Bag != null) bag.Tick(camp); else bag.Hide(); }
+
+            DrawDebug(p);
+        }
+
+        void HandleKeys(CampaignDirector camp, PlayerController p)
+        {
+            if (!camp)
+            {
+                // duel: Tab shows or hides the legend (Esc to title is the duel director's)
+                if (GameInput.DebugKeyDown(Key.Tab)) showLegend = !showLegend;
+                return;
+            }
+            float now = GameClock.Now;
+            if (GameInput.Take(Act.Bag, now))
+            {
+                if (camp.Bag != null) { camp.CloseBag(); GameInput.ClearPresses(); }
+                else if (camp.Over == null && !p.Dead && !(World.Combat && World.Combat.Exec)) camp.OpenBag(null);
+                return;
+            }
+            if (camp.Bag != null) { if (bag) bag.HandleInput(camp); return; }
+            if (camp.Over != null && camp.Over.hasNext && GameInput.Take(Act.Confirm, now, 0.5f)) camp.Continue();
+        }
+
+        void DrawCluster(PlayerController p, bool stage, CampaignDirector camp)
+        {
+            if (wash)
+            {
+                var rt = wash.rectTransform;
+                rt.sizeDelta = new Vector2(rt.sizeDelta.x, stage ? washHeightStage : washHeightDuel);
+            }
+            float max = Mathf.Max(1, p.MaxHp);
+            if (trail < 0) trail = p.Hp;
+            trail += (p.Hp - trail) * Mathf.Min(1, GameClock.RealDt * trailSpeed);
+            if (hpTrail) { hpTrail.fillAmount = Mathf.Clamp01(Mathf.Max(0, trail) / max); hpTrail.color = trailColor; }
+            if (hpFill)
+            {
+                hpFill.fillAmount = Mathf.Clamp01(Mathf.Max(0, p.Hp) / max);
+                hpFill.color = p.Hp < p.MaxHp * lowHpFraction ? hpLowColor : hpColor;
+            }
+
+            for (int i = 0; i < p.MaxPotions; i++)
+            {
+                var g = gourds.Get(i);
+                if (!g) break;
+                g.rectTransform.anchoredPosition = gourd0 + gourdStep * i;
+                var s = i < p.Potions ? gourdFull : gourdEmpty;
+                if (g.sprite != s) g.sprite = s;
+            }
+            gourds.HideFrom(Mathf.Max(0, p.MaxPotions));
+
+            for (int i = 0; i < p.MaxAmmo; i++)
+            {
+                var g = talismans.Get(i);
+                if (!g) break;
+                g.rectTransform.anchoredPosition = tal0 + talismanStep * i + new Vector2(0, -(i % 2) * talismanFan);
+                var s = i < p.Ammo ? talismanFull : talismanEmpty;
+                if (g.sprite != s) g.sprite = s;
+            }
+            talismans.HideFrom(Mathf.Max(0, p.MaxAmmo));
+
+            string s1, s2;
+            if (stage) (s1, s2) = camp.SlotNames();
+            else { s1 = Seals.ElementName(Element.Basic); s2 = p.Slot2.HasValue ? Seals.ElementName(p.Slot2.Value) : null; }
+            UiUtil.Text(slots, $"I {s1}" + (!string.IsNullOrEmpty(s2) ? $"    O {s2}" : ""));
+
+            UiUtil.Show(souls, stage);
+            if (stage) UiUtil.Text(souls, $"魂 {RunState.Souls}");
+        }
+
+        // the duel director has no boss-bar property: show the living boss if one was summoned
+        static Enemy DuelBoss()
+        {
+            foreach (var e in World.Enemies)
+                if (e && e.IsBoss && !e.Removed && e.Alive()) return e;
+            return null;
+        }
+
+        void DrawDebug(PlayerController p)
+        {
+            if (!debugText) return;
+            bool on = CombatDirector.ShowHitboxes;
+            UiUtil.Show(debugText, on);
+            if (!on) return;
+            sb.Clear();
+            sb.Append("fps ").Append(Mathf.RoundToInt(1f / Mathf.Max(0.0001f, Time.unscaledDeltaTime)))
+              .Append("  state ").Append(p.State).Append('\n');
+            var log = World.Log;
+            for (int i = Mathf.Max(0, log.Count - 8); i < log.Count; i++)
+                sb.Append(log[i].t.ToString("0.00")).Append(' ').Append(log[i].ev).Append(' ').Append(log[i].data).Append('\n');
+            debugText.text = sb.ToString();
+        }
+    }
+}

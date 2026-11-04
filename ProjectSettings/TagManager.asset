@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
@@ -11,12 +11,12 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Ground
+  - OneWay
+  - Player
+  - Enemy
+  - Prop
+  - Trigger
   - 
   - 
   - 
@@ -41,6 +41,30 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Sky
+    uniqueID: 1000
+    locked: 0
+  - name: Far
+    uniqueID: 8919
+    locked: 0
+  - name: Mid
+    uniqueID: 16838
+    locked: 0
+  - name: Terrain
+    uniqueID: 24757
+    locked: 0
+  - name: Props
+    uniqueID: 32676
+    locked: 0
+  - name: Actors
+    uniqueID: 40595
+    locked: 0
+  - name: FX
+    uniqueID: 48514
+    locked: 0
+  - name: Foreground
+    uniqueID: 56433
+    locked: 0
   m_RenderingLayers:
   - Default
   - Light Layer 1
@@ -50,27 +74,4 @@ TagManager:
   - Light Layer 5
   - Light Layer 6
   - Light Layer 7
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  m_MigratedRenderPipelines: []

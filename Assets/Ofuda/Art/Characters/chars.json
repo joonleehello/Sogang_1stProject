@@ -1,0 +1,215 @@
+{
+ "ronin": {
+  "fw": 528,
+  "fh": 292,
+  "ox": 0.22727272727272727,
+  "oy": 0.9726027397260274,
+  "h": 204,
+  "anims": {
+   "idle": {
+    "n": 8,
+    "fx": false
+   },
+   "run": {
+    "n": 8,
+    "fx": false
+   },
+   "jump": {
+    "n": 2,
+    "fx": false
+   },
+   "fall": {
+    "n": 2,
+    "fx": false
+   },
+   "atk1": {
+    "n": 6,
+    "fx": true
+   },
+   "atk2": {
+    "n": 6,
+    "fx": true
+   },
+   "hit": {
+    "n": 4,
+    "fx": false
+   },
+   "death": {
+    "n": 6,
+    "fx": false
+   }
+  }
+ },
+ "ninja": {
+  "fw": 476,
+  "fh": 356,
+  "ox": 0.23529411764705882,
+  "oy": 0.9662921348314607,
+  "h": 220,
+  "anims": {
+   "idle": {
+    "n": 4,
+    "fx": true
+   },
+   "run": {
+    "n": 8,
+    "fx": true
+   },
+   "jump": {
+    "n": 2,
+    "fx": true
+   },
+   "fall": {
+    "n": 2,
+    "fx": true
+   },
+   "atk1": {
+    "n": 4,
+    "fx": true
+   },
+   "atk2": {
+    "n": 4,
+    "fx": true
+   },
+   "hit": {
+    "n": 3,
+    "fx": false
+   },
+   "death": {
+    "n": 7,
+    "fx": true
+   }
+  }
+ },
+ "knight": {
+  "fw": 548,
+  "fh": 340,
+  "ox": 0.3722627737226277,
+  "oy": 0.9647058823529412,
+  "h": 200,
+  "anims": {
+   "idle": {
+    "n": 11,
+    "fx": true
+   },
+   "run": {
+    "n": 8,
+    "fx": true
+   },
+   "jump": {
+    "n": 3,
+    "fx": true
+   },
+   "fall": {
+    "n": 3,
+    "fx": true
+   },
+   "atk1": {
+    "n": 7,
+    "fx": true
+   },
+   "atk2": {
+    "n": 7,
+    "fx": true
+   },
+   "hit": {
+    "n": 4,
+    "fx": false
+   },
+   "death": {
+    "n": 11,
+    "fx": true
+   }
+  }
+ },
+ "brute": {
+  "fw": 516,
+  "fh": 392,
+  "ox": 0.5348837209302325,
+  "oy": 0.8367346938775511,
+  "h": 152,
+  "anims": {
+   "idle": {
+    "n": 10,
+    "fx": true
+   },
+   "run": {
+    "n": 8,
+    "fx": true
+   },
+   "jump": {
+    "n": 3,
+    "fx": true
+   },
+   "fall": {
+    "n": 3,
+    "fx": true
+   },
+   "atk1": {
+    "n": 7,
+    "fx": true
+   },
+   "atk2": {
+    "n": 6,
+    "fx": true
+   },
+   "atk3": {
+    "n": 9,
+    "fx": true
+   },
+   "hit": {
+    "n": 3,
+    "fx": false
+   },
+   "death": {
+    "n": 11,
+    "fx": true
+   }
+  }
+ },
+ "assassin": {
+  "fw": 708,
+  "fh": 288,
+  "ox": 0.480225988700565,
+  "oy": 0.9722222222222222,
+  "h": 144,
+  "anims": {
+   "idle": {
+    "n": 8,
+    "fx": false
+   },
+   "run": {
+    "n": 8,
+    "fx": false
+   },
+   "jump": {
+    "n": 3,
+    "fx": false
+   },
+   "fall": {
+    "n": 3,
+    "fx": false
+   },
+   "atk1": {
+    "n": 8,
+    "fx": false
+   },
+   "air": {
+    "n": 7,
+    "fx": false
+   },
+   "roll": {
+    "n": 6,
+    "fx": false
+   },
+   "hit": {
+    "n": 6,
+    "fx": false
+   },
+   "death": {
+    "n": 19,
+    "fx": false
+   }
+  }
+ }
+}

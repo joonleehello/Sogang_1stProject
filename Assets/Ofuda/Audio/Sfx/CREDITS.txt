@@ -1,0 +1,8 @@
+Sound effects in this folder. All CC0 (public domain); trimmed, loudness-normalised and re-encoded.
+
+swing_*, swingH_*  "20 Sword Sound Effects (Attacks and Clashes)" by StarNinjas, CC0
+clash_*, clashD_*  https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes
+slice_*, chop, cloth_*, draw   "RPG Audio" by Kenney (kenney.nl), CC0  https://kenney.nl/assets/rpg-audio
+thud*, metal*, step_*, stepW_*, plate_*, wood_*   "Impact Sounds" by Kenney (kenney.nl), CC0  https://kenney.nl/assets/impact-sounds
+amb_day   "Birds and Wind - Ambient" by Spring Spring, CC0  https://opengameart.org/content/birds-and-wind-ambient-birds-wind-and-synth
+amb_wind  "wind whoosh loop" by SketchMan3, CC0  https://opengameart.org/node/98839

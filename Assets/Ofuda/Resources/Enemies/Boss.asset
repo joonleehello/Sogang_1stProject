@@ -1,0 +1,195 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5d2aa9961d2cbe40b99c063360d1a40, type: 3}
+  m_Name: Boss
+  m_EditorClassIdentifier: Assembly-CSharp::Ofuda.Enemies.EnemyDefinition
+  kind: 4
+  sheet: {fileID: 11400000, guid: 9671c27b5817ce749ab40e3f2bb16a3f, type: 2}
+  sheetName: brute
+  height: 2.1
+  idleFps: 10
+  kneelAnim: death
+  kneelFrame: 3
+  hp: 200
+  speed: 1.5
+  req: 060000000700000008000000
+  pref: 2
+  cooldown: {x: 0.35, y: 0.9}
+  parriedTime: 0.42
+  knockResist: 0.35
+  shield: 0
+  armorAll: 1
+  souls: 0
+  engageRange: 6.2
+  retreatRange: 0
+  evades: 0
+  attacks:
+  - id: sweep
+    red: 0
+    wind: 0.5
+    act: 0.14
+    rec: 0.5
+    reach: {x: -0.19999999, y: 2.6, z: -0, w: 1.6999999}
+    dmg: 16
+    lunge: 2.6
+    anim: atk1
+    wf: {x: 0, y: 3}
+    af: {x: 4, y: 4}
+    rf: {x: 5, y: 6}
+    range: {x: 0, y: 2.6}
+    weight: 3
+    minPhase: 0
+    chain: sweep2
+    chainP: 0.5
+    proj: 0
+    leap: 0
+    noFx: 0
+  - id: sweep2
+    red: 0
+    wind: 0.3
+    act: 0.12
+    rec: 0.6
+    reach: {x: -0.19999999, y: 2.6, z: -0, w: 1.9}
+    dmg: 16
+    lunge: 2.2
+    anim: atk2
+    wf: {x: 0, y: 2}
+    af: {x: 3, y: 4}
+    rf: {x: 5, y: 5}
+    range: {x: 0, y: 0}
+    weight: 0
+    minPhase: 0
+    chain: sweep3
+    chainP: 0
+    proj: 0
+    leap: 0
+    noFx: 0
+  - id: sweep3
+    red: 0
+    wind: 0.22
+    act: 0.12
+    rec: 0.7
+    reach: {x: -0.19999999, y: 2.6, z: -0, w: 1.6999999}
+    dmg: 16
+    lunge: 2.6
+    anim: atk1
+    wf: {x: 2, y: 3}
+    af: {x: 4, y: 4}
+    rf: {x: 5, y: 6}
+    range: {x: 0, y: 0}
+    weight: 0
+    minPhase: 0
+    chain: 
+    chainP: 0
+    proj: 0
+    leap: 0
+    noFx: 0
+  - id: thrust
+    red: 1
+    wind: 0.62
+    act: 0.22
+    rec: 0.8
+    reach: {x: 0, y: 2.5, z: 0.5, w: 1.5}
+    dmg: 26
+    lunge: 9.8
+    anim: atk3
+    wf: {x: 0, y: 5}
+    af: {x: 6, y: 6}
+    rf: {x: 7, y: 8}
+    range: {x: 1.5, y: 5.2}
+    weight: 2
+    minPhase: 0
+    chain: 
+    chainP: 0
+    proj: 0
+    leap: 0
+    noFx: 0
+  - id: slam
+    red: 1
+    wind: 0.5
+    act: 0.6
+    rec: 0.9
+    reach: {x: -0.59999996, y: 1.5999999, z: -0.099999994, w: 2.1}
+    dmg: 22
+    lunge: 0
+    anim: atk2
+    wf: {x: 0, y: 1}
+    af: {x: 2, y: 3}
+    rf: {x: 4, y: 5}
+    range: {x: 2, y: 7}
+    weight: 1.5
+    minPhase: 0
+    chain: 
+    chainP: 0
+    proj: 3
+    leap: 1
+    noFx: 0
+  - id: kunai
+    red: 0
+    wind: 0.45
+    act: 0.05
+    rec: 0.6
+    reach: {x: 0, y: 0, z: -0, w: -0}
+    dmg: 12
+    lunge: 0
+    anim: atk3
+    wf: {x: 0, y: 3}
+    af: {x: 5, y: 5}
+    rf: {x: 5, y: 5}
+    range: {x: 2.6, y: 8}
+    weight: 1.2
+    minPhase: 0
+    chain: 
+    chainP: 0
+    proj: 2
+    leap: 0
+    noFx: 1
+  - id: feint
+    red: 0
+    wind: 0.85
+    act: 0.14
+    rec: 0.5
+    reach: {x: -0.19999999, y: 2.7, z: -0, w: 1.6999999}
+    dmg: 18
+    lunge: 3.1999998
+    anim: atk1
+    wf: {x: 0, y: 3}
+    af: {x: 4, y: 4}
+    rf: {x: 5, y: 6}
+    range: {x: 0, y: 2.8}
+    weight: 1.2
+    minPhase: 1
+    chain: 
+    chainP: 0
+    proj: 0
+    leap: 0
+    noFx: 0
+  - id: spikes
+    red: 1
+    wind: 0.55
+    act: 0.1
+    rec: 1
+    reach: {x: 0, y: 0, z: -0, w: -0}
+    dmg: 20
+    lunge: 0
+    anim: atk3
+    wf: {x: 0, y: 5}
+    af: {x: 6, y: 6}
+    rf: {x: 7, y: 8}
+    range: {x: 0, y: 9}
+    weight: 1.4
+    minPhase: 2
+    chain: 
+    chainP: 0
+    proj: 4
+    leap: 0
+    noFx: 1

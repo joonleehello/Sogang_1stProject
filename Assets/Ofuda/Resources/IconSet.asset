@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b41a1f1a2a7521a40824c7b802e14afe, type: 3}
+  m_Name: IconSet
+  m_EditorClassIdentifier: Assembly-CSharp::Ofuda.Core.IconSet
+  entries:
+  - id: bag_frame
+    sprite: {fileID: 21300000, guid: ac9c35ee4074b9746b8672c5c6480336, type: 3}
+  - id: gourd
+    sprite: {fileID: 21300000, guid: 2932bd78f62ce0442ac0443d20030166, type: 3}
+  - id: gourd_locked
+    sprite: {fileID: 21300000, guid: 4aeb9aae66838e94ebc66d7cea9d6922, type: 3}
+  - id: hud_gourd
+    sprite: {fileID: 21300000, guid: 51cfb9d2ae16f684e8dc44fe4baea59c, type: 3}
+  - id: hud_gourd_empty
+    sprite: {fileID: 21300000, guid: 97fba0dcca0d2d04e96326cc8f519210, type: 3}
+  - id: hud_hp_back
+    sprite: {fileID: 21300000, guid: df1828db370387d459bcc4803376829c, type: 3}
+  - id: hud_hp_fill
+    sprite: {fileID: 21300000, guid: c4eb56a218718984d9027fa975400b11, type: 3}
+  - id: hud_hp_trail
+    sprite: {fileID: 21300000, guid: 50e04dc819ea9534195f584af1051ab1, type: 3}
+  - id: hud_talisman
+    sprite: {fileID: 21300000, guid: d104320861aec484ba667d12854b3a00, type: 3}
+  - id: hud_talisman_empty
+    sprite: {fileID: 21300000, guid: c1f71ef77e83eeb4ab9c70ac272adc09, type: 3}
+  - id: hud_vignette
+    sprite: {fileID: 21300000, guid: 1dfe38797ef69b44b9f77646f7bc24bc, type: 3}
+  - id: hud_wash
+    sprite: {fileID: 21300000, guid: cea893f898a47e54d8571bde04c0d11d, type: 3}
+  - id: map
+    sprite: {fileID: 21300000, guid: 771633901b5a66f4fa697cac9aa558c2, type: 3}
+  - id: map_locked
+    sprite: {fileID: 21300000, guid: 73b6e5085f4276d4b9718906de15f058, type: 3}
+  - id: pouch
+    sprite: {fileID: 21300000, guid: 7fcd5a49dd99da24aa87a9d05ceb1bec, type: 3}
+  - id: pouch_locked
+    sprite: {fileID: 21300000, guid: 7b8f914f90631c84382d8f851ebf626a, type: 3}
+  - id: prop_bamboo
+    sprite: {fileID: 21300000, guid: a54a5fe603d233641a348606519f66ee, type: 3}
+  - id: prop_bamboo_mark
+    sprite: {fileID: 21300000, guid: 10a03b83bb2b9044db8cd97eb4fde67f, type: 3}
+  - id: prop_cover_leaf
+    sprite: {fileID: 21300000, guid: 7c58312cdac181d48b9436fbdd9c67c1, type: 3}
+  - id: prop_glow
+    sprite: {fileID: 21300000, guid: 89214229ef5be984fb6f580980c7e6c3, type: 3}
+  - id: prop_glow_small
+    sprite: {fileID: 21300000, guid: 8c8b824e49897ac48892896a3f1e99cd, type: 3}
+  - id: prop_jar
+    sprite: {fileID: 21300000, guid: c5cfe8e4b54bb164fa14825e63782077, type: 3}
+  - id: prop_platform
+    sprite: {fileID: 21300000, guid: 7c9a101406729a0478597771c0c6d965, type: 3}
+  - id: prop_thicket
+    sprite: {fileID: 21300000, guid: 3da0ef03e53d10142a8d163e027de72b, type: 3}
+  - id: prop_torii
+    sprite: {fileID: 21300000, guid: 52875627ea74d3e45801a17432904d1b, type: 3}
+  - id: prop_torii_rope
+    sprite: {fileID: 21300000, guid: bb98e5483588c2e4f9a291f2b3259606, type: 3}
+  - id: scroll
+    sprite: {fileID: 21300000, guid: bad6f3b82d0b20242ab222459f0ce249, type: 3}
+  - id: scroll_locked
+    sprite: {fileID: 21300000, guid: 0d874094e8590f94cb79a551ad9e83e1, type: 3}
+  - id: seal
+    sprite: {fileID: 21300000, guid: 9b3a77c9164842a46bafcc4b3b7ae3e6, type: 3}
+  - id: seal_locked
+    sprite: {fileID: 21300000, guid: 369c5b32ca7be8a49a37fabb41ac926a, type: 3}
+  - id: shard
+    sprite: {fileID: 21300000, guid: c285c8b6b8138db468213751bda4347a, type: 3}
+  - id: shard_locked
+    sprite: {fileID: 21300000, guid: 7a7de5c4573e3804d86c0a87e832eb53, type: 3}
+  - id: slot
+    sprite: {fileID: 21300000, guid: fb73eb11e05632d45990a0ebd929a5a2, type: 3}
+  - id: slot_locked
+    sprite: {fileID: 21300000, guid: 7ee6be3b9d9ec9946bba17b372686cb4, type: 3}
+  - id: souls
+    sprite: {fileID: 21300000, guid: 0dcd4bfb7a296c14ba2affb318dbd60f, type: 3}
+  - id: souls_locked
+    sprite: {fileID: 21300000, guid: d8d6b1de4400a6a4b9b500cb81ae4c6d, type: 3}
+  - id: sword
+    sprite: {fileID: 21300000, guid: bd11a42273c4015499c4ac1dbecf5189, type: 3}
+  - id: sword_locked
+    sprite: {fileID: 21300000, guid: 38a1470d78c6c674eaec96d432efb488, type: 3}
+  - id: talisman_basic
+    sprite: {fileID: 21300000, guid: 862db74c9c374b0448f027727a7671bc, type: 3}
+  - id: talisman_basic_locked
+    sprite: {fileID: 21300000, guid: d37e623c988f0704e96da29e0c218b98, type: 3}
+  - id: talisman_bind
+    sprite: {fileID: 21300000, guid: a45c325933970b049ad5c1f6fe1dd353, type: 3}
+  - id: talisman_bind_locked
+    sprite: {fileID: 21300000, guid: 38c4ad5b57f58a94280f2b4ec5289cd4, type: 3}
+  - id: talisman_fire
+    sprite: {fileID: 21300000, guid: f9e964e6366d7d546977c585ff284f47, type: 3}
+  - id: talisman_fire_locked
+    sprite: {fileID: 21300000, guid: 76c3789a8e1dc1946bd0b26fada8004d, type: 3}
+  - id: talisman_shadow
+    sprite: {fileID: 21300000, guid: 18f2628ad69f0a047bfad5742332bbe4, type: 3}
+  - id: talisman_shadow_locked
+    sprite: {fileID: 21300000, guid: 0b884e6c05f8a7745b49327a8b02d2d1, type: 3}
+  - id: talisman_wind
+    sprite: {fileID: 21300000, guid: faf9cba601e157c478899350156577b3, type: 3}
+  - id: talisman_wind_locked
+    sprite: {fileID: 21300000, guid: b78ca378733b7d745b69a1c0af4047e0, type: 3}
+  - id: tile_ground
+    sprite: {fileID: 21300000, guid: 6af23849d6372c94c82d423f88aa599f, type: 3}
+  - id: white
+    sprite: {fileID: 21300000, guid: c8e565449c5c1b3488eb09652570d2c0, type: 3}

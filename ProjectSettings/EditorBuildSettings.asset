@@ -6,6 +6,27 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Ofuda/Scenes/Title.unity
+    guid: e90f163e4b693e342aab009c9b4a80d8
+  - enabled: 1
+    path: Assets/Ofuda/Scenes/Stage1.unity
+    guid: a369f4946126a9248b8d521b838dd8ef
+  - enabled: 1
+    path: Assets/Ofuda/Scenes/Shrine.unity
+    guid: 6e84da52ab23bb84085b1958c12755b6
+  - enabled: 1
+    path: Assets/Ofuda/Scenes/Stage2.unity
+    guid: 63a96a5b61aba9a47b2273183fda3f33
+  - enabled: 1
+    path: Assets/Ofuda/Scenes/Stage3.unity
+    guid: 36f4904b17ddb6f4baec948fad0e8c53
+  - enabled: 1
+    path: Assets/Ofuda/Scenes/Boss.unity
+    guid: 992832ff726fae740a1c16647ea15988
+  - enabled: 1
+    path: Assets/Ofuda/Scenes/Duel.unity
+    guid: eda316ca50c81c342923feb257cd7d9e
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
