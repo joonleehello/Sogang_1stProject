@@ -1,0 +1,406 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using Game.Core;
+using Game.Combat;
+using Game.Enemies;
+
+namespace Game.Stages
+{
+    /// <summary>
+    /// The stage-mode controller (prototype CampaignCtl). Reads the stage components placed in the
+    /// scene at Start and runs them every game tick (order Stage): arenas and waves, checkpoints and
+    /// respawn, pits, the oath duel, pickups, jars, thickets, secret covers, the felling bamboo,
+    /// the exit and the result screen. Owns the bag (seal, shop, map tabs) the HUD shows and the
+    /// run's flow between scenes (<see cref="StageFlow"/>).
+    /// While the bag or a result is open game time is paused and this steps on real time.
+    /// </summary>
+    public partial class CampaignDirector : MonoBehaviour, IGameTick, IRealTick
+    {
+        public static CampaignDirector Instance { get; private set; }
+
+        [Tooltip("This scene's stage settings. Found in the scene if empty.")]
+        public StageInfo info;
+        [Tooltip("Background layers. Found in the scene if empty.")]
+        public Parallax parallax;
+
+        // ---- read by the HUD
+        /// <summary>Mode name shown top right.</summary>
+        public string Label => "스테이지식";
+        public BagState Bag { get; private set; }
+        public ResultData Over { get; private set; }
+        public bool Fighting => fighting;
+        public string StageId => id;
+        public StageInfo Info => info;
+        public float Theme => theme;
+        /// <summary>Boss or oath foe for the boss bar, else null.</summary>
+        public Enemy BossForBar
+        {
+            get
+            {
+                if (boss && boss.Alive()) return boss;
+                if (oath && oath.state == OathState.Fight && oath.enemy && oath.enemy.Alive()) return oath.enemy;
+                return null;
+            }
+        }
+        public string BossName => boss && boss.Alive() ? bossName : oath && oath.state == OathState.Fight ? oath.foeName : "";
+
+        // ---- state
+        string id;
+        float theme;
+        ArenaZone cur;
+        int waveIdx;
+        bool fighting;
+        readonly List<Enemy> arenaFoes = new();
+        Vector2 respawn;
+        float deathT;
+        string nearShrine;
+        Enemy boss;
+        bool bossSpawned;
+        string bossName = "";
+        System.Action overNext;
+        bool continued;
+
+        // ---- scene content
+        ArenaZone[] arenas = new ArenaZone[0];
+        Checkpoint[] checks = new Checkpoint[0];
+        ShrineSpot shrine;
+        readonly List<Pickup> pickups = new();
+        Jar[] jars = new Jar[0];
+        Thicket[] thickets = new Thicket[0];
+        SecretCover[] covers = new SecretCover[0];
+        FellingBamboo bamboo;
+        OathDuel oath;
+        ExitGate gate;
+        SwitchBlock[] blocks = new SwitchBlock[0];
+        OneWayPlatform[] plats = new OneWayPlatform[0];
+        ShapeBatch ropes;
+
+        int IGameTick.TickOrder => TickOrder.Stage;
+        int IRealTick.TickOrder => 820;
+
+        static float Now => GameClock.Now;
+
+        // ------------------------------------------------------------ lifecycle
+        void Awake()
+        {
+            Instance = this;
+            if (!info) info = FindAnyObjectByType<StageInfo>();
+            if (!parallax) parallax = FindAnyObjectByType<Parallax>();
+            var rg = new GameObject("ArenaRopes");
+            ropes = rg.AddComponent<ShapeBatch>();
+            ropes.SetSorting("Terrain", -5); // prototype depth 33, behind the terrain
+        }
+
+        void OnEnable()
+        {
+            GameLoop.Register((IGameTick)this);
+            GameLoop.Register((IRealTick)this);
+            CombatDirector.OnBlade += OnBlade;
+            CombatDirector.OnProj = OnProj;
+            CombatDirector.OnKill += OnKill;
+        }
+
+        void OnDisable()
+        {
+            GameLoop.Unregister((IGameTick)this);
+            GameLoop.Unregister((IRealTick)this);
+            CombatDirector.OnBlade -= OnBlade;
+            if (CombatDirector.OnProj == (System.Func<Proj, bool>)OnProj) CombatDirector.OnProj = null;
+            CombatDirector.OnKill -= OnKill;
+        }
+
+        void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+            if (ropes) Destroy(ropes.gameObject);
+        }
+
+        void Start()
+        {
+            if (!info) { Debug.LogError("[Game] CampaignDirector: no StageInfo in the scene"); enabled = false; return; }
+            id = StageFlow.Claim(info.id, out bool fresh);
+            if (fresh) RunState.Reset();
+            theme = info.theme;
+            if (info.kind == StageKind.Shrine) theme = StageFlow.ShrineTheme(id);
+
+            World.LevelBounds = World.Bounds = new Range1(0, info.Width);
+            World.LevelBottom = info.Bottom;
+            var th = Palette.At(theme);
+            World.Rim = th.rim;
+            if (World.Camera) { World.Camera.levelTop = 0; World.Camera.levelBottom = info.Bottom; }
+            if (parallax) { parallax.theme = theme; parallax.light = true; parallax.levelTop = 0; }
+            Sfx.StartAmbient(theme > 1.5f);
+
+            Gather();
+            foreach (var c in checks) c.Tint(th.ground);
+            if (shrine) shrine.Tint(th.ground);
+
+            var p = World.Player;
+            if (p)
+            {
+                Vector2 st = info.start ? (Vector2)info.start.position : p.Feet;
+                p.Motor.Teleport(st);
+                p.SafePos = st; respawn = st;
+                p.MaxPotions = RunState.Potions; p.Potions = p.MaxPotions;
+                p.MaxAmmo = RunState.Ammo; p.Ammo = p.MaxAmmo;
+                p.Slot2 = RunState.Special; p.HealBonus = RunState.HealBonus;
+            }
+            ApplySeals();
+            foreach (var f in FindObjectsByType<PlacedEnemy>(FindObjectsSortMode.None))
+            {
+                var e = EnemyFactory.Spawn(f.kind, f.transform.position.x, new SpawnOpts(y: f.transform.position.y, idle: true));
+                e.Engaged = false; e.Facing = f.facing;
+                f.spawned = e;
+            }
+            if (oath) SpawnOathFoe();
+            if (World.Camera) World.Camera.Snap();
+            World.Telemetry("level", $"{{\"id\":\"{id}\"}}");
+        }
+
+        void Gather()
+        {
+            arenas = FindObjectsByType<ArenaZone>(FindObjectsSortMode.None);
+            System.Array.Sort(arenas, (a, b) => a.transform.position.x.CompareTo(b.transform.position.x));
+            checks = FindObjectsByType<Checkpoint>(FindObjectsSortMode.None);
+            shrine = FindAnyObjectByType<ShrineSpot>();
+            pickups.Clear(); pickups.AddRange(FindObjectsByType<Pickup>(FindObjectsSortMode.None));
+            jars = FindObjectsByType<Jar>(FindObjectsSortMode.None);
+            thickets = FindObjectsByType<Thicket>(FindObjectsSortMode.None);
+            covers = FindObjectsByType<SecretCover>(FindObjectsSortMode.None);
+            bamboo = FindAnyObjectByType<FellingBamboo>();
+            oath = FindAnyObjectByType<OathDuel>();
+            gate = info.gate ? info.gate : FindAnyObjectByType<ExitGate>();
+            blocks = FindObjectsByType<SwitchBlock>(FindObjectsSortMode.None);
+            plats = FindObjectsByType<OneWayPlatform>(FindObjectsSortMode.None);
+            foreach (var c in covers) c.a = 1f;
+            CacheSolids();
+        }
+
+        /// <summary>Equipped seals (plus the bought parry heal) become the world's passives.</summary>
+        void ApplySeals()
+        {
+            World.Passives.Clear();
+            foreach (var s in RunState.Equipped) World.Passives.Add(s);
+            if (RunState.Bought.Contains("parryHeal")) World.Passives.Add("parryHeal");
+        }
+
+        void SpawnOathFoe()
+        {
+            var f = oath.FoePos;
+            var e = EnemyFactory.Spawn(oath.kind, f.x, new SpawnOpts(y: f.y, idle: true));
+            e.MakeElite(); e.Dormant = true; e.Engaged = false; e.Facing = -1;
+            oath.enemy = e;
+        }
+
+        // ------------------------------------------------------------ hud helpers
+        public (string a, string b) SlotNames()
+        {
+            var p = World.Player;
+            if (!p) return (Seals.ElementName(Element.Basic), null);
+            return (Seals.ElementName(Element.Basic), p.Slot2.HasValue ? Seals.ElementName(p.Slot2.Value) + (RunState.Specials.Count > 1 ? " (O마다 바뀜)" : "") : null);
+        }
+
+        /// <summary>Is a point (default: 0.4u above the player's feet) inside the box?</summary>
+        bool InBox(Box b, Vector2? at = null)
+        {
+            var p = World.Player;
+            if (!p) return false;
+            return b.Contains(at ?? p.Feet + new Vector2(0, 0.4f));
+        }
+
+        static bool Gone(Enemy e) => !e || e.State == "dead" || (e.Removed && e.State != "dying");
+
+        // F belongs to the execution first: shrines and duels only take it when no sealed enemy is in reach
+        static bool TakeInteract()
+        {
+            var p = World.Player;
+            if (p)
+                foreach (var e in World.Enemies)
+                    if (e && e.State == "sealed" && Mathf.Abs(e.Feet.x - p.Feet.x) < CombatTuning.I.executeRange + 0.6f) return false;
+            return GameInput.Take(Act.Execute, Now, 0.15f);
+        }
+
+        // ------------------------------------------------------------ loop
+        public void GameTick(float dt) => Step(dt);
+
+        public void RealTick(float dtR)
+        {
+            if (GameClock.Paused) Step(dtR);
+            // dev shortcut for testers: F4 skips to the next level
+            if (GameInput.DebugKeyDown(Key.F4) && Over == null) GoNext();
+            DrawProps();
+        }
+
+        void Step(float dt)
+        {
+            if (Bag != null) return;
+            if (Over != null)
+            {
+                if (Over.hasNext && (GameInput.Take(Act.Confirm, Now, 0.5f) || GameInput.Take(Act.Attack, Now, 0.5f))) Continue();
+                return;
+            }
+            var p = World.Player;
+            if (!p) return;
+            if (p.Dead) { deathT += dt; if (deathT > 1.6f) { deathT = 0; DoRespawn(); } return; }
+            if (p.Feet.y < World.LevelBottom - 0.6f)
+            {
+                // fell off the map: lose a little health, back to the last safe footing
+                p.Hp -= 15; p.Motor.Teleport(p.SafePos, true); p.IframesUntil = Now + 1; Sfx.Hurt();
+                if (p.Hp <= 0) { p.Hp = 0; p.Dead = true; p.Set("dead"); }
+            }
+            UpdateChecks();
+            UpdateArenas();
+            UpdateOath();
+            UpdatePickups();
+            UpdateCovers(dt);
+            UpdateBamboo(dt);
+            if (p.Feet.x > info.exitX && !fighting && (!gate || gate.Open)) Finish();
+        }
+
+        /// <summary>Enter on the result screen.</summary>
+        public void Continue()
+        {
+            if (Over == null || !Over.hasNext || continued) return;
+            continued = true;
+            overNext?.Invoke();
+        }
+
+        void Refill()
+        {
+            var p = World.Player;
+            if (!p) return;
+            p.Hp = p.MaxHp; p.Potions = p.MaxPotions; p.Ammo = p.MaxAmmo;
+        }
+
+        // ------------------------------------------------------------ checkpoints and shrines
+        void UpdateChecks()
+        {
+            var p = World.Player; var pf = p.Feet;
+            nearShrine = null;
+            foreach (var c in checks)
+            {
+                if (Mathf.Abs(pf.x - c.Pos.x) < 0.7f && Mathf.Abs(pf.y - c.Pos.y) < 0.6f)
+                {
+                    if (!c.reached)
+                    {
+                        c.reached = true; respawn = c.Pos;
+                        Refill(); Sfx.Reward();
+                    }
+                    if (!fighting) nearShrine = "small";
+                }
+            }
+            if (shrine && Mathf.Abs(pf.x - shrine.Pos.x) < shrine.reach) nearShrine = "big";
+            if (nearShrine != null && !fighting && TakeInteract()) { Refill(); OpenBag(nearShrine); }
+        }
+
+        void DoRespawn()
+        {
+            if (cur) { cur.done = false; fighting = false; cur = null; }
+            foreach (var e in arenaFoes) Despawn(e);
+            arenaFoes.Clear();
+            // the prototype left the old boss standing and spawned a second one on re-entry
+            if (bossSpawned) Despawn(boss);
+            boss = null; bossSpawned = false;
+            if (oath && oath.state == OathState.Fight) { oath.state = OathState.Wait; Despawn(oath.enemy); SpawnOathFoe(); }
+            foreach (var e in World.Enemies)
+            {
+                if (!e || !e.Alive()) continue;
+                e.Seals.Clear(); e.Partial = 0; e.Hp = e.MaxHp; e.Engaged = false;
+                if (e.hasToken) World.ReleaseToken(e);
+                e.Atk = null; e.Set("idle");
+            }
+            World.Enemies.RemoveAll(e => !e || e.Removed);
+            if (World.Projectiles) World.Projectiles.Clear();
+            World.Bounds = World.LevelBounds;
+            var p = World.Player;
+            p.ResetForRespawn(respawn);
+            Refill();
+            if (World.Camera) World.Camera.Snap();
+        }
+
+        static void Despawn(Enemy e)
+        {
+            if (!e) return;
+            if (e.hasToken) World.ReleaseToken(e);
+            e.Removed = true;
+            World.Enemies.Remove(e);
+            Destroy(e.gameObject);
+        }
+
+        // ------------------------------------------------------------ kills (Combat hooks)
+        void OnKill(Enemy e)
+        {
+            int n = e.Elite ? 0 : CampaignData.SoulsFor(e.Kind);
+            if (n > 0) RunState.Souls += n;
+        }
+
+        // ------------------------------------------------------------ level end
+        void Finish()
+        {
+            if (Over != null) return;
+            if (info.kind == StageKind.Shrine) { GoNext(); return; }
+            var p = World.Player; var s = p.Stats;
+            int found = RunState.SecretsOf(id).Count;
+            string grade = found >= info.secrets && s.hitsTaken <= 4 ? "상" : found >= 1 || s.hitsTaken <= 8 ? "중" : "하";
+            float time = Now;
+            Bank();
+            RunState.Results.Add((id, grade));
+            string oathTxt = oath ? (oath.state == OathState.Won ? "이김" : "받지 않음") : null;
+            GameClock.Paused = true;
+            Over = new ResultData
+            {
+                title = info.title + " 통과",
+                grade = grade,
+                lines =
+                {
+                    $"걸린 시간 {CampaignData.FmtTime(time)}",
+                    $"피격 {s.hitsTaken}회    정확한 튕겨내기 {s.perfect}회    처형 {s.executions}회",
+                    $"숨은 길 {found} / {info.secrets}" + (oathTxt != null ? $"    맹세 결투 {oathTxt}" : ""),
+                    $"魂 {RunState.Souls}",
+                    $"등급  {grade}",
+                },
+            };
+            overNext = GoNext;
+            Sfx.Reward();
+        }
+
+        /// <summary>Add this stage's counters to the run totals and clear them.</summary>
+        void Bank()
+        {
+            var s = World.Player.Stats;
+            RunState.TotalParries += s.parries; RunState.TotalPerfect += s.perfect; RunState.TotalExecutions += s.executions; RunState.TotalHitsTaken += s.hitsTaken;
+            RunState.TotalTime += Now;
+            s.parries = s.perfect = s.executions = s.hitsTaken = 0;
+        }
+
+        void GoNext()
+        {
+            string next = StageFlow.NextOf(id);
+            if (next == null) StageFlow.QuitToTitle();
+            else StageFlow.Go(next);
+        }
+
+        void Ending()
+        {
+            Bank();
+            int sec = 0, secT = 0;
+            foreach (var st in CampaignData.Stages) { sec += RunState.Secrets.TryGetValue(st.id, out var l) ? l.Count : 0; secT += st.secrets; }
+            GameClock.Paused = true;
+            Over = new ResultData
+            {
+                title = "봉인 완료",
+                ending = true,
+                lines =
+                {
+                    $"전체 시간 {CampaignData.FmtTime(RunState.TotalTime)}",
+                    $"튕겨내기 {RunState.TotalParries}회 (정확 {RunState.TotalPerfect})    처형 {RunState.TotalExecutions}회    피격 {RunState.TotalHitsTaken}회",
+                    $"숨은 길 {sec} / {secT}    맹세 결투 {RunState.Oaths.Count} / 1    두루마리 {RunState.Scrolls.Count} / 2",
+                    $"모은 인장 {RunState.Owned.Count}개    남은 魂 {RunState.Souls}",
+                    RunState.Scrolls.Count >= 2 ? "두루마리를 모두 모아 안개 너머의 이야기를 읽었습니다." : "못 찾은 두루마리가 남아 있습니다.",
+                },
+            };
+            overNext = StageFlow.QuitToTitle;
+        }
+    }
+}

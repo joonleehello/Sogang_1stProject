@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b15a737fb798a7443af5eab55e570b76, type: 3}
+  m_Name: CombatTuning
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Core.CombatTuning
+  hitsPerSeal: 3
+  decayDelay: 2.6
+  burnInterval: 0.7
+  sealedTime: 2.2
+  executeRange: 1.9
+  executeHeal: 8
+  hitstopHit: 0.045
+  hitstopParry: 0.09
+  hitstopHurt: 0.08
+  hitstopBlock: 0.04

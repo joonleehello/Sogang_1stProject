@@ -1,0 +1,108 @@
+using System.Text;
+using UnityEngine;
+using Game.Core;
+using Game.Combat;
+using Game.Enemies;
+
+namespace Game.Stages
+{
+    // Arenas, waves, the boss arena and the oath duel.
+    public partial class CampaignDirector
+    {
+        void UpdateArenas()
+        {
+            if (!fighting)
+            {
+                foreach (var a in arenas)
+                    if (!a.done && InBox(a.WorldBox)) { Begin(a); break; }
+                return;
+            }
+            var ar = cur;
+            if (ar.boss)
+            {
+                if (bossSpawned && Gone(boss) && Over == null) Ending();
+                return;
+            }
+            foreach (var e in arenaFoes) if (!Gone(e)) return;
+            arenaFoes.Clear();
+            waveIdx++;
+            if (waveIdx < ar.waves.Count) { SpawnWave(ar); return; }
+            ar.done = true; fighting = false; cur = null; World.Bounds = World.LevelBounds;
+            Sfx.Reward();
+            foreach (var pk in ar.revealOnDone) if (pk) pk.hidden = false;
+            if (ar.opensGate && gate) gate.OpenGate();
+        }
+
+        void Begin(ArenaZone a)
+        {
+            cur = a; fighting = true; waveIdx = 0;
+            World.Bounds = new Range1(a.min, a.max);
+            if (a.boss)
+            {
+                boss = EnemyFactory.Spawn(EnemyKind.Boss, a.max - 2.6f, new SpawnOpts(y: a.floor, idle: true));
+                boss.Cd = 2.2f; boss.Facing = -1; bossSpawned = true;
+                bossName = "안개 장수 오보로";
+                Sfx.Knot();
+                return;
+            }
+            if (a.waves.Count > 0) SpawnWave(a);
+        }
+
+        void SpawnWave(ArenaZone a)
+        {
+            var p = World.Player;
+            var kinds = a.waves[waveIdx].kinds;
+            float px = p.Feet.x, mid = (a.min + a.max) / 2;
+            for (int i = 0; i < kinds.Count; i++)
+            {
+                var k = kinds[i];
+                int side = (i % 2 == 0) == (px < mid) ? 1 : -1;
+                float x = side > 0 ? a.max - 0.9f - i * 0.6f : a.min + 0.9f + i * 0.6f;
+                x = Mathf.Clamp(x, a.min + 0.7f, a.max - 0.7f);
+                var e = k == EnemyKind.Leaper
+                    ? EnemyFactory.Spawn(k, Mathf.Clamp(px + side * 3f, a.min + 1.2f, a.max - 1.2f), new SpawnOpts(drop: true, y: a.floor))
+                    : EnemyFactory.Spawn(k, x, new SpawnOpts(y: a.floor));
+                e.Pinned = true;
+                if (World.Fx) World.Fx.Burst(new Vector2(e.Feet.x, a.floor + 0.6f), 18, Color.black, 2f, PartKind.Ink, new PartOpts(size: 0.06f, grav: 0.4f, max: 0.6f));
+                arenaFoes.Add(e);
+            }
+            var sb = new StringBuilder($"{{\"arena\":\"{a.id}\",\"kinds\":[");
+            for (int i = 0; i < kinds.Count; i++) sb.Append(i > 0 ? "," : "").Append('"').Append(kinds[i].ToString().ToLowerInvariant()).Append('"');
+            World.Telemetry("wave", sb.Append("]}").ToString());
+        }
+
+        // ------------------------------------------------------------ oath duel
+        Vector2 oathLast;
+
+        void UpdateOath()
+        {
+            if (!oath || oath.state == OathState.Won) return;
+            var e = oath.enemy;
+            if (e && e.Alive()) oathLast = e.Feet;
+            if (oath.state == OathState.Wait && !fighting && InBox(oath.WorldBox) && e && TakeInteract())
+            {
+                oath.state = OathState.Fight; World.Bounds = new Range1(oath.min, oath.max);
+                e.Dormant = false; e.Engaged = true; e.Cd = 1.2f;
+                Sfx.Drum();
+            }
+            if (oath.state == OathState.Fight && Gone(e))
+            {
+                oath.state = OathState.Won; World.Bounds = World.LevelBounds;
+                AddPickup("oath_" + id, PickupKind.Seal, oath.reward, new Vector2(oathLast.x, oath.FoePos.y));
+                RunState.Souls += oath.souls; RunState.Oaths.Add(id);
+                Sfx.Reward();
+            }
+        }
+
+        /// <summary>A pickup made at runtime (the oath reward).</summary>
+        void AddPickup(string pid, PickupKind kind, string refId, Vector2 at)
+        {
+            var go = new GameObject("Pickup " + pid);
+            go.transform.position = at;
+            var pk = go.AddComponent<Pickup>(); // Awake builds its pictures from the IconSet
+            pk.id = pid; pk.kind = kind; pk.refId = refId;
+            pk.Rebuild();
+            pickups.Add(pk);
+        }
+    }
+}

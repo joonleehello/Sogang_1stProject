@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5d2aa9961d2cbe40b99c063360d1a40, type: 3}
+  m_Name: Thrower
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Enemies.EnemyDefinition
+  kind: 1
+  sheet: {fileID: 11400000, guid: f4deb97b79886484ea1ec431ba16f81f, type: 2}
+  sheetName: ninja
+  height: 1.1999999
+  idleFps: 7
+  kneelAnim: death
+  kneelFrame: 2
+  hp: 50
+  speed: 2
+  req: 02000000
+  pref: 3.6
+  cooldown: {x: 0.9, y: 1.7}
+  parriedTime: 0.6
+  knockResist: 1
+  shield: 0
+  armorAll: 0
+  souls: 25
+  engageRange: 7.6
+  retreatRange: 1.6999999
+  evades: 1
+  attacks:
+  - id: shuriken
+    red: 0
+    wind: 0.45
+    act: 0.05
+    rec: 0.5
+    reach: {x: 0, y: 0, z: -0, w: -0}
+    dmg: 10
+    lunge: 0
+    anim: atk2
+    wf: {x: 0, y: 1}
+    af: {x: 3, y: 3}
+    rf: {x: 3, y: 3}
+    range: {x: 1.8, y: 7}
+    weight: 3
+    minPhase: 0
+    chain: 
+    chainP: 0
+    proj: 1
+    leap: 0
+    noFx: 1
+  - id: jab
+    red: 0
+    wind: 0.38
+    act: 0.08
+    rec: 0.45
+    reach: {x: 0, y: 1.1999999, z: 0.29999998, w: 1.3}
+    dmg: 10
+    lunge: 2.6
+    anim: atk1
+    wf: {x: 0, y: 1}
+    af: {x: 2, y: 2}
+    rf: {x: 3, y: 3}
+    range: {x: 0, y: 1.4}
+    weight: 2
+    minPhase: 0
+    chain: 
+    chainP: 0
+    proj: 0
+    leap: 0
+    noFx: 0

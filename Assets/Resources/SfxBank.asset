@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a215f54e6991f0842831645ad31c7fa7, type: 3}
+  m_Name: SfxBank
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Core.SfxBank
+  masterVolume: 0.7
+  ambienceVolume: 0.55
+  pitchJitter: 0.06
+  groups:
+  - name: ambDay
+    clips:
+    - {fileID: 8300000, guid: 6c12051cd1766d341aac5ca456b4e4bb, type: 3}
+  - name: ambWind
+    clips:
+    - {fileID: 8300000, guid: 7c44a30d1e49cc64c824be3af5a4b661, type: 3}
+  - name: chop
+    clips:
+    - {fileID: 8300000, guid: c38206a52e5010b4f93941d2f7c46187, type: 3}
+  - name: clash
+    clips:
+    - {fileID: 8300000, guid: fe7ce2a37cbb9ef45bd512908c2d146c, type: 3}
+    - {fileID: 8300000, guid: d409e534c38e46a42b075dbd8f161325, type: 3}
+    - {fileID: 8300000, guid: 7b5b7e4a19b896f4f80d67e78a8dfbc1, type: 3}
+    - {fileID: 8300000, guid: e810665ab1f4bf34ea8889e42351655e, type: 3}
+  - name: clashD
+    clips:
+    - {fileID: 8300000, guid: 8144610dca48ffd4facafebeac2fdbf5, type: 3}
+    - {fileID: 8300000, guid: ecb4d421e8f9eb84aaf8a08e82ed7396, type: 3}
+    - {fileID: 8300000, guid: 47b156fab5083c447893cf2b170bb431, type: 3}
+    - {fileID: 8300000, guid: 7316d12109c69224c9376ebc79651de2, type: 3}
+  - name: cloth
+    clips:
+    - {fileID: 8300000, guid: 5624013e6f3656f4c94a2c01d3d453b5, type: 3}
+    - {fileID: 8300000, guid: dbc6f4b8802c34f45b5fcdfe2775c897, type: 3}
+    - {fileID: 8300000, guid: 9f0e3604f55bdcc46a92b96c822df7af, type: 3}
+    - {fileID: 8300000, guid: 966860cf18d3ca744932d7575424a3e0, type: 3}
+  - name: draw
+    clips:
+    - {fileID: 8300000, guid: 751c935a8b5ccc947b858f1145a1cf3b, type: 3}
+  - name: metalH
+    clips:
+    - {fileID: 8300000, guid: d2ec5eb484cd1954890d1964ed505b35, type: 3}
+    - {fileID: 8300000, guid: befc06f9240141d4e996984e4dd9fe18, type: 3}
+    - {fileID: 8300000, guid: 3accc7609cc0aba4fa7ae256ac103abb, type: 3}
+  - name: metalL
+    clips:
+    - {fileID: 8300000, guid: b5453546b4e9d274cb486e9695e83dd2, type: 3}
+    - {fileID: 8300000, guid: 0d28195c62e8caf43a2ea567dc1cb32b, type: 3}
+    - {fileID: 8300000, guid: 21fb309901378734aba200091c7db5de, type: 3}
+  - name: plate
+    clips:
+    - {fileID: 8300000, guid: 0e854f4af8daf594ea28a1de4dccf972, type: 3}
+    - {fileID: 8300000, guid: efd0e073c5486f94cb94d38a8a80ced0, type: 3}
+  - name: slice
+    clips:
+    - {fileID: 8300000, guid: da5cbcd6a5460c441b6c0c7a4004a699, type: 3}
+    - {fileID: 8300000, guid: 267cbc90bf956314f8472c35ef62003e, type: 3}
+  - name: step
+    clips:
+    - {fileID: 8300000, guid: 9afd9cc82e650924aa253517b58673fb, type: 3}
+    - {fileID: 8300000, guid: b5cdfaedb54666c44b73991afde1ff4f, type: 3}
+    - {fileID: 8300000, guid: b9b025f30ce6ede4ca6490ae6c8853aa, type: 3}
+    - {fileID: 8300000, guid: 4909df95715a4734c8932603f0a98b6d, type: 3}
+    - {fileID: 8300000, guid: 46566a59dece7c3418d8d4d78fd146e8, type: 3}
+  - name: stepW
+    clips:
+    - {fileID: 8300000, guid: bf951828fac1ad248b91183c24ea5128, type: 3}
+    - {fileID: 8300000, guid: 3541036b9a4834e4cb5395bc4c67badf, type: 3}
+    - {fileID: 8300000, guid: 6dbdd620d71b45f448c4b49865e04000, type: 3}
+    - {fileID: 8300000, guid: 506fae8389d13aa4a9707bfdec9caf6e, type: 3}
+    - {fileID: 8300000, guid: 820b3883dfcbf8247be9f829a647060f, type: 3}
+  - name: swing
+    clips:
+    - {fileID: 8300000, guid: 72e035e11fee65449be5a8d87e382e9a, type: 3}
+    - {fileID: 8300000, guid: 5c3a1723931488f4c92f7b9006e82155, type: 3}
+    - {fileID: 8300000, guid: 31805e8fc84d70347a49ebca5dd2440e, type: 3}
+    - {fileID: 8300000, guid: 07c4f2dc6294f2549908d016b8145542, type: 3}
+  - name: swingH
+    clips:
+    - {fileID: 8300000, guid: 04ff62312305f884bb7394b21e5dfc52, type: 3}
+    - {fileID: 8300000, guid: b0364812b4371d541a4fe61097024fbc, type: 3}
+    - {fileID: 8300000, guid: ede2b2e6fc713054ca7ae72db3aa6edb, type: 3}
+    - {fileID: 8300000, guid: 1158f18d9282c784e8e50238118edbe8, type: 3}
+  - name: thud
+    clips:
+    - {fileID: 8300000, guid: 10f3af23acceeec4a99512cf288ea553, type: 3}
+    - {fileID: 8300000, guid: 4fe9281a6d95f924289b0cfef4fc90e8, type: 3}
+    - {fileID: 8300000, guid: 24b889049b6da1e4da3f6a1a454ec180, type: 3}
+  - name: thudH
+    clips:
+    - {fileID: 8300000, guid: a86ea6f9a78fa694482df590391c62fe, type: 3}
+    - {fileID: 8300000, guid: e45feb410df62844b994abdfb0fdda18, type: 3}
+  - name: wood
+    clips:
+    - {fileID: 8300000, guid: 0ecad46f18cdf1943bbba6a5b0264309, type: 3}
+    - {fileID: 8300000, guid: 5376d5fb68b0dd54b92c72b85b36108c, type: 3}

@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e81c127d23775644893ffa77d5ff6059, type: 3}
   m_Name: PhaserBloom
-  m_EditorClassIdentifier: Assembly-CSharp::Ofuda.Rendering.PhaserBloomFeature
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Rendering.PhaserBloomFeature
   m_Active: 1
   shader: {fileID: 4800000, guid: 7bd7cc1b981de874399671578e6b3650, type: 3}
 --- !u!114 &11400000
