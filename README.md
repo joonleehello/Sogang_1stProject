@@ -1,2 +1,2 @@
-# Sogang_1stProejct
+# Sogang_1stProject
 Prototype of Sogang's first project.
