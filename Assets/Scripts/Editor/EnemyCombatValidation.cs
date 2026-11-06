@@ -103,8 +103,114 @@ namespace Game.EditorTools
         };
         static void Fire(Proj shot) { World.Projectiles.Spawn(shot); World.Projectiles.GameTick(0.06f); }
 
+        static void StepEnemy(Enemy enemy, float dt = 1f / 60f)
+        {
+            GameClock.Advance(dt); enemy.GameTick(dt);
+            Call(enemy.Motor, "Before", dt); Physics2D.SyncTransforms(); Physics2D.Simulate(dt);
+            enemy.Motor.GameTick(dt); Call(enemy, "PostPhysics", dt);
+        }
+
+        static BoxCollider2D Platform(Vector2 center, Vector2 size)
+        {
+            var c = Ground(center, size, "OneWay");
+            var eff = c.gameObject.AddComponent<PlatformEffector2D>();
+            eff.useOneWay = true; eff.surfaceArc = 180; c.usedByEffector = true;
+            return c;
+        }
+
         static void Run()
         {
+            Test("recovery interruptions release both tokens and allow another attack", () =>
+            {
+                Ground(new Vector2(0,-.5f),new Vector2(16,1)); Player(1);
+                var a=Spawn(EnemyKind.Swordsman,5); var b=Spawn(EnemyKind.Swordsman,7);
+                Check(World.RequestToken(a) && World.RequestToken(b),"setup tokens");
+                foreach(var e in new[]{a,b})
+                {
+                    e.Atk=e.Def.Find("slash"); e.Set("rec"); e.Flinch();
+                    Check(!e.hasToken && e.Atk==null && e.State=="flinch","recovery token leaked");
+                }
+                var next=Spawn(); next.GameTick(.01f);
+                Check(next.State=="wind" && next.hasToken,"other enemy cannot attack after interruption");
+            });
+            Test("overlapping player does not prevent facing/attack", () =>
+            {
+                Ground(new Vector2(0,-.5f),new Vector2(12,1)); Player(0); var e=Spawn();
+                e.GameTick(.01f); Check(e.State=="wind","zero horizontal gap prevents attack");
+            });
+            Test("leap telegraph catches intervening one-way platform", () =>
+            {
+                Ground(new Vector2(0,-.5f),new Vector2(16,1));
+                Platform(new Vector2(2.7f,1.14f),new Vector2(1.4f,.12f));
+                Player(3); var e=Spawn(EnemyKind.Leaper);
+                Call(e,"BeginAttack",e.Def.Find("dive")); e.GameTick(.22f);
+                Check(Get<bool>(e,"leapLandingValid"),"missing prediction");
+                var marker=Get<Vector2>(e,"leapLanding"); Near(marker.y,1.2f,"marker missed upper platform",.02f);
+                Call(e,"StartActive");
+                for(int i=0;i<150 && e.State=="act";i++) StepEnemy(e);
+                Check(e.State=="rec","did not recover on upper platform");
+                Near(e.Feet.y,marker.y,"upper platform landing height",.08f);
+                Near(e.Feet.x,marker.x,"upper platform landing x",.2f);
+            });
+            foreach(string layer in new[]{"Ground","OneWay"}) Test("ledge corner contact finishes leap: "+layer, () =>
+            {
+                if(layer=="OneWay") Platform(new Vector2(0,-.06f),new Vector2(2,.12f));
+                else Ground(new Vector2(0,-.5f),new Vector2(2,1));
+                Player(8); var e=Spawn(EnemyKind.Leaper); e.Motor.Teleport(new Vector2(1+e.Motor.width*.5f-.006f,.05f));
+                e.Atk=e.Def.Find("dive"); e.Set("act"); e.Vx=0; e.Motor.Vy=-1; World.RequestToken(e);
+                for(int i=0;i<60 && e.State=="act";i++) StepEnemy(e);
+                Check(e.Motor.OnGround && e.State=="rec","corner resting without landing: "+e.State+" at "+e.Feet);
+                for(int i=0;i<90 && e.State=="rec";i++) StepEnemy(e);
+                Check(!e.hasToken,"corner landing kept token");
+            });
+            Test("leap watchdog releases token without spawning a false landing wave", () =>
+            {
+                Player(8); Combat(); var e=Spawn(EnemyKind.Boss,0,5);
+                e.Atk=e.Def.Find("slam"); e.Set("act"); World.RequestToken(e);
+                e.GameTick(4.1f);
+                Check(e.State=="rec" && !e.hasToken && !e.AtkActive(),"stuck leap not recovered");
+                Check(World.Projectiles.All.Count==0,"watchdog fabricated a ground impact");
+            });
+            Test("shared motor: player corner support and platform drop-through", () =>
+            {
+                Platform(new Vector2(0,-.06f),new Vector2(2,.12f)); var p=Player();
+                p.Motor.Teleport(new Vector2(1+p.Motor.width*.5f-.006f,.05f)); p.Motor.Vy=-1;
+                for(int i=0;i<30;i++)
+                {
+                    Call(p.Motor,"Before",1f/60); Physics2D.SyncTransforms(); Physics2D.Simulate(1f/60); p.Motor.GameTick(1f/60);
+                }
+                Check(p.Motor.OnGround && p.Motor.OnOneWay,"player corner unsupported");
+                p.Motor.DropThrough(1);
+                for(int i=0;i<15;i++)
+                {
+                    Call(p.Motor,"Before",1f/60); Physics2D.Simulate(1f/60); p.Motor.GameTick(1f/60);
+                }
+                Check(!p.Motor.OnGround && p.Feet.y<-.2f,"contact fallback prevents drop-through");
+            });
+            Test("wall side contact is not ground support", () =>
+            {
+                Ground(new Vector2(.4f,0),new Vector2(.2f,10)); var p=Player(0);
+                p.Motor.Teleport(new Vector2(.3f-p.Motor.width*.5f,2));
+                for(int i=0;i<10;i++)
+                {
+                    p.Motor.Vx=1; Call(p.Motor,"Before",1f/60);
+                    Physics2D.SyncTransforms(); Physics2D.Simulate(1f/60); p.Motor.GameTick(1f/60);
+                    Check(!p.Motor.OnGround,"wall produced false grounded state");
+                }
+            });
+            Test("leap prediction accounts for solid wall and ceiling", () =>
+            {
+                Ground(new Vector2(0,-.5f),new Vector2(16,1));
+                Ground(new Vector2(1.5f,2),new Vector2(.2f,4));
+                Ground(new Vector2(0,2.5f),new Vector2(2,.2f));
+                Player(3); var e=Spawn(EnemyKind.Leaper);
+                Call(e,"BeginAttack",e.Def.Find("dive")); e.GameTick(.22f);
+                var marker=Get<Vector2>(e,"leapLanding"); Check(Get<bool>(e,"leapLandingValid"),"no solid prediction");
+                Call(e,"StartActive");
+                for(int i=0;i<180 && e.State=="act";i++) StepEnemy(e);
+                Check(e.State=="rec","solid collision stuck");
+                Near(e.Feet.y,marker.y,"solid landing y",.1f); Near(e.Feet.x,marker.x,"solid landing x",.2f);
+            });
             Test("sweep: tunnelling, reverse, parallel miss, stationary overlap, endpoint, behind", () =>
             {
                 var box = new Box(1, 0, 1, 1); var half = Vector2.one * 0.1f;

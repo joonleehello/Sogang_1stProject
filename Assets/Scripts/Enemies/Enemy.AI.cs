@@ -16,6 +16,7 @@ namespace Game.Enemies
         bool aimLocked;
         Vector2 leapLanding;
         float leapVelocity;
+        bool leapLandingValid;
         float observedSwing = -1, evadeAt;
         bool evadePending;
 
@@ -152,7 +153,7 @@ namespace Game.Enemies
                     }
                     TurnToward();
                     Cd -= dt * sm;
-                    bool facingPlayer = Sgn(dx) == Facing;
+                    bool facingPlayer = Mathf.Abs(dx) < 0.06f || Sgn(dx) == Facing;
                     // spacing goal re-rolled now and then; enemies waiting their turn hang back a step
                     if (now >= wantUntil)
                     {
@@ -221,6 +222,12 @@ namespace Game.Enemies
                     {
                         if (Motor.Vy > 0) Anim("jump", 1); else AtkFrames(a, 'a', St, 0.35f);
                         if (onGround && St > 0.05f) { EndActive(); break; }
+                        // An unexpected collision must not hold the active attack/token forever.
+                        if (St > 4f)
+                        {
+                            vx = 0; leapLandingValid = false;
+                            World.ReleaseToken(this); Set("rec");
+                        }
                     }
                     else
                     {
@@ -373,7 +380,7 @@ namespace Game.Enemies
             var bounds = Motor.XBounds ?? World.LevelBounds.AsVector;
             float target = Mathf.Clamp(attackAim.x, bounds.x + 0.4f, bounds.y - 0.4f);
             leapVelocity = Mathf.Clamp((target - Feet.x) / Mathf.Max(0.2f, flight), -6.2f, 6.2f);
-            leapLanding = new Vector2(Feet.x + leapVelocity * flight, ground);
+            leapLandingValid = PredictLeapLanding(leapVelocity, out leapLanding);
         }
 
         void StartActive()
@@ -429,6 +436,7 @@ namespace Game.Enemies
             var a = Atk;
             if (a.leap)
             {
+                vx = 0;
                 var feet = Feet;
                 World.Shake(a.red ? 0.07f : 0.04f, 0.18f);
                 FxBack?.Burst(feet, 16, Color.black, 2.6f, PartKind.Ink, new PartOpts(size: 0.05f, grav: -4f, max: 0.5f));

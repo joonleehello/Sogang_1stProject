@@ -72,7 +72,7 @@ namespace Game.Enemies
             if (Atk != null && Atk.lockAim && aimLocked && (State == "wind" || State == "act" && Atk.leap))
             {
                 Color warning = Atk.red ? Palette.Red : Color.white;
-                if (Atk.leap)
+                if (Atk.leap && leapLandingValid)
                 {
                     g.Line(leapLanding + new Vector2(-0.45f, 0.06f), leapLanding + new Vector2(0.45f, 0.06f), 0.035f, warning);
                     g.Arc(leapLanding + new Vector2(0, 0.08f), 0.18f, 0, Mathf.PI, 0.025f, warning);

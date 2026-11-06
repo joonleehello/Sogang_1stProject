@@ -167,7 +167,12 @@ namespace Game.Enemies
         }
 
         // ---------------------------------------------------------------- actor helpers
-        public void Set(string state) { State = state; St = 0; }
+        public void Set(string state)
+        {
+            // Interruptions (including recovery -> flinch/block) must never strand a token.
+            if (hasToken && state != "wind" && state != "act" && state != "rec") World.ReleaseToken(this);
+            State = state; St = 0;
+        }
 
         public Vector2 Head() { var p = Feet; return new Vector2(p.x - Facing * H * 0.02f, p.y + H * 0.9f); }
         public Vector2 Chest() { var p = Feet; return new Vector2(p.x, p.y + H * 0.62f); }

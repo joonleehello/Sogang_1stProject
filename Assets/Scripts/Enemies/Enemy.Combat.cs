@@ -158,6 +158,7 @@ namespace Game.Enemies
         {
             if (!Armored() && State != "parried" && State != "sealed" && State != "bound")
             {
+                Atk = null;
                 Set("flinch"); vx = -Facing * 1.1f * Def.knockResist;
             }
         }
