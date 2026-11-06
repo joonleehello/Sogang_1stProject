@@ -32,6 +32,10 @@ MonoBehaviour:
   engageRange: 6.2
   retreatRange: 0
   evades: 0
+  reactionDelay: 0.1
+  eliteReactionDelay: 0.07
+  repeatWeight: 0.35
+  attackSpacing: 0.18
   attacks:
   - id: jab
     red: 0
@@ -53,11 +57,25 @@ MonoBehaviour:
     proj: 0
     leap: 0
     noFx: 0
+    hitboxPadding: 0.06
+    ignoresTerrain: 0
+    cooldown: 0
+    preferredDistance: 0.95
+    distanceBias: 0.65
+    missRecovery: 0.12
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 0
+    aimLockLead: 0.25
   - id: smash
     red: 1
     wind: 0.75
     act: 0.14
-    rec: 0.8
+    rec: 1.05
     reach: {x: -0.19999999, y: 1.9, z: -0.099999994, w: 1.6999999}
     dmg: 26
     lunge: 1.1999999
@@ -73,3 +91,17 @@ MonoBehaviour:
     proj: 0
     leap: 0
     noFx: 0
+    hitboxPadding: 0.06
+    ignoresTerrain: 0
+    cooldown: 1.8
+    preferredDistance: 1.0
+    distanceBias: 0.65
+    missRecovery: 0.12
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 0
+    aimLockLead: 0.25

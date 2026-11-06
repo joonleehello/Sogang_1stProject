@@ -10,6 +10,7 @@ namespace Game.Enemies
     public partial class Enemy
     {
         static readonly List<Vector2> pts = new();
+        Transform attackFx;
 
         public void RealTick(float realDt)
         {
@@ -24,7 +25,7 @@ namespace Game.Enemies
             var feet = Feet;
             float alpha = State == "enter" ? Mathf.Min(1, St * 4) : 1;
             int side = SgnOr(World.CamCenterX - feet.x, 1);
-            bool showFx = (State == "act" || State == "rec") && Atk != null && !Atk.noFx;
+            bool showFx = State == "act" && Atk != null && !Atk.noFx && (!Atk.leap || Motor.Vy < 2f);
             Color? glow = null; float glowA = 0;
             if (State == "wind" && Atk != null)
             {
@@ -34,14 +35,56 @@ namespace Game.Enemies
             }
             var body = BodyColor();
             Sprite.Draw(Facing, body, World.Rim, side, alpha, showFx ? (Atk.red ? Palette.Red : Color.white) : (Color?)null, glow, glowA);
+            FitAttackFx(showFx);
             if (Deco) { DrawDeco(Deco, side, body); Deco.Flush(); }
             // World.WorldUi is cleared at order 790 and flushed at 850 by CombatDirector
             if (World.WorldUi) DrawGauge(World.WorldUi);
         }
 
+        // Only the enemy's effect child is fitted; the body animation and shared renderer stay intact.
+        void FitAttackFx(bool visible)
+        {
+            if (!attackFx) attackFx = Sprite.transform.Find("Fx");
+            if (!attackFx) return;
+            attackFx.localPosition = Vector3.zero;
+            attackFx.localScale = Vector3.one;
+            if (!visible || Atk == null) return;
+            var b = Atk.fxBounds; var r = Atk.reach;
+            if (b.y <= b.x || b.w <= b.z) return;
+            float sx = (r.y - r.x) / (H * (b.y - b.x));
+            float sy = (r.w - r.z) / (H * (b.w - b.z));
+            attackFx.localScale = new Vector3(sx, sy, 1);
+            attackFx.localPosition = new Vector3(Facing * ((r.x + r.y) / (2 * H) - sx * (b.x + b.y) / 2),
+                (r.z + r.w) / (2 * H) - sy * (b.z + b.w) / 2, 0);
+        }
+
         void DrawDeco(ShapeBatch g, int side, Color body)
         {
             float s = H / 1.4f, real = World.Real;
+            // A persistent timed FX line could outlive a short active window. Draw it from
+            // the current blade box instead, so it follows the lunge and disappears in recovery.
+            if (State == "act" && Atk != null && Atk.red && !Atk.leap && !Atk.noFx)
+            {
+                var blade = AtkBox();
+                float y = Mathf.Clamp(Chest().y, blade.yMin, blade.yMax);
+                g.Line(new Vector2(blade.xMin, y), new Vector2(blade.xMax, y), 0.04f, Palette.Red);
+            }
+            if (Atk != null && Atk.lockAim && aimLocked && (State == "wind" || State == "act" && Atk.leap))
+            {
+                Color warning = Atk.red ? Palette.Red : Color.white;
+                if (Atk.leap)
+                {
+                    g.Line(leapLanding + new Vector2(-0.45f, 0.06f), leapLanding + new Vector2(0.45f, 0.06f), 0.035f, warning);
+                    g.Arc(leapLanding + new Vector2(0, 0.08f), 0.18f, 0, Mathf.PI, 0.025f, warning);
+                }
+                else if (Atk.Thrown && State == "wind")
+                {
+                    Vector2 hand = Feet + new Vector2(Facing * H * 0.2f, H * 0.62f);
+                    Vector2 direction = (attackAim + new Vector2(0, 0.9f) - hand).normalized;
+                    warning.a = 0.5f;
+                    g.Line(hand, hand + direction * 0.8f, 0.02f, warning);
+                }
+            }
             // knight stand-in carries a drawn shield until it burns
             if (Def.shield && ShieldUp && State != "sealed")
             {

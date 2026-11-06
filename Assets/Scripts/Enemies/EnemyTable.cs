@@ -68,7 +68,52 @@ namespace Game.Enemies
                     };
                     break;
             }
+            ApplyBehavior(d);
             return d;
+        }
+
+        // Keep these authored defaults in sync with Resources/Enemies. Does not run on loaded assets.
+        static void ApplyBehavior(EnemyDefinition d)
+        {
+            d.reactionDelay = 0.1f; d.eliteReactionDelay = 0.07f;
+            d.repeatWeight = 0.35f; d.attackSpacing = 0.18f;
+            foreach (var a in d.attacks)
+            {
+                a.hitboxPadding = a.Thrown || a.leap ? 0 : 0.06f;
+                a.cooldown = a.red ? 1.8f : a.Thrown ? 1.2f : 0;
+                a.preferredDistance = (a.range.x + a.range.y) * 0.5f;
+                a.distanceBias = a.weight > 0 ? 0.65f : 0;
+                a.missRecovery = a.Thrown ? 0 : 0.12f;
+                a.lockAim = a.Thrown || a.leap; a.aimLockLead = a.leap ? 0.3f : 0.25f;
+            }
+            if (d.kind == EnemyKind.Swordsman)
+            {
+                var slash = d.Find("slash");
+                slash.preferredDistance = 0.9f; slash.recheckChain = true;
+                slash.eliteWind = 0.38f; slash.eliteRecovery = 0.18f;
+                slash.eliteChain = "eliteDelayed"; slash.eliteChainP = 0.8f;
+                d.Find("slash2").range = new Vector2(0, 2.2f);
+                var thrust = d.Find("thrust");
+                thrust.preferredDistance = 2.4f; thrust.cooldown = 2.2f; thrust.missRecovery = 0.2f;
+                var delayed = d.Find("slash2").Clone();
+                delayed.id = "eliteDelayed"; delayed.eliteOnly = true; delayed.wind = 0.5f; delayed.rec = 0.28f;
+                delayed.chain = "eliteThrust"; delayed.chainP = 0.45f; delayed.recheckChain = true;
+                var follow = thrust.Clone(); follow.id = "eliteThrust"; follow.eliteOnly = true; follow.weight = 0;
+                follow.wind = 0.65f; follow.rec = 0.85f; follow.range = new Vector2(0.65f, 3f);
+                d.attacks.Add(delayed); d.attacks.Add(follow);
+                // Existing ninja active-frame FX alpha bounds, measured from the source PNGs
+                // (220 px/u, feet pivot 112,12). Fit the effect rather than extending invisible damage.
+                foreach (var a in d.attacks)
+                    a.fxBounds = a.anim == "atk1"
+                        ? new Vector4(-32f / 220, 343f / 220, 5f / 220, 240f / 220)
+                        : new Vector4(-28f / 220, 355f / 220, 5f / 220, 336f / 220);
+            }
+            if (d.kind == EnemyKind.Monk) d.Find("smash").rec = 1.05f;
+            if (d.kind == EnemyKind.Leaper)
+            {
+                d.Find("dive").wind = 0.5f; d.Find("dive").rec = 0.7f;
+                d.Find("diveRed").wind = 0.65f; d.Find("diveRed").rec = 0.85f;
+            }
         }
 
         static void Body(EnemyDefinition d, string sheet, float heightPx, int hp, float speedPx, int[] req, float prefPx,

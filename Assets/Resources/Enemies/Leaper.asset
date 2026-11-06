@@ -32,12 +32,16 @@ MonoBehaviour:
   engageRange: 6.2
   retreatRange: 0
   evades: 1
+  reactionDelay: 0.1
+  eliteReactionDelay: 0.07
+  repeatWeight: 0.35
+  attackSpacing: 0.18
   attacks:
   - id: dive
     red: 0
-    wind: 0.36
+    wind: 0.5
     act: 0.5
-    rec: 0.55
+    rec: 0.7
     reach: {x: -0.29999998, y: 1.1999999, z: -0.099999994, w: 1.5}
     dmg: 14
     lunge: 0
@@ -53,11 +57,25 @@ MonoBehaviour:
     proj: 0
     leap: 1
     noFx: 0
+    hitboxPadding: 0
+    ignoresTerrain: 0
+    cooldown: 0
+    preferredDistance: 3.19999995
+    distanceBias: 0.65
+    missRecovery: 0.12
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 1
+    aimLockLead: 0.3
   - id: diveRed
     red: 1
-    wind: 0.5
+    wind: 0.65
     act: 0.5
-    rec: 0.65
+    rec: 0.85
     reach: {x: -0.39999998, y: 1.3, z: -0.099999994, w: 1.5}
     dmg: 20
     lunge: 0
@@ -73,6 +91,20 @@ MonoBehaviour:
     proj: 0
     leap: 1
     noFx: 0
+    hitboxPadding: 0
+    ignoresTerrain: 0
+    cooldown: 1.8
+    preferredDistance: 3.19999995
+    distanceBias: 0.65
+    missRecovery: 0.12
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 1
+    aimLockLead: 0.3
   - id: cut
     red: 0
     wind: 0.36
@@ -93,3 +125,17 @@ MonoBehaviour:
     proj: 0
     leap: 0
     noFx: 0
+    hitboxPadding: 0.06
+    ignoresTerrain: 0
+    cooldown: 0
+    preferredDistance: 0.7
+    distanceBias: 0.65
+    missRecovery: 0.12
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 0
+    aimLockLead: 0.25

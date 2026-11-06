@@ -82,48 +82,31 @@ namespace Game.Combat
                     }
                     continue;
                 }
-                pr.pos += pr.vel * dt;
+                Vector2 from = pr.pos;
+                Vector2 destination = from + pr.vel * dt;
+                pr.pos = destination;
                 if (pr.kind == Proj.Kind.Talisman) pr.vel.y -= 1.2f * dt; // thrown slips arc down
                 if (pr.kind == Proj.Kind.Wave)
                 {
                     float gy = pr.gy;
-                    if (p && combat && !pr.hit.Contains(p) && Mathf.Abs(p.Feet.x - pr.pos.x) < 0.36f && p.Feet.y < gy + 0.5f && p.Feet.y > gy - 0.3f)
+                    // Keep the ground hazard's feet-height rules, but sweep its path too.
+                    var waveFrom = new Vector2(from.x, gy + 0.25f);
+                    var waveTo = new Vector2(destination.x, gy + 0.25f);
+                    float wall = WallTime(waveFrom, waveTo, new Vector2(0.22f, 0.44f));
+                    if (p && combat && !pr.hit.Contains(p) && p.Feet.y < gy + 0.5f && p.Feet.y > gy - 0.3f
+                        && new Box(p.Feet.x - 0.36f, gy, 0.72f, 0.5f).Sweep(waveFrom, waveTo, Vector2.zero, out float t) && t < wall)
                     {
                         pr.hit.Add(p);
-                        combat.EnemyHitsPlayer(pr.from, true, pr.dmg, pr.pos.x - pr.vel.x, null);
+                        combat.EnemyHitsPlayer(pr.from, true, pr.dmg, Mathf.Lerp(from.x, destination.x, t) - Mathf.Sign(pr.vel.x) * 0.3f, null);
                     }
+                    pr.pos = Vector2.Lerp(from, destination, Mathf.Min(1, wall));
+                    if (wall <= 1) pr.life = 0;
                     if (fx && Random.value < 0.6f) fx.Burst(new Vector2(pr.pos.x, gy + 0.04f), 1, Palette.Hex(0x1a1210), 1.2f, PartKind.Ink, new PartOpts(size: 0.06f, grav: 0.6f, max: 0.4f));
                     continue;
                 }
-                if (pr.owner == Proj.Owner.Enemy)
-                {
-                    if (p && combat && !pr.hit.Contains(p) && Mathf.Abs(p.Feet.x - pr.pos.x) < 0.24f && pr.pos.y < p.Feet.y + 1.5f && pr.pos.y > p.Feet.y)
-                    {
-                        pr.hit.Add(p);
-                        var r = combat.EnemyHitsPlayer(pr.from, pr.red, pr.dmg, pr.pos.x - pr.vel.x * 0.05f, pr);
-                        if (r == "dodge") pr.hit.Add(p);
-                    }
-                }
-                else
-                {
-                    if (CombatDirector.OnProj != null && CombatDirector.OnProj(pr)) { pr.life = 0; continue; }
-                    var es = World.Enemies;
-                    for (int j = 0; j < es.Count; j++)
-                    {
-                        var e = es[j];
-                        if (!e || !e.Alive() || pr.hit.Contains(e) || e.State == "enter") continue;
-                        var box = new Box(pr.pos.x - pr.w / 2, pr.pos.y - pr.h / 2, pr.w, pr.h);
-                        if (!box.Overlaps(e.HurtBox())) continue;
-                        pr.hit.Add(e);
-                        Hits(pr, e);
-                        if (pr.kind != Proj.Kind.Windcut && pr.el != Element.Wind) { pr.life = 0; break; }
-                    }
-                }
-                if (LevelQuery.PointSolid(pr.pos) || pr.pos.y < World.LevelBottom - 0.4f)
-                {
-                    if (pr.life > 0 && fx) fx.Burst(pr.pos, 5, pr.owner == Proj.Owner.Player ? Palette.Talisman : Color.white, 1.2f, PartKind.Paper, new PartOpts(size: 0.025f, grav: -3f, max: 0.4f));
-                    pr.life = 0;
-                }
+                ResolveFlight(pr, from, destination);
+                if (pr.pos.y < World.LevelBottom - 0.4f) pr.life = 0;
+
             }
             var b = World.Bounds;
             for (int i = projs.Count - 1; i >= 0; i--)
@@ -132,6 +115,81 @@ namespace Game.Combat
                 if (pr.life > 0 && pr.pos.x > b.min - 6f && pr.pos.x < b.max + 6f) continue;
                 projs.RemoveAt(i);
             }
+        }
+
+        readonly List<(float time, Enemy enemy)> contacts = new();
+
+        static float WallTime(Vector2 from, Vector2 destination, Vector2 size)
+        {
+            Vector2 delta = destination - from;
+            float length = delta.magnitude, wall = float.PositiveInfinity;
+            foreach (var hit in Physics2D.BoxCastAll(from, size, 0, length > 0 ? delta / length : Vector2.right,
+                         length, LayerMask.GetMask("Ground")))
+                if (hit.collider && !hit.collider.isTrigger) wall = Mathf.Min(wall, length > 0 ? hit.distance / length : 0);
+            return wall;
+        }
+
+        // Solid geometry and actor hurt boxes share the same segment parameter. A wall wins ties.
+        void ResolveFlight(Proj pr, Vector2 from, Vector2 destination)
+        {
+            Vector2 delta = destination - from;
+            Vector2 size = new Vector2(pr.w, pr.h);
+            float wall = WallTime(from, destination, size);
+
+            var player = World.Player;
+            contacts.Clear();
+            if (pr.owner == Proj.Owner.Enemy)
+            {
+                if (player && World.Combat && !pr.hit.Contains(player)
+                    && player.HurtBox().Sweep(from, destination, size * 0.5f, out float t) && t < wall)
+                {
+                    pr.pos = Vector2.Lerp(from, destination, t);
+                    pr.hit.Add(player);
+                    string outcome = World.Combat.EnemyHitsPlayer(pr.from, pr.red, pr.dmg,
+                        pr.pos.x - Mathf.Sign(delta.x) * 0.3f, pr);
+                    // A reflected projectile starts its return trip on the next tick, never hits behind this contact.
+                    if (outcome == "parry" || pr.life <= 0) return;
+                }
+            }
+            else
+            {
+                foreach (var enemy in World.Enemies)
+                    if (enemy && enemy.Alive() && enemy.State != "enter" && !pr.hit.Contains(enemy)
+                        && enemy.HurtBox().Sweep(from, destination, size * 0.5f, out float t) && t < wall)
+                        contacts.Add((t, enemy));
+                contacts.Sort((a, b) => a.time.CompareTo(b.time));
+                float cursor = 0;
+                foreach (var contact in contacts)
+                {
+                    if (ProbeProps(pr, from, destination, cursor, contact.time)) return;
+                    cursor = contact.time;
+                    pr.pos = Vector2.Lerp(from, destination, contact.time);
+                    pr.hit.Add(contact.enemy);
+                    Hits(pr, contact.enemy);
+                    if (pr.kind != Proj.Kind.Windcut && pr.el != Element.Wind) { pr.life = 0; return; }
+                }
+                if (ProbeProps(pr, from, destination, cursor, Mathf.Min(1, wall))) return;
+            }
+            pr.pos = Vector2.Lerp(from, destination, Mathf.Min(1, wall));
+            if (wall <= 1)
+            {
+                World.Fx?.Burst(pr.pos, 5, pr.owner == Proj.Owner.Player ? Palette.Talisman : Color.white,
+                    1.2f, PartKind.Paper, new PartOpts(size: 0.025f, grav: -3f, max: 0.4f));
+                pr.life = 0;
+            }
+        }
+
+        // Preserve the existing point-based stage hook for bamboo/thickets. Actor/terrain ordering above is exact.
+        static bool ProbeProps(Proj pr, Vector2 from, Vector2 to, float start, float end)
+        {
+            if (CombatDirector.OnProj == null || end < start) return false;
+            int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(from, to) * (end - start) / 0.05f));
+            for (int i = 0; i <= steps; i++)
+            {
+                pr.pos = Vector2.Lerp(from, to, Mathf.Lerp(start, end, (float)i / steps));
+                if (CombatDirector.OnProj(pr)) { pr.life = 0; return true; }
+            }
+            return false;
         }
 
         /// <summary>A player-owned projectile reaches an enemy (prototype projectileHits).</summary>

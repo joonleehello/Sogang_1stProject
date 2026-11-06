@@ -236,7 +236,7 @@ namespace Game.Combat
             {
                 var e = es[i];
                 if (!e || !e.AtkActive()) continue;
-                if (!e.AtkBox().Overlaps(p.HurtBox())) continue;
+                if (!e.CanHit(p.HurtBox())) continue;
                 e.AtkHitDone = true;
 
                 EnemyHitsPlayer(e, e.Atk.red, e.Atk.dmg, e.Feet.x, null);
