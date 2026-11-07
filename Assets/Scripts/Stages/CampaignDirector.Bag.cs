@@ -45,8 +45,8 @@ namespace Game.Stages
                 var items = new List<BagItem>();
                 foreach (var s in Seals.All)
                     items.Add(RunState.Owned.Contains(s.id)
-                        ? new BagItem { id = s.id, name = s.name, icon = "seal", state = RunState.Equipped.Contains(s.id) ? "equipped" : "owned", tag = $"칸 {s.cost}" }
-                        : new BagItem { id = s.id, name = "?", icon = "seal", state = "locked", tag = $"칸 {s.cost}" });
+                        ? new BagItem { id = s.id, name = s.name, icon = s.Icon, state = RunState.Equipped.Contains(s.id) ? "equipped" : "owned", tag = $"칸 {s.cost}" }
+                        : new BagItem { id = s.id, name = "?", icon = s.Icon, state = "locked", tag = $"칸 {s.cost}" });
                 return new List<BagColumn>
                 {
                     new() { items = items.GetRange(0, Mathf.Min(6, items.Count)) },

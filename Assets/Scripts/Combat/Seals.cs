@@ -8,6 +8,8 @@ namespace Game.Combat
         public readonly string id, name;
         public readonly int cost;
         public SealDef(string id, string name, int cost) { this.id = id; this.name = name; this.cost = cost; }
+        /// <summary>IconSet id of this seal's own picture (Art/Icons/seal_&lt;id&gt;.png); falls back to "seal".</summary>
+        public string Icon => "seal_" + id;
     }
 
     /// <summary>

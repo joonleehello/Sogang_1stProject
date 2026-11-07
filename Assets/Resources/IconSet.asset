@@ -71,8 +71,52 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 0d874094e8590f94cb79a551ad9e83e1, type: 3}
   - id: seal
     sprite: {fileID: 21300000, guid: 9b3a77c9164842a46bafcc4b3b7ae3e6, type: 3}
+  - id: seal_barrier
+    sprite: {fileID: 21300000, guid: f6366d8e18d58134caecc78a5ffcab4f, type: 3}
+  - id: seal_barrier_locked
+    sprite: {fileID: 21300000, guid: 4d10292586d15a847b2859f6fdc6f695, type: 3}
+  - id: seal_bloodPrice
+    sprite: {fileID: 21300000, guid: 38c27f68d898102429babb837a56a299, type: 3}
+  - id: seal_bloodPrice_locked
+    sprite: {fileID: 21300000, guid: de02cb4b9cd635743a6aac28c06a9c44, type: 3}
+  - id: seal_chain
+    sprite: {fileID: 21300000, guid: 4caa7d1a4f8e08e40ab770649ab37c19, type: 3}
+  - id: seal_chain_locked
+    sprite: {fileID: 21300000, guid: 8f6de80e90b8f3544b9af4f287911fd0, type: 3}
   - id: seal_locked
     sprite: {fileID: 21300000, guid: 369c5b32ca7be8a49a37fabb41ac926a, type: 3}
+  - id: seal_longSeal
+    sprite: {fileID: 21300000, guid: 336190351aa8a3b4dbe011554e2fa50b, type: 3}
+  - id: seal_longSeal_locked
+    sprite: {fileID: 21300000, guid: 019dd682242658e4f815d537e987a38e, type: 3}
+  - id: seal_perfectTwo
+    sprite: {fileID: 21300000, guid: 32bd45a4d47809c4ebd5c3206792024e, type: 3}
+  - id: seal_perfectTwo_locked
+    sprite: {fileID: 21300000, guid: 9502eaf32382abe41a94cb6c4fb8fadd, type: 3}
+  - id: seal_recover
+    sprite: {fileID: 21300000, guid: 57fe976a21cf81b438e53efe441e6c20, type: 3}
+  - id: seal_recover_locked
+    sprite: {fileID: 21300000, guid: cb3aad77d0b55714d80734ba2c7558ea, type: 3}
+  - id: seal_slowBurn
+    sprite: {fileID: 21300000, guid: af9905bc422c0d345ba74fbd454c6d5d, type: 3}
+  - id: seal_slowBurn_locked
+    sprite: {fileID: 21300000, guid: 3462af5b93fe5914089daa420d79dc19, type: 3}
+  - id: seal_swift
+    sprite: {fileID: 21300000, guid: e752509a98537a14380cf9d16813c7b3, type: 3}
+  - id: seal_swift_locked
+    sprite: {fileID: 21300000, guid: 82b6f90118ea58348ad7d332f7fca511, type: 3}
+  - id: seal_thirdCut
+    sprite: {fileID: 21300000, guid: 115b64af13cde60468f7a075898ea949, type: 3}
+  - id: seal_thirdCut_locked
+    sprite: {fileID: 21300000, guid: 468dbc486a4306749b79481d5e23088b, type: 3}
+  - id: seal_wideParryLowHp
+    sprite: {fileID: 21300000, guid: c453077ff4f4f8343a82379125d2115b, type: 3}
+  - id: seal_wideParryLowHp_locked
+    sprite: {fileID: 21300000, guid: d73d929dd73c64240874483dcbfaaccb, type: 3}
+  - id: seal_windCut
+    sprite: {fileID: 21300000, guid: 8d61f20bf60b3784aa3af988e27a690d, type: 3}
+  - id: seal_windCut_locked
+    sprite: {fileID: 21300000, guid: 04489eb736c849e45a0f4a565c3c7fbe, type: 3}
   - id: shard
     sprite: {fileID: 21300000, guid: c285c8b6b8138db468213751bda4347a, type: 3}
   - id: shard_locked
