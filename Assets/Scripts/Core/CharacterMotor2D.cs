@@ -46,6 +46,7 @@ namespace Game.Core
 
         float dropUntil = -1, fallSpeed;
         PreStep pre;
+        readonly ContactPoint2D[] supportContacts = new ContactPoint2D[16];
 
         public int TickOrder => Core.TickOrder.Motors;
 
@@ -139,6 +140,23 @@ namespace Game.Core
                     var plat = Physics2D.OverlapBox(center, size, 0, oneWayMask);
                     // a platform only counts when the feet are on its top, not passing up through it
                     if (plat && feet.y >= plat.bounds.max.y - 0.04f) { OnGround = true; OnOneWay = true; }
+                }
+                // A corner of the full body can rest on a ledge outside the narrower probe.
+                // Use actual upward contacts as a fallback; wall/ceiling contacts never ground us.
+                if (!OnGround)
+                {
+                    int count = Body.GetContacts(supportContacts);
+                    int mask = groundMask | (Dropping ? 0 : oneWayMask.value);
+                    for (int i = 0; i < count; i++)
+                    {
+                        var contact = supportContacts[i];
+                        var other = contact.collider == Collider ? contact.otherCollider : contact.collider;
+                        if (!other || other.isTrigger || (mask & (1 << other.gameObject.layer)) == 0
+                            || contact.normal.y < 0.5f || contact.point.y > feet.y + Skin + 0.08f) continue;
+                        OnGround = true;
+                        OnOneWay = (oneWayMask.value & (1 << other.gameObject.layer)) != 0;
+                        break;
+                    }
                 }
             }
             if (OnGround && !was && fallSpeed > 2f) Landed?.Invoke(fallSpeed);

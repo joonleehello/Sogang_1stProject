@@ -32,6 +32,10 @@ MonoBehaviour:
   engageRange: 6.2
   retreatRange: 0
   evades: 0
+  reactionDelay: 0.1
+  eliteReactionDelay: 0.07
+  repeatWeight: 0.35
+  attackSpacing: 0.18
   attacks:
   - id: sweep
     red: 0
@@ -53,6 +57,20 @@ MonoBehaviour:
     proj: 0
     leap: 0
     noFx: 0
+    hitboxPadding: 0.06
+    ignoresTerrain: 0
+    cooldown: 0
+    preferredDistance: 1.3
+    distanceBias: 0.65
+    missRecovery: 0.12
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 0
+    aimLockLead: 0.25
   - id: sweep2
     red: 0
     wind: 0.3
@@ -73,6 +91,20 @@ MonoBehaviour:
     proj: 0
     leap: 0
     noFx: 0
+    hitboxPadding: 0.06
+    ignoresTerrain: 0
+    cooldown: 0
+    preferredDistance: 0.0
+    distanceBias: 0
+    missRecovery: 0.12
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 0
+    aimLockLead: 0.25
   - id: sweep3
     red: 0
     wind: 0.22
@@ -93,6 +125,20 @@ MonoBehaviour:
     proj: 0
     leap: 0
     noFx: 0
+    hitboxPadding: 0.06
+    ignoresTerrain: 0
+    cooldown: 0
+    preferredDistance: 0.0
+    distanceBias: 0
+    missRecovery: 0.12
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 0
+    aimLockLead: 0.25
   - id: thrust
     red: 1
     wind: 0.62
@@ -113,6 +159,20 @@ MonoBehaviour:
     proj: 0
     leap: 0
     noFx: 0
+    hitboxPadding: 0.06
+    ignoresTerrain: 0
+    cooldown: 1.8
+    preferredDistance: 3.35
+    distanceBias: 0.65
+    missRecovery: 0.12
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 0
+    aimLockLead: 0.25
   - id: slam
     red: 1
     wind: 0.5
@@ -133,6 +193,20 @@ MonoBehaviour:
     proj: 3
     leap: 1
     noFx: 0
+    hitboxPadding: 0
+    ignoresTerrain: 0
+    cooldown: 1.8
+    preferredDistance: 4.5
+    distanceBias: 0.65
+    missRecovery: 0.12
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 1
+    aimLockLead: 0.3
   - id: kunai
     red: 0
     wind: 0.45
@@ -153,6 +227,20 @@ MonoBehaviour:
     proj: 2
     leap: 0
     noFx: 1
+    hitboxPadding: 0
+    ignoresTerrain: 0
+    cooldown: 1.2
+    preferredDistance: 5.3
+    distanceBias: 0.65
+    missRecovery: 0
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 1
+    aimLockLead: 0.25
   - id: feint
     red: 0
     wind: 0.85
@@ -173,6 +261,20 @@ MonoBehaviour:
     proj: 0
     leap: 0
     noFx: 0
+    hitboxPadding: 0.06
+    ignoresTerrain: 0
+    cooldown: 0
+    preferredDistance: 1.4
+    distanceBias: 0.65
+    missRecovery: 0.12
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 0
+    aimLockLead: 0.25
   - id: spikes
     red: 1
     wind: 0.55
@@ -193,3 +295,17 @@ MonoBehaviour:
     proj: 4
     leap: 0
     noFx: 1
+    hitboxPadding: 0.06
+    ignoresTerrain: 0
+    cooldown: 1.8
+    preferredDistance: 4.5
+    distanceBias: 0.65
+    missRecovery: 0.12
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 0
+    aimLockLead: 0.25

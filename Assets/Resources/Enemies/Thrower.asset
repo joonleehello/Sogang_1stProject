@@ -32,6 +32,10 @@ MonoBehaviour:
   engageRange: 7.6
   retreatRange: 1.6999999
   evades: 1
+  reactionDelay: 0.1
+  eliteReactionDelay: 0.07
+  repeatWeight: 0.35
+  attackSpacing: 0.18
   attacks:
   - id: shuriken
     red: 0
@@ -53,6 +57,20 @@ MonoBehaviour:
     proj: 1
     leap: 0
     noFx: 1
+    hitboxPadding: 0
+    ignoresTerrain: 0
+    cooldown: 1.2
+    preferredDistance: 4.4
+    distanceBias: 0.65
+    missRecovery: 0
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 1
+    aimLockLead: 0.25
   - id: jab
     red: 0
     wind: 0.38
@@ -73,3 +91,17 @@ MonoBehaviour:
     proj: 0
     leap: 0
     noFx: 0
+    hitboxPadding: 0.06
+    ignoresTerrain: 0
+    cooldown: 0
+    preferredDistance: 0.7
+    distanceBias: 0.65
+    missRecovery: 0.12
+    eliteWind: 0
+    eliteRecovery: 0
+    recheckChain: 0
+    eliteChain:
+    eliteChainP: 0
+    eliteOnly: 0
+    lockAim: 0
+    aimLockLead: 0.25

@@ -52,6 +52,10 @@ namespace Game.Enemies
         public float retreatRange;
         [Tooltip("Sometimes steps out of the player's windup.")]
         public bool evades = true;
+        [Min(0)] public float reactionDelay = 0.1f;
+        [Min(0)] public float eliteReactionDelay = 0.07f;
+        [Range(0, 1)] public float repeatWeight = 0.35f;
+        [Min(0)] public float attackSpacing = 0.18f;
 
         public List<EnemyAttack> attacks = new();
 

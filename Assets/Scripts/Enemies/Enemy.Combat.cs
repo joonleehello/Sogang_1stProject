@@ -98,9 +98,19 @@ namespace Game.Enemies
         {
             if (Atk == null) return new Box(Feet.x, Feet.y, 0, 0);
             var r = Atk.reach;
-            // the blade lands where the lunge will carry it, so the parry moment matches the swing frame
-            float x1 = r.y + Atk.lunge * 0.08f;
+            // Movement carries the blade; padding only accounts for small sprite/contact tolerance.
+            float x1 = r.y + Mathf.Clamp(Atk.hitboxPadding, 0f, 0.3f);
             return Box.FromFeet(Feet, Facing, r.x, x1, r.z, r.w);
+        }
+
+        public bool CanHit(Box target)
+        {
+            if (Atk == null) return false;
+            var blade = AtkBox();
+            if (!blade.Overlaps(target)) return false;
+            if (Atk.ignoresTerrain) return true;
+            float y = Mathf.Clamp(target.Center.y, blade.yMin + 0.01f, blade.yMax - 0.01f);
+            return !Physics2D.Linecast(new Vector2(Feet.x, y), new Vector2(target.Center.x, y), LayerMask.GetMask("Ground"));
         }
 
         /// <summary>Hits do not interrupt: a committed attack (wind, act) always, the boss unless parried.</summary>
@@ -148,6 +158,7 @@ namespace Game.Enemies
         {
             if (!Armored() && State != "parried" && State != "sealed" && State != "bound")
             {
+                Atk = null;
                 Set("flinch"); vx = -Facing * 1.1f * Def.knockResist;
             }
         }

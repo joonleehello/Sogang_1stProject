@@ -1,0 +1,25 @@
+PASS sweep: tunnelling, reverse, parallel miss, stationary overlap, endpoint, behind
+PASS Resources/default parity + art: Swordsman
+PASS Resources/default parity + art: Thrower
+PASS Resources/default parity + art: Leaper
+PASS Resources/default parity + art: Monk
+PASS Resources/default parity + art: Boss
+PASS melee: padding independent of dash; Ground blocks; OneWay does not
+PASS attack phases and recovery FX
+PASS swordsman visible FX pixels match blade reach in both directions
+PASS red attack line follows active state and leaves no recovery trail
+PASS selection: repeat penalty, preferred range, cooldown, elite gating
+PASS elite mixed chain rechecks range and emits red warning
+PASS evade perception delay; committed windup stays committed
+PASS safe movement, ledges, wall, height separation, tokens
+PASS throw aim locks; blocked sight; corner melee fallback
+PASS projectile sweep: crosses player in one frame
+PASS projectile ordering: wall before player
+PASS projectile ordering: player before wall
+PASS white projectile parry + reflected return
+PASS red cannot parry; dodge iframe still avoids
+PASS player projectile orders multiple enemies by path
+PASS leap locked target, physics landing, recovery
+PASS Monk shield preserved and smash recovery authored
+PASS ground wave sweep and wall ordering
+PASS one-way support and retreat preserved
