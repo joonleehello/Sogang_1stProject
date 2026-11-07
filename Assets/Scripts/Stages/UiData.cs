@@ -28,6 +28,8 @@ namespace Game.Stages
     {
         public string id, name, icon, state, tag;
         public int cost;
+        /// <summary>Optional description under the big icon on the bag's right side (empty for now).</summary>
+        public string desc;
     }
 
     /// <summary>Result card after a stage, or the ending after the boss (prototype ctl.over).</summary>

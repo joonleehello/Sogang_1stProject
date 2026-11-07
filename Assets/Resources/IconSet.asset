@@ -13,8 +13,16 @@ MonoBehaviour:
   m_Name: IconSet
   m_EditorClassIdentifier: Assembly-CSharp::Game.Core.IconSet
   entries:
+  - id: bag_disc
+    sprite: {fileID: 21300000, guid: c86a4fe96cabb494fa673973e834fa6c, type: 3}
   - id: bag_frame
     sprite: {fileID: 21300000, guid: ac9c35ee4074b9746b8672c5c6480336, type: 3}
+  - id: bag_line
+    sprite: {fileID: 21300000, guid: e218033b7bf6fe84cab40ac94e5e0160, type: 3}
+  - id: bag_paper
+    sprite: {fileID: 21300000, guid: 92a72b807bfad644892d7a5c304d3f3f, type: 3}
+  - id: bag_stroke
+    sprite: {fileID: 21300000, guid: 0d3cde40107221b4893fab0f96f31322, type: 3}
   - id: gourd
     sprite: {fileID: 21300000, guid: 2932bd78f62ce0442ac0443d20030166, type: 3}
   - id: gourd_locked
@@ -41,6 +49,20 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 771633901b5a66f4fa697cac9aa558c2, type: 3}
   - id: map_locked
     sprite: {fileID: 21300000, guid: 73b6e5085f4276d4b9718906de15f058, type: 3}
+  - id: pause_bleed
+    sprite: {fileID: 21300000, guid: 6687f6d861e5dea41b9dc4148654ed0d, type: 3}
+  - id: pause_splash
+    sprite: {fileID: 21300000, guid: 7caac7c9e19e44046a5de693886d0598, type: 3}
+  - id: pause_stroke_0
+    sprite: {fileID: 21300000, guid: ebbd88557eeecd6498a0b0c6990a2cb6, type: 3}
+  - id: pause_stroke_1
+    sprite: {fileID: 21300000, guid: 411974573fbb84646aee644ec1a14b62, type: 3}
+  - id: pause_stroke_2
+    sprite: {fileID: 21300000, guid: 99d770c3ff0842f498c365267ef18e92, type: 3}
+  - id: pause_sword
+    sprite: {fileID: 21300000, guid: 2d9fb2c5a12b8eb47a4661173f28a8ec, type: 3}
+  - id: pause_tassel
+    sprite: {fileID: 21300000, guid: 9a282f216be1167498eb23cf0a3677aa, type: 3}
   - id: pouch
     sprite: {fileID: 21300000, guid: 7fcd5a49dd99da24aa87a9d05ceb1bec, type: 3}
   - id: pouch_locked
