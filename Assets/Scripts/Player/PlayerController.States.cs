@@ -40,7 +40,7 @@ namespace Game.Player
                 case "attack": TickAttack(dt); break;
                 case "parry": TickParry(dt); break;
                 case "guard":
-                    Sprite.Set("atk3", 2);
+                    Sprite.Set("guard", 2);       // holding the block
                     RunAccel(dt, T.guardMove);
                     if (TryParry() || TryDodge() || TryExec()) break;
                     if (!GameInput.Held(Act.Parry)) Set("free");
@@ -200,12 +200,14 @@ namespace Game.Player
             Motor.Vx *= Mathf.Exp(-dt * 14);
             if (ParrySucceeded)
             {
-                Sprite.Set("atk2", SilhouetteSprite.SpanF(2, 3, St, 0.2f));
+                // a clean parry reads as a block, not a swing: blade up (guard 1), then held (guard 2)
+                Sprite.Set("guard", St < 0.1f ? 1 : 2);
                 if (TryAttack() || TryDodge() || TryParry() || TryExec() || TryThrow()) return;
                 if (St > T.parryFollowTime) Set("free");
                 return;
             }
-            Sprite.Set("atk3", St < 0.04f ? 1 : 2);
+            // the parry: the blade is up from the first frame (guard 1), no brace frame before it
+            Sprite.Set("guard", 1);
             if (St > ParryWin && TryDodge()) return;
             if (St > ParryWin && TryParry()) return;
             if (St > T.parryMissTime)
@@ -249,7 +251,8 @@ namespace Game.Player
 
         void TickHeal()
         {
-            Sprite.Set("death", 2);
+            // the whole drink plays over the heal time; the health lands at the end
+            Sprite.Set("heal", SilhouetteSprite.SpanF(0, 6, St, T.healTime));
             if (St > T.healTime)
             {
                 Potions--; Hp = Mathf.Min(MaxHp, Hp + T.healAmount + HealBonus); Sfx.Heal();
@@ -315,6 +318,7 @@ namespace Game.Player
             // a held direction turns the guard toward it, so a parry can answer an attack from behind if the player reacts
             if (ax != 0) Facing = ax;
             ParryAt = now; ParrySucceeded = false; Set("parry"); Motor.Vx *= 0.3f;
+            Sprite.Set("guard", 1); // show the block this very frame, not on the next tick
             World.Telemetry("parryPress", spam ? "{\"spam\":true}" : "{\"spam\":false}");
             return true;
         }
