@@ -115,6 +115,14 @@ namespace Game.Core
         public static void Shatter() { if (!Play("plate", 0.75f, 1f, 0, 0.1f)) Noise(0.2f, 0.5f, HP, 2000); Play("wood", 0.3f, 1.3f); }
         public static void Timber() { Play("wood", 0.8f, 0.6f); Play("chop", 0.6f, 0.7f, 0.05f); Noise(0.5f, 0.25f, LP, 900, 200, 1, 0.1f); }
         public static void Ui() { Tone(880, Sine, 0.06f, 0.1f); }
+        // pause menu: the sword flies in (whoosh), sticks (thunk), each option's brush stroke (swish)
+        public static void MenuWhoosh() { if (!Play("swingH", 0.55f, 1.25f, 0.03f, 0)) Noise(0.14f, 0.3f, BP, 900, 2600, 0.8f); }
+        public static void MenuThunk()
+        {
+            if (!Play("chop", 0.8f, 0.85f, 0, 0)) Noise(0.09f, 0.5f, LP, 1800, 300);
+            Play("metalL", 0.3f, 1.35f, 0, 0); Play("thudH", 0.45f, 0.8f, 0, 0);
+        }
+        public static void MenuStroke(int i) { if (!Play("cloth", 0.22f, 1.55f + i * 0.08f, 0, 0)) Noise(0.07f, 0.12f, BP, 2400, 1400); }
         public static void Deny() { Tone(220, Tri, 0.1f, 0.15f, 180); }
         public static void Reward() { Tone(660, Sine, 0.2f, 0.15f); Tone(990, Sine, 0.3f, 0.12f, 0, 0.08f); }
 
