@@ -69,6 +69,8 @@ namespace Game.UI
         public BagScreen bag;
         public ResultScreen result;
         public EndingScreen ending;
+        [Tooltip("Esc menu: dim, the sword that sticks in, the options.")]
+        public PauseMenu pause;
 
         [Header("Debug (F1, shared with the hitbox view)")]
         public TMP_Text debugText;
@@ -106,16 +108,25 @@ namespace Game.UI
             var duel = camp ? null : DuelDirector.Instance;
             bool stage = camp;
             var p = World.Player;
-            UiUtil.Show(cluster, p);
+            // the pause menu takes the whole screen: the health cluster and the legend step aside
+            bool paused = pause && pause.IsOpen;
+            UiUtil.Show(cluster, p && !paused);
             if (!p) return;
 
-            HandleKeys(camp, p);
+            if (pause && pause.IsOpen)
+            {
+                pause.Tick(dt);
+                var pick = pause.HandleInput();
+                if (pick.HasValue) OnPause(pick.Value, camp);
+                // the rest of the HUD keeps drawing under the menu, but takes no keys
+            }
+            else HandleKeys(camp, p);
 
             // legend: fades out in the stage mode, stays in the duel; Tab toggles it in the duel
             legendT += dt;
             if (legend)
             {
-                bool on = showLegend && (legendT < legendTime || !stage);
+                bool on = showLegend && (legendT < legendTime || !stage) && !paused;
                 UiUtil.Show(legend, on);
                 UiUtil.Alpha(legend, legendT > legendTime - legendFade && stage ? Mathf.Max(0, legendTime - legendT) / legendFade : 1f);
             }
@@ -124,6 +135,7 @@ namespace Game.UI
 
             string label = stage ? camp.Label : duel ? duel.Label : "";
             UiUtil.Text(modeLabel, label + (CombatDirector.ShowHitboxes ? "  [디버그]" : ""));
+            UiUtil.Show(modeLabel, !paused);
 
             // low-health pulse and hurt flash
             if (vignette)
@@ -154,13 +166,25 @@ namespace Game.UI
 
         void HandleKeys(CampaignDirector camp, PlayerController p)
         {
+            float now = GameClock.Now;
             if (!camp)
             {
-                // duel: Tab shows or hides the legend (Esc to title is the duel director's)
+                // duel: Tab shows or hides the legend, Esc opens the pause menu
                 if (GameInput.DebugKeyDown(Key.Tab)) showLegend = !showLegend;
+                if (pause && GameInput.Take(Act.Back, now) && !p.Dead && !(World.Combat && World.Combat.Exec))
+                    pause.Open(new[] { PauseMenu.Choice.Resume, PauseMenu.Choice.Title, PauseMenu.Choice.Quit });
                 return;
             }
-            float now = GameClock.Now;
+            // Esc: closes the bag if it is open, otherwise opens the pause menu
+            if (GameInput.Take(Act.Back, now))
+            {
+                if (camp.Bag != null) { camp.CloseBag(); GameInput.ClearPresses(); return; }
+                if (pause && camp.Over == null && !p.Dead && !(World.Combat && World.Combat.Exec))
+                {
+                    pause.Open(new[] { PauseMenu.Choice.Resume, PauseMenu.Choice.Bag, PauseMenu.Choice.Title, PauseMenu.Choice.Quit });
+                    return;
+                }
+            }
             if (GameInput.Take(Act.Bag, now))
             {
                 if (camp.Bag != null) { camp.CloseBag(); GameInput.ClearPresses(); }
@@ -215,6 +239,22 @@ namespace Game.UI
 
             UiUtil.Show(souls, stage);
             if (stage) UiUtil.Text(souls, $"魂 {RunState.Souls}");
+        }
+
+        void OnPause(PauseMenu.Choice c, CampaignDirector camp)
+        {
+            switch (c)
+            {
+                case PauseMenu.Choice.Bag: if (camp) camp.OpenBag(null); break;
+                case PauseMenu.Choice.Title: StageFlow.QuitToTitle(); break;
+                case PauseMenu.Choice.Quit:
+#if UNITY_EDITOR
+                    UnityEditor.EditorApplication.isPlaying = false;
+#else
+                    Application.Quit();
+#endif
+                    break;
+            }
         }
 
         // the duel director has no boss-bar property: show the living boss if one was summoned

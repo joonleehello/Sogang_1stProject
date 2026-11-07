@@ -680,17 +680,6 @@
                 },
                 {
                     "name": "",
-                    "id": "79711ddf-6ed2-4794-8802-aa7bd9d58d1b",
-                    "path": "<Keyboard>/backspace",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Back",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "16b9df2a-1e2e-442d-843d-197d254d255d",
                     "path": "<Gamepad>/start",
                     "interactions": "",
@@ -704,17 +693,6 @@
                     "name": "",
                     "id": "a55cda25-9479-4012-8697-8b81c83ca198",
                     "path": "<Keyboard>/tab",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Bag",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "33542515-1477-4502-9ef1-4885f9cb4666",
-                    "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

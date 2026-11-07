@@ -66,6 +66,35 @@ namespace Game.EditorTools
                 if (!m) { m = new Material(sh); AssetDatabase.CreateAsset(m, p); } else m.shader = sh;
             }
             AddBloomFeature();
+            AddPauseGreyFeature();
+        }
+
+        /// <summary>Puts the pause menu's edge-in grey (<see cref="Game.Rendering.PauseGreyFeature"/>) on the PC renderer once.</summary>
+        public static void AddPauseGreyFeature()
+        {
+            const string path = "Assets/Settings/PC_Renderer.asset";
+            var data = AssetDatabase.LoadAssetAtPath<UnityEngine.Rendering.Universal.ScriptableRendererData>(path);
+            if (!data) { Debug.LogWarning("[Game] " + path + " not found; add PauseGreyFeature to the renderer by hand"); return; }
+            var f = data.rendererFeatures.Find(x => x is Game.Rendering.PauseGreyFeature) as Game.Rendering.PauseGreyFeature;
+            if (!f)
+            {
+                f = ScriptableObject.CreateInstance<Game.Rendering.PauseGreyFeature>();
+                f.name = "PauseGrey";
+                AssetDatabase.AddObjectToAsset(f, data);
+                data.rendererFeatures.Add(f);
+                AssetDatabase.TryGetGUIDAndLocalFileIdentifier(f, out _, out long id);
+                var so = new SerializedObject(data);
+                var map = so.FindProperty("m_RendererFeatureMap");
+                map.arraySize++;
+                map.GetArrayElementAtIndex(map.arraySize - 1).longValue = id;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+            f.shader = Shader.Find("Hidden/Game/PauseGrey");
+            f.SetActive(true);
+            data.SetDirty();
+            EditorUtility.SetDirty(f);
+            EditorUtility.SetDirty(data);
+            AssetDatabase.SaveAssets();
         }
 
         /// <summary>Puts the prototype bloom (<see cref="Game.Rendering.PhaserBloomFeature"/>) on the PC renderer once.</summary>

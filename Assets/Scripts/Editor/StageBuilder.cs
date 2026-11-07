@@ -7,6 +7,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
+using TMPro;
 using Game.Core;
 using Game.Combat;
 using Game.Enemies;
@@ -376,19 +377,18 @@ namespace Game.EditorTools
                 if (a.reveal != null && pickups.TryGetValue(a.reveal, out var pk)) z.revealOnDone.Add(pk);
             }
 
-            var shrineSprite = AssetDatabase.LoadAssetAtPath<Sprite>($"{Root}/Art/Backgrounds/prop_shrine.png");
             var gc = Group("Checkpoints");
             int ci = 0;
             foreach (var c in d.checks)
             {
                 var cp = Child(gc, "Checkpoint " + ++ci, c.x, c.y).gameObject.AddComponent<Checkpoint>();
                 cp.Rebuild();
-                cp.shrine = ShrinePicture(cp.transform, shrineSprite, 0.3f, 0.06f, 0.95f);
+                GreyboxShrine(cp.transform, false);
             }
             if (d.shrine.HasValue)
             {
                 var sp = Child(root.transform, "Big Shrine", d.shrine.Value.x, d.shrine.Value.y).gameObject.AddComponent<ShrineSpot>();
-                sp.shrine = ShrinePicture(sp.transform, shrineSprite, 0.75f, 0.08f, 1f);
+                GreyboxShrine(sp.transform, true);
             }
 
             var gj = Group("Jars");
@@ -455,18 +455,40 @@ namespace Game.EditorTools
             }
         }
 
-        // prototype: shrine.webp (685 x 400 px) at scale 0.3 / 0.75, bottom slightly below the feet
-        static SpriteRenderer ShrinePicture(Transform parent, Sprite s, float scale, float sink, float alpha)
+        /// <summary>
+        /// Placeholder shrine until the new art: a small grey box with its name on it, about the player's
+        /// height for the big shrine and smaller for a small one, bottom slightly below the feet. The old
+        /// picture child is removed. The shrine field stays empty, so the stage theme does not tint the box.
+        /// Public so open scenes can be patched without a full rebuild.
+        /// </summary>
+        public static void GreyboxShrine(Transform parent, bool big)
         {
-            var r = StageArt.Child(parent, "Shrine", null, "Terrain", -10);
-            r.sprite = s;
-            r.color = new Color(1, 1, 1, alpha);
-            if (!s) { Debug.LogWarning("[Game] Art/Backgrounds/prop_shrine.png not found"); return r; }
-            float w = 6.85f * scale, k = w / s.bounds.size.x;
-            r.transform.localScale = new Vector3(k, k, 1);
-            var b = s.bounds;
-            r.transform.localPosition = new Vector3(-b.center.x * k, -sink - b.min.y * k, 0);
-            return r;
+            var old = parent.Find("Shrine");
+            if (old) Object.DestroyImmediate(old.gameObject);
+            float sink = 0.05f;
+            float w = big ? 1.6f : 1.1f, h = big ? 1.3f : 0.8f;
+            var box = StageArt.Child(parent, "Greybox", "white", "Terrain", -10);
+            box.color = new Color(0.56f, 0.56f, 0.56f, 1f);
+            var b = box.sprite ? box.sprite.bounds : new Bounds(Vector3.zero, Vector3.one);
+            box.transform.localScale = new Vector3(w / b.size.x, h / b.size.y, 1);
+            box.transform.localPosition = new Vector3(-b.center.x * w / b.size.x, -sink + h * 0.5f - b.center.y * h / b.size.y, 0);
+
+            var lt = parent.Find("Label");
+            if (lt) Object.DestroyImmediate(lt.gameObject);
+            var go = new GameObject("Label", typeof(RectTransform));
+            go.layer = parent.gameObject.layer;
+            go.transform.SetParent(parent, false);
+            var tmp = go.AddComponent<TextMeshPro>();
+            tmp.font = Resources.Load<TMP_FontAsset>("Fonts/Sans SDF");
+            tmp.text = big ? "사당" : "작은 사당";
+            tmp.fontSize = big ? 4f : 2f;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.color = new Color(0.12f, 0.12f, 0.12f, 1f);
+            tmp.textWrappingMode = TextWrappingModes.NoWrap;
+            tmp.rectTransform.sizeDelta = new Vector2(w, h);
+            tmp.rectTransform.anchoredPosition = new Vector2(0, -sink + h * 0.5f);
+            var mr = go.GetComponent<MeshRenderer>();
+            mr.sortingLayerName = "Terrain"; mr.sortingOrder = -9;
         }
 
         static Transform Child(Transform parent, string name, float tx, float ty)

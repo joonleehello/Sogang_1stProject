@@ -14,6 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Rendering.PhaserBloomFeature
   m_Active: 1
   shader: {fileID: 4800000, guid: 7bd7cc1b981de874399671578e6b3650, type: 3}
+--- !u!114 &-3022814707916769225
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05908fbaa9634ac4495c6b7c1adf3db6, type: 3}
+  m_Name: PauseGrey
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Rendering.PauseGreyFeature
+  m_Active: 1
+  shader: {fileID: 4800000, guid: e6a6ea63a5d38ce45a0d1114c2668035, type: 3}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41,7 +55,8 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
   - {fileID: -7723816449787588100}
-  m_RendererFeatureMap: ad6b866f10d7b46cfc911788dc7dcf94
+  - {fileID: -3022814707916769225}
+  m_RendererFeatureMap: ad6b866f10d7b46cfc911788dc7dcf943778cbe809ce0cd6
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
