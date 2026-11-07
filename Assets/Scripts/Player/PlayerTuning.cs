@@ -20,6 +20,12 @@ namespace Game.Player
         public float runSpeed = 3.4f;
         public float accelGround = 42f;
         public float accelAir = 26f;
+        [Tooltip("Holding one direction on the ground this long (seconds) starts the sprint.")]
+        public float sprintDelay = 0.5f;
+        [Tooltip("Sprint speed (u/s). Run speed climbs to it at sprintAccel.")]
+        public float sprintSpeed = 5f;
+        [Tooltip("Acceleration from run speed up to sprint speed (u/s per second).")]
+        public float sprintAccel = 9f;
         [Tooltip("Below this |vx| the idle animation plays instead of run.")]
         public float runAnimMin = 0.4f;
         [Tooltip("Air attack keeps this share of run control.")]
@@ -67,8 +73,13 @@ namespace Game.Player
         public float dodgeSpeed = 13f;
         public float dodgeTime = 0.2f;
         public float dodgeIframes = 0.26f;
+        [Tooltip("Shortest gap between two dashes (seconds).")]
         public float dodgeCooldown = 0.42f;
-        [Tooltip("Cooldown multiplier with the 'swift' seal.")]
+        [Tooltip("Dash charges when full. A dash spends one.")]
+        public int dashCharges = 2;
+        [Tooltip("Seconds to refill one dash charge (one at a time).")]
+        public float dashRecharge = 1.2f;
+        [Tooltip("Cooldown and recharge multiplier with the 'swift' seal.")]
         public float swiftCooldown = 0.6f;
         [Tooltip("Horizontal speed kept when the dodge ends.")]
         public float dodgeExitKeep = 0.35f;

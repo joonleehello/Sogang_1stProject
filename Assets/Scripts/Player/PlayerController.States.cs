@@ -27,6 +27,10 @@ namespace Game.Player
             onGround = Motor.OnGround && Motor.Vy <= 0.05f;
 
             if (onGround) { coyote = T.coyote; airDash = false; } else coyote -= dt;
+            TickDashCharges(dt);
+            // sprint: holding one direction on the ground; a change of direction or letting go resets it
+            if (ax == 0 || ax != holdDir) { holdT = 0; holdDir = ax; }
+            else if (onGround) holdT += dt;
             if (!GameInput.Held(Act.Jump) && Motor.Vy > 0 && jumpHeld) { Motor.Vy *= T.jumpCut; jumpHeld = false; }
             if (!GameInput.Held(Act.Jump)) jumpHeld = false;
 
@@ -165,6 +169,7 @@ namespace Game.Player
             if (t >= a.wind && !swung)
             {
                 swung = true; Sfx.Swing(a.heavy);
+                ParryLockUntil = now + a.act + a.rec - (t - a.wind);
                 var p = Feet;
                 if (a.lunge > 0 && !Assisted)
                 {
@@ -183,8 +188,10 @@ namespace Game.Player
             if (t >= after + a.cancel)
             {
                 if (TryParry() || TryDodge() || TryJump() || TryAttack() || TryExec() || TryThrow()) return;
+                // pressing the other way ends the recovery so the player can turn (parry stays locked)
+                if (!AtkAir && ax != 0 && ax != Facing) { Set("free"); return; }
             }
-            else if (t > after && (TryParry() || TryDodge() || TryExec())) return;
+            else if (t > after && (TryDodge() || TryExec())) return;
             if (t >= after + a.rec || (AtkAir && onGround && t > after)) Set("free");
         }
 
@@ -252,13 +259,27 @@ namespace Game.Player
         }
 
         // ---------------------------------------------------------------- actions
+        bool Sprinting => holdT >= T.sprintDelay;
+
         void RunAccel(float dt, float mult = 1f)
         {
-            float target = ax * T.runSpeed * mult;
+            bool sprint = mult >= 1f && Sprinting;
+            float target = ax * (sprint ? T.sprintSpeed : T.runSpeed) * mult;
             float acc = onGround ? T.accelGround : T.accelAir;
             float vx = Motor.Vx;
+            // above run speed the sprint builds up gently instead of jumping straight to its top speed
+            if (sprint && Mathf.Sign(vx) == ax && Mathf.Abs(vx) >= T.runSpeed * 0.98f && Mathf.Abs(target) > Mathf.Abs(vx)) acc = T.sprintAccel;
             if (Mathf.Abs(target - vx) < acc * dt) vx = target; else vx += Mathf.Sign(target - vx) * acc * dt;
             Motor.Vx = vx;
+        }
+
+        void TickDashCharges(float dt)
+        {
+            int max = Mathf.Max(1, T.dashCharges);
+            if (DashCharges >= max) { DashCharges = max; dashRefillT = 0; return; }
+            float need = T.dashRecharge * (World.Passives.Contains("swift") ? T.swiftCooldown : 1f);
+            dashRefillT += dt;
+            if (dashRefillT >= need) { dashRefillT -= need; DashCharges++; }
         }
 
         bool TryJump()
@@ -282,7 +303,12 @@ namespace Game.Player
 
         bool TryParry()
         {
+            // a swing that has come out cannot be taken back with a parry until its recovery ends
+            if (now < ParryLockUntil) return false;
             if (!GameInput.Take(Act.Parry, now, 0.12f)) return false;
+            // the parry key wins over attack: an attack pressed with it (or just before) is dropped,
+            // so a parry's counter needs a fresh press
+            GameInput.Take(Act.Attack, now, 1f);
             bool spam = now - LastParryFail < T.parrySpamWindow;
             ParryWin = spam ? T.parryWindow * 0.5f : T.parryWindow;
             if (World.Passives.Contains("wideParryLowHp") && Hp < MaxHp * T.wideParryHpFrac) ParryWin *= T.wideParryMul;
@@ -295,9 +321,10 @@ namespace Game.Player
 
         bool TryDodge()
         {
-            if (now >= DodgeCdUntil && !(airDash && !onGround) && GameInput.Take(Act.Dodge, now, 0.12f))
+            if (DashCharges > 0 && now >= DodgeCdUntil && !(airDash && !onGround) && GameInput.Take(Act.Dodge, now, 0.12f))
             {
                 if (!onGround) airDash = true; // one dash per jump
+                DashCharges--;
                 int dir = ax != 0 ? ax : Facing;
                 Facing = dir; Motor.Vx = T.dodgeSpeed * dir;
                 if (!onGround) Motor.Vy = Mathf.Max(Motor.Vy, 0) * 0.3f; // rising keeps 30%, falling stops
@@ -348,6 +375,7 @@ namespace Game.Player
 
         void StartAtk(PlayerAttack a, bool air)
         {
+            if (ax != 0) Facing = ax; // a swing goes the way the player is holding, so a combo can turn
             Atk = a; AtkAir = air; AtkHit.Clear(); swung = false; Set("attack"); Assisted = false;
             if (air || a.plunge) return;
             // step-in assist: a foe on this floor within reach of a step is closed to ~1.05u, so a

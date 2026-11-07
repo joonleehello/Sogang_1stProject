@@ -18,6 +18,9 @@ MonoBehaviour:
   runSpeed: 3.4
   accelGround: 42
   accelAir: 26
+  sprintDelay: 0.5
+  sprintSpeed: 5
+  sprintAccel: 9
   runAnimMin: 0.4
   airAttackControl: 0.6
   guardMove: 0.25
@@ -42,6 +45,8 @@ MonoBehaviour:
   dodgeTime: 0.2
   dodgeIframes: 0.26
   dodgeCooldown: 0.42
+  dashCharges: 2
+  dashRecharge: 1.2
   swiftCooldown: 0.6
   dodgeExitKeep: 0.35
   parryWindow: 0.15
