@@ -155,3 +155,19 @@ MonoBehaviour:
     - {fileID: -4627716620307745415, guid: 8829bdd48193aca42a1291540cd57b87, type: 3}
     - {fileID: 4930688269445531599, guid: 8829bdd48193aca42a1291540cd57b87, type: 3}
     fx: []
+  - name: heal
+    body:
+    - {fileID: -1049461823314036041, guid: f50d29d41b01c4947ac46478a77eeb8c, type: 3}
+    - {fileID: -2480101461718692971, guid: f50d29d41b01c4947ac46478a77eeb8c, type: 3}
+    - {fileID: -1250687572758538602, guid: f50d29d41b01c4947ac46478a77eeb8c, type: 3}
+    - {fileID: -8766010534511234059, guid: f50d29d41b01c4947ac46478a77eeb8c, type: 3}
+    - {fileID: 5854690309546303941, guid: f50d29d41b01c4947ac46478a77eeb8c, type: 3}
+    - {fileID: 6503603955589506184, guid: f50d29d41b01c4947ac46478a77eeb8c, type: 3}
+    - {fileID: -5501504206055355469, guid: f50d29d41b01c4947ac46478a77eeb8c, type: 3}
+    fx: []
+  - name: guard
+    body:
+    - {fileID: 8426817888908902439, guid: 026f3e8ce29f49b49ab12136fbd2d1cf, type: 3}
+    - {fileID: -6557464283307180578, guid: 026f3e8ce29f49b49ab12136fbd2d1cf, type: 3}
+    - {fileID: -9191970194228111346, guid: 026f3e8ce29f49b49ab12136fbd2d1cf, type: 3}
+    fx: []
