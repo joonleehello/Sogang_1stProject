@@ -7,7 +7,8 @@ namespace Game.UI
 {
     /// <summary>
     /// One list row on the bag's paper sheet: the item icon (PNG from IconSet, _locked variant when
-    /// locked), a red ink disc behind equipped items, the name in ink and the right-hand tag.
+    /// locked), a red ink disc behind equipped items plus a red stamp on the icon's corner, the name
+    /// in ink and the right-hand tag.
     /// The selected row gets a blood-red brush stroke (a sliced sprite, so its ragged ends keep their
     /// size) that grows in from the left and pokes out past the row; its text turns white.
     /// <see cref="BagScreen"/> sets where the stroke starts and ends and where the tag sits.
@@ -16,6 +17,9 @@ namespace Game.UI
     public class BagRow : MonoBehaviour
     {
         public Image stroke, icon, ring;
+        [Tooltip("Red stamp on the icon's corner for equipped items (끼움 on seals, O on the thrown talisman, 여기 on the current stage).")]
+        public RectTransform badge;
+        public TMP_Text badgeText;
         public TMP_Text nameText, tagText;
         public TMP_FontAsset serif, sans;
         [Tooltip("Seconds the selection stroke takes to paint in.")]
@@ -40,10 +44,12 @@ namespace Game.UI
 
         public RectTransform Rect => (RectTransform)transform;
 
-        /// <summary>Where the selection stroke runs (row coordinates) and where the tag's right edge sits.</summary>
+        /// <summary>Where the selection stroke runs (row coordinates) and where the tag's right edge sits; the row (and its mouse area) reaches just past the tag.</summary>
         public void Layout(float strokeLeft, float strokeRight, float tagRight)
         {
             strokeX = strokeLeft; strokeW = strokeRight - strokeLeft;
+            var r = Rect;
+            if (!Mathf.Approximately(r.sizeDelta.x, tagRight + 30f)) r.sizeDelta = new Vector2(tagRight + 30f, r.sizeDelta.y);
             if (tagText)
             {
                 var rt = tagText.rectTransform;
@@ -51,7 +57,7 @@ namespace Game.UI
             }
         }
 
-        public void Set(BagItem it, bool selected)
+        public void Set(BagItem it, bool selected, string badgeLabel = null)
         {
             string state = string.IsNullOrEmpty(it.state) ? "owned" : it.state;
             bool isLocked = state == "locked", isEquipped = state == "equipped";
@@ -74,6 +80,9 @@ namespace Game.UI
                 if (icon.sprite != s) icon.sprite = s;
             }
             UiUtil.Show(ring, isEquipped);
+            bool stamp = isEquipped && !string.IsNullOrEmpty(badgeLabel);
+            UiUtil.Show(badge, stamp);
+            if (stamp && badgeText && badgeText.text != badgeLabel) badgeText.text = badgeLabel;
             if (nameText)
             {
                 nameText.text = it.name ?? "";

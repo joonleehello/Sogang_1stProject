@@ -237,10 +237,10 @@ namespace Game.EditorTools
 
         /// <summary>
         /// 행낭 (<see cref="BagScreen"/>) in the pause menu's ink style, laid out like a game screen:
-        /// the game dimly behind, ink-wash mountains along the bottom, the tab name large on a black
-        /// brush stroke overlapping the tilted hanji sheet, ink-disc tabs hanging on the sheet's top
-        /// edge, and the selected item on the right over a faint red sun. Public so an existing HUD
-        /// prefab can get it without a rebuild (<see cref="PatchBag"/>).
+        /// the game greyed and dimmed behind, the tab name large on a black brush stroke, ink-disc tabs
+        /// just above the tilted hanji sheet (a folded letter that unfolds panel by panel), and the
+        /// selected item on the right over a faint red sun. Public so an existing HUD prefab can get it
+        /// without a rebuild (<see cref="PatchBag"/>).
         /// </summary>
         public static BagScreen BuildBag(RectTransform parent)
         {
@@ -261,18 +261,18 @@ namespace Game.EditorTools
             bag.group = panel.gameObject.AddComponent<CanvasGroup>();
             var ink = new Color(0.03f, 0.028f, 0.025f, 0.97f);
 
-            // ---- background: the game dimly behind, ink mountains along the bottom, vignette
-            var dim = Img("Dim", panel, "white", 0, 0, 0, 0, TL, new Color(0.2f, 0.175f, 0.15f, 0.86f));
+            // ---- background: the game behind (greyed by PauseGrey) under a warm dim, then a vignette
+            var dim = Img("Dim", panel, "white", 0, 0, 0, 0, TL, new Color(0.16f, 0.14f, 0.12f, 0.62f));
             StretchFill(dim.rectTransform);
             dim.raycastTarget = true; // swallow clicks meant for the game behind
-            Img("Mountains", panel, "bag_mountains", 0, H, W, 1090, new Vector2(0, 0), new Color(0, 0, 0, 0.8f));
-            var vig = Img("Vignette", panel, "hud_vignette", 0, 0, 0, 0, TL, new Color(0.01f, 0.01f, 0.01f, 0.55f));
+            var vig = Img("Vignette", panel, "hud_vignette", 0, 0, 0, 0, TL, new Color(0.01f, 0.01f, 0.01f, 0.6f));
             StretchFill(vig.rectTransform);
             var c = Group("Content", panel, MC);
 
-            // ---- right side first so the sheet and the title draw over its edges
+            // ---- right side first so the sheet draws over its left edge
             var det = Node("Detail", c, 0, 0, W, H, TL);
             bag.detail = det.gameObject;
+            bag.detailGroup = det.gameObject.AddComponent<CanvasGroup>();
             Img("Sun", det, "bag_disc", 2050, 860, 1000, 1000, MC, new Color(0.54f, 0.11f, 0.15f, 0.2f));
             var enso = Img("Enso", det, "bag_enso", 2040, 880, 760, 677, MC, new Color(0.93f, 0.89f, 0.82f, 0.5f));
             enso.rectTransform.localRotation = Quaternion.Euler(0, 0, 12);
@@ -281,8 +281,9 @@ namespace Game.EditorTools
             bag.bigDisc = big.rectTransform;
             bag.bigIcon = Img("Icon", big.rectTransform, "seal", 0, 0, 0, 0, TL, Color.white);
             StretchFill(bag.bigIcon.rectTransform);
-            bag.bigIcon.rectTransform.offsetMin = new Vector2(110, 110); bag.bigIcon.rectTransform.offsetMax = new Vector2(-110, -110);
+            bag.bigIcon.rectTransform.offsetMin = new Vector2(70, 70); bag.bigIcon.rectTransform.offsetMax = new Vector2(-70, -70);
             bag.bigIcon.preserveAspect = true;
+            bag.burnMaterial = BurnMaterial();
             // the name on a black stroke that runs off the right edge of the screen
             var nameRow = Node("Name", det, 1480, 440, 1200, 200, ML);
             nameRow.localRotation = Quaternion.Euler(0, 0, -2f);
@@ -301,47 +302,78 @@ namespace Game.EditorTools
             bag.actionLabel = Txt("Label", act, "끼우기", 420, 75, 58, 0xfbf6ee, true, MC);
             bag.actionNote = Txt("ActionNote", det, "사당에서만 바꿀 수 있습니다", 2040, 1380, 28, 0xa89e90, false, MC);
 
-            // ---- the hanji sheet, tilted; rows, titles and headers live on it and tilt with it
+            // ---- the hanji sheet, tilted: a folded letter. Shadow under it, then a RectMask2D that
+            // uncovers it panel by panel; the paper and everything on it sit at full size inside
             var sheet = Node("Sheet", c, 90, 330, 1440, 930, TL);
             sheet.localRotation = Quaternion.Euler(0, 0, 1.5f);
             bag.sheet = sheet;
-            var shadow = Img("Shadow", sheet, "bag_paper", 0, 0, 0, 0, TL, new Color(0, 0, 0, 0.6f));
-            StretchFill(shadow.rectTransform);
-            shadow.rectTransform.offsetMin = shadow.rectTransform.offsetMax = new Vector2(26, -30);
+            var shadow = Img("Shadow", sheet, "bag_paper", 26, 30, 1440, 930, TL, new Color(0, 0, 0, 0.6f));
             shadow.type = Image.Type.Sliced;
-            var paper = Img("Paper", sheet, "bag_paper", 0, 0, 0, 0, TL, Color.white);
+            bag.sheetShadow = shadow.rectTransform;
+            var reveal = Node("Reveal", sheet, -220, -40, 1880, 1010, TL);
+            var mask = reveal.gameObject.AddComponent<RectMask2D>();
+            mask.softness = new Vector2Int(28, 0);
+            bag.reveal = reveal;
+            var fold = Node("Letter", reveal, 220, 40, 1440, 930, TL);
+            bag.foldContent = fold;
+            var paper = Img("Paper", fold, "bag_paper", 0, 0, 0, 0, TL, Color.white);
             StretchFill(paper.rectTransform);
             paper.type = Image.Type.Sliced;
+            // fold lines: a brown crease with a light edge beside it, one per panel boundary (placed by code)
+            var creases = Stretch("Creases", fold);
+            bag.creaseGroup = creases.gameObject.AddComponent<CanvasGroup>();
+            bag.creases = new RectTransform[3];
+            for (int i = 0; i < 3; i++)
+            {
+                var cr = Node("Crease" + i, creases, 360 * (i + 1), 465, 14, 860, MC);
+                Img("Dark", cr, "white", 4, 430, 4, 860, MC, new Color(0.42f, 0.34f, 0.26f, 0.45f));
+                Img("Light", cr, "white", 9, 430, 4, 860, MC, new Color(1f, 0.99f, 0.95f, 0.5f));
+                bag.creases[i] = cr;
+            }
 
-            var sh = Node("SealHeader", sheet, 0, 0, 1440, 150, TL);
+            var sh = Node("SealHeader", fold, 0, 0, 1440, 150, TL);
             bag.sealHeader = sh.gameObject;
-            Txt("Label", sh, "인장 칸", 110, 70, 40, 0x3a302a, true, TL);
-            var dotGo = Node("Slot", sh, 300, 98, 46, 46, MC);
+            Txt("Label", sh, "인장 칸", 110, 72, 40, 0x3a302a, true, TL);
+            // a slot shows the seal set in it, or the empty slot picture
+            var dotGo = Node("Slot", sh, 310, 96, 64, 64, MC);
             var dot = dotGo.gameObject.AddComponent<SlotDot>();
             dot.free = Img("Free", dotGo, "slot", 0, 0, 0, 0, TL, Color.white); StretchFill(dot.free.rectTransform);
             dot.used = Img("Used", dotGo, "seal", 0, 0, 0, 0, TL, Color.white); StretchFill(dot.used.rectTransform);
-            bag.slotTemplate = dot; bag.slotStep = 60; bag.slotHintX = 330;
-            bag.slotHint = Txt("SlotHint", sh, "Enter로 끼우고 뺍니다", 510, 78, 30, 0x5a4e44, false, TL);
+            dot.used.preserveAspect = true;
+            bag.slotTemplate = dot; bag.slotStep = 76; bag.slotHintX = 360;
+            bag.slotHint = Txt("SlotHint", sh, "Enter로 끼우고 뺍니다", 588, 80, 30, 0x5a4e44, false, TL);
 
-            var shop = Node("ShopHeader", sheet, 0, 0, 1440, 150, TL);
+            var shop = Node("ShopHeader", fold, 0, 0, 1440, 150, TL);
             bag.shopHeader = shop.gameObject;
             Txt("Label", shop, "혼을 바쳐 강해집니다. 바친 것은 되돌릴 수 없습니다.", 110, 76, 32, 0x5a4e44, false, TL);
 
             bag.columnTitles = new TMP_Text[2];
-            for (int i = 0; i < 2; i++) bag.columnTitles[i] = Txt("ColumnTitle" + i, sheet, i == 0 ? "몸에 지닌 것" : "얻은 것", 110 + i * 680, 76, 36, 0x5a4e44, true, TL);
+            for (int i = 0; i < 2; i++) bag.columnTitles[i] = Txt("ColumnTitle" + i, fold, i == 0 ? "몸에 지닌 것" : "얻은 것", 110 + i * 680, 76, 36, 0x5a4e44, true, TL);
 
-            bag.rowTemplate = BuildRow(sheet);
+            bag.rowTemplate = BuildRow(fold);
             bag.colX = 110; bag.colW = 680; bag.rowTop = 196; bag.rowH = 118;
 
-            bag.map = BuildMap(c);
+            // the panels still folded: one paper panel hinged on its left edge, flipped over each fold line by code
+            var stack = Img("FoldStack", sheet, "bag_paper", 0, 465, 360, 930, new Vector2(0f, 0.5f), Hex(0xebe3d0));
+            stack.type = Image.Type.Sliced;
+            stack.pixelsPerUnitMultiplier = 1.4f;
+            bag.foldStack = stack.rectTransform;
+            bag.foldStackImage = stack;
 
-            // ---- header: the tab name big on a black brush stroke, overlapping the sheet's corner
-            var head = Node("Header", c, 40, 165, 880, 230, ML);
+            bag.map = BuildMap(c);
+            bag.mapGroup = bag.map.gameObject.AddComponent<CanvasGroup>();
+
+            // ---- header: the tab name big on a black brush stroke (painted in when the bag opens)
+            var head = Node("Header", c, 40, 165, 800, 230, ML);
             head.localRotation = Quaternion.Euler(0, 0, 2.5f);
             var headStroke = Img("Stroke", head, "bag_stroke", 0, 0, 0, 0, TL, ink);
             StretchFill(headStroke.rectTransform);
-            bag.title = Txt("Title", head, "인장", 120, 112, 150, 0xf3ece2, true, ML, stroke: 8);
-            bag.shrineLabel = Txt("ShrineLabel", head, "사당", 560, 124, 44, 0xffd27a, true, ML);
+            Fill(headStroke);
+            bag.headerStroke = headStroke;
+            var headText = Stretch("Text", head);
+            bag.headerText = headText.gameObject.AddComponent<CanvasGroup>();
+            bag.title = Txt("Title", headText, "인장", 120, 112, 150, 0xf3ece2, true, ML, stroke: 8);
+            bag.shrineLabel = Txt("ShrineLabel", headText, "사당", 520, 124, 44, 0xffd27a, true, ML);
 
             // souls on a short stroke off the top right edge
             var soul = Node("Souls", c, 1960, 110, 700, 150, ML);
@@ -350,11 +382,11 @@ namespace Game.EditorTools
             StretchFill(soulStroke.rectTransform);
             bag.souls = Txt("Label", soul, "魂 0", 470, 75, 62, 0xfff2d0, true, MC);
 
-            // tabs: ink discs with the tab name inside, hanging on the sheet's top edge (placed and sized by code)
+            // tabs: ink discs with the tab name inside, just above the sheet (placed, sized and popped by code)
             bag.tabDiscs = new Image[4]; bag.tabGlyphs = new TMP_Text[4];
             for (int i = 0; i < 4; i++)
             {
-                var d = Img("Tab" + i, c, "bag_disc", 1220 + (i - 1.5f) * 200, 290, 124, 124, MC, Hex(0x2b2724));
+                var d = Img("Tab" + i, c, "bag_disc", 1330 + (i - 1.5f) * 200, 225, 124, 124, MC, Hex(0x2b2724));
                 bag.tabDiscs[i] = d;
                 var g = Txt("Name", d.rectTransform, "인장", 0, 0, 32, 0x9d9488, true, MC);
                 var grt = g.rectTransform;
@@ -362,8 +394,8 @@ namespace Game.EditorTools
                 grt.anchoredPosition = new Vector2(0, 2); grt.sizeDelta = new Vector2(160, 100);
                 bag.tabGlyphs[i] = g;
             }
-            bag.prevKey = KeyBadge(c, "Q", 775, 290, 78, Hex(0x15120f), 34, 0xe9e2d6);
-            bag.nextKey = KeyBadge(c, "E", 1665, 290, 78, Hex(0x15120f), 34, 0xe9e2d6);
+            bag.prevKey = KeyBadge(c, "Q", 885, 225, 78, Hex(0x15120f), 34, 0xe9e2d6);
+            bag.nextKey = KeyBadge(c, "E", 1775, 225, 78, Hex(0x15120f), 34, 0xe9e2d6);
 
             // ---- key hints along the bottom: closing on the left, the rest small on the right
             KeyBadge(c, "Esc", 130, 1362, 96, Hex(0x8a1c26), 28, 0xfbf6ee);
@@ -374,6 +406,19 @@ namespace Game.EditorTools
             foreach (var t in go.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = ui;
             panel.gameObject.SetActive(false);
             return bag;
+        }
+
+        /// <summary>Shared material asset for the bag's burning fire talisman (Game/UIBurn).</summary>
+        static Material BurnMaterial()
+        {
+            const string path = Root + "/Art/UI/bag_burn.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m) return m;
+            var sh = Shader.Find("Game/UIBurn");
+            if (!sh) { Debug.LogWarning("[Game] shader Game/UIBurn not found"); return null; }
+            m = new Material(sh) { name = "bag_burn" };
+            AssetDatabase.CreateAsset(m, path);
+            return m;
         }
 
         /// <summary>A key printed inside a small ink disc, centred at (x, y).</summary>
@@ -399,6 +444,18 @@ namespace Game.EditorTools
             row.ring = Img("Ring", r, "bag_disc", 44, 52, 104, 104, MC, new Color(0.54f, 0.11f, 0.15f, 0.85f));
             row.icon = Img("Icon", r, "sword", 44, 52, 80, 80, MC, Color.white);
             row.icon.preserveAspect = true;
+            // equipped: a red stamp with a hanji rim on the icon's top-right corner
+            var badge = Img("Badge", r, "bag_disc", 92, 16, 66, 66, MC, Hex(0xf3ece2));
+            badge.rectTransform.localRotation = Quaternion.Euler(0, 0, -12);
+            var badgeIn = Img("Fill", badge.rectTransform, "bag_disc", 0, 0, 0, 0, TL, Hex(0xb3202c));
+            StretchFill(badgeIn.rectTransform);
+            badgeIn.rectTransform.offsetMin = new Vector2(5, 5); badgeIn.rectTransform.offsetMax = new Vector2(-5, -5);
+            row.badge = badge.rectTransform;
+            row.badgeText = Txt("Label", badge.rectTransform, "끼움", 0, 0, 22, 0xfbf6ee, true, MC);
+            var brt = row.badgeText.rectTransform;
+            brt.anchorMin = brt.anchorMax = new Vector2(0.5f, 0.5f);
+            brt.anchoredPosition = new Vector2(0, 1); brt.sizeDelta = new Vector2(80, 40);
+            badge.gameObject.SetActive(false);
             row.nameText = Txt("Name", r, "낡은 칼", 116, 52, 44, 0x211c17, true, ML);
             row.tagText = Txt("Tag", r, "", 540, 52, 30, 0x6f675d, false, MC, TextAlignmentOptions.Right);
             var trt = row.tagText.rectTransform;
@@ -450,7 +507,7 @@ namespace Game.EditorTools
         /// <summary>Import settings for the bag art: sprites; the paper and the brush stroke sliced so their torn and ragged edges keep their size.</summary>
         static void SetupBagArt()
         {
-            foreach (var id in new[] { "bag_paper", "bag_disc", "bag_stroke", "bag_line", "bag_enso", "bag_mountains" })
+            foreach (var id in new[] { "bag_paper", "bag_disc", "bag_stroke", "bag_line", "bag_enso" })
             {
                 string path = $"{Root}/Art/UI/{id}.png";
                 if (AssetImporter.GetAtPath(path) is not TextureImporter ti) continue;
@@ -459,7 +516,6 @@ namespace Game.EditorTools
                 if (ti.spriteImportMode != SpriteImportMode.Single) { ti.spriteImportMode = SpriteImportMode.Single; dirty = true; }
                 if (ti.mipmapEnabled) { ti.mipmapEnabled = false; dirty = true; }
                 if (!ti.alphaIsTransparency) { ti.alphaIsTransparency = true; dirty = true; }
-                if (id == "bag_mountains" && ti.maxTextureSize < 4096) { ti.maxTextureSize = 4096; dirty = true; }
                 // sliced: (left, bottom, right, top)
                 var border = id == "bag_paper" ? new Vector4(110, 110, 110, 110) : id == "bag_stroke" ? new Vector4(200, 0, 190, 0) : Vector4.zero;
                 if (ti.spriteBorder != border) { ti.spriteBorder = border; dirty = true; }
