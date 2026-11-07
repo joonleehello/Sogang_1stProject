@@ -10213,7 +10213,7 @@ MonoBehaviour:
   - kind: 4
     renderer: {fileID: 108164499}
     factor: 1
-    bottom: -0.35
+    bottom: -0.29
     drift: 0
     height: 3
   - kind: 5

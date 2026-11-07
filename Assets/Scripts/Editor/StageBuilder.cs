@@ -257,7 +257,8 @@ namespace Game.EditorTools
             L(Parallax.Kind.SunMid, "bg_fx_sunglow", "Mid", 1, 0, 0, 0, 0, "SpriteAdditive");
             L(Parallax.Kind.FogMid, "bg_fx_fog", "Mid", 2, 0, 0, 0, 0);
             // the painted ground strip only shows where the terrain is not drawn (the flat duel)
-            if (flat) L(Parallax.Kind.Ground, "bg_layer0_ground", "Mid", 10, 1f, -0.35f, 0f, 3f);
+            // -0.29: the strip's solid top then meets the floor line (at -0.35 feet floated 0.06u above it)
+            if (flat) L(Parallax.Kind.Ground, "bg_layer0_ground", "Mid", 10, 1f, -0.29f, 0f, 3f);
             L(Parallax.Kind.Near, "bg_layer3_foreground_bamboo", "Foreground", 0, 1.32f, -0.4f, 0f, 8.2f);
             ShapeBatch Motes(string n, string layer, int order)
             {
