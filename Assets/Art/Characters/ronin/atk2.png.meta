@@ -102,10 +102,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 590
-        height: 364
+        width: 808
+        height: 498
       alignment: 9
-      pivot: {x: 0.44068, y: 0.06318998}
+      pivot: {x: 0.44183, y: 0.062250018}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -122,12 +122,12 @@ TextureImporter:
       name: atk2_1
       rect:
         serializedVersion: 2
-        x: 590
+        x: 808
         y: 0
-        width: 590
-        height: 364
+        width: 808
+        height: 498
       alignment: 9
-      pivot: {x: 0.44068, y: 0.06318998}
+      pivot: {x: 0.44183, y: 0.062250018}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -144,12 +144,12 @@ TextureImporter:
       name: atk2_2
       rect:
         serializedVersion: 2
-        x: 1180
+        x: 1616
         y: 0
-        width: 590
-        height: 364
+        width: 808
+        height: 498
       alignment: 9
-      pivot: {x: 0.44068, y: 0.06318998}
+      pivot: {x: 0.44183, y: 0.062250018}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -166,12 +166,12 @@ TextureImporter:
       name: atk2_3
       rect:
         serializedVersion: 2
-        x: 1770
+        x: 2424
         y: 0
-        width: 590
-        height: 364
+        width: 808
+        height: 498
       alignment: 9
-      pivot: {x: 0.44068, y: 0.06318998}
+      pivot: {x: 0.44183, y: 0.062250018}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

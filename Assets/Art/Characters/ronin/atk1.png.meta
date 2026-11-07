@@ -102,10 +102,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 625
-        height: 514
+        width: 854
+        height: 705
       alignment: 9
-      pivot: {x: 0.472, y: 0.044749975}
+      pivot: {x: 0.4719, y: 0.04396999}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -122,12 +122,12 @@ TextureImporter:
       name: atk1_1
       rect:
         serializedVersion: 2
-        x: 625
+        x: 854
         y: 0
-        width: 625
-        height: 514
+        width: 854
+        height: 705
       alignment: 9
-      pivot: {x: 0.472, y: 0.044749975}
+      pivot: {x: 0.4719, y: 0.04396999}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -144,12 +144,12 @@ TextureImporter:
       name: atk1_2
       rect:
         serializedVersion: 2
-        x: 1250
+        x: 1708
         y: 0
-        width: 625
-        height: 514
+        width: 854
+        height: 705
       alignment: 9
-      pivot: {x: 0.472, y: 0.044749975}
+      pivot: {x: 0.4719, y: 0.04396999}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -166,12 +166,12 @@ TextureImporter:
       name: atk1_3
       rect:
         serializedVersion: 2
-        x: 1875
+        x: 2562
         y: 0
-        width: 625
-        height: 514
+        width: 854
+        height: 705
       alignment: 9
-      pivot: {x: 0.472, y: 0.044749975}
+      pivot: {x: 0.4719, y: 0.04396999}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -188,12 +188,12 @@ TextureImporter:
       name: atk1_4
       rect:
         serializedVersion: 2
-        x: 2500
+        x: 3416
         y: 0
-        width: 625
-        height: 514
+        width: 854
+        height: 705
       alignment: 9
-      pivot: {x: 0.472, y: 0.044749975}
+      pivot: {x: 0.4719, y: 0.04396999}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -210,12 +210,12 @@ TextureImporter:
       name: atk1_5
       rect:
         serializedVersion: 2
-        x: 3125
+        x: 4270
         y: 0
-        width: 625
-        height: 514
+        width: 854
+        height: 705
       alignment: 9
-      pivot: {x: 0.472, y: 0.044749975}
+      pivot: {x: 0.4719, y: 0.04396999}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
