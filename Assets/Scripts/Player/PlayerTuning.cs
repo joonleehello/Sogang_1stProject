@@ -127,13 +127,13 @@ namespace Game.Player
 
         [Header("Attack (spec 3-3)")]
         public float attackBuffer = 0.16f;
-        public PlayerAttack light1 = new("light1", "atk1", 0.07f, 0.08f, 0.22f, 0.06f, new Vector4(-0.06f, 1.15f, 0.1f, 1.8f), 1.7f,
+        public PlayerAttack light1 = new("light1", "atk1", 0.07f, 0.08f, 0.22f, 0.06f, new Vector4(-0.08f, 1.58f, 0.14f, 2.47f), 1.7f,
             new Vector2Int(0, 3), new Vector2Int(4, 4), new Vector2Int(5, 5));
-        public PlayerAttack light2 = new("light2", "atk2", 0.07f, 0.08f, 0.22f, 0.06f, new Vector4(-0.06f, 1.2f, 0.1f, 1.15f), 1.7f,
+        public PlayerAttack light2 = new("light2", "atk2", 0.07f, 0.08f, 0.22f, 0.06f, new Vector4(-0.08f, 1.64f, 0.14f, 1.58f), 1.7f,
             new Vector2Int(0, 1), new Vector2Int(2, 2), new Vector2Int(3, 3));
-        public PlayerAttack heavy = new("heavy", "atk3", 0.15f, 0.1f, 0.34f, 0.15f, new Vector4(-0.14f, 1.4f, 0.1f, 0.95f), 3.2f,
+        public PlayerAttack heavy = new("heavy", "atk3", 0.15f, 0.1f, 0.34f, 0.15f, new Vector4(-0.19f, 1.92f, 0.14f, 1.3f), 3.2f,
             new Vector2Int(0, 2), new Vector2Int(3, 3), new Vector2Int(4, 4), heavy: true);
-        public PlayerAttack air = new("air", "atk2", 0.05f, 0.1f, 0.16f, 0.08f, new Vector4(-0.3f, 1.2f, -0.15f, 1.15f), 0f,
+        public PlayerAttack air = new("air", "atk2", 0.05f, 0.1f, 0.16f, 0.08f, new Vector4(-0.41f, 1.64f, -0.21f, 1.58f), 0f,
             new Vector2Int(1, 1), new Vector2Int(2, 2), new Vector2Int(3, 3));
         [Tooltip("Down + attack in the air: act is the longest the dive may last.")]
         public PlayerAttack plunge = new("plunge", "atk2", 0.07f, 1.2f, 0.1f, 0.1f, new Vector4(-0.48f, 0.48f, -0.34f, 0.7f), 0f,
