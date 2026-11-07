@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: ec18f6d3589a3224dab53bb9db708e91
+guid: 8829bdd48193aca42a1291540cd57b87
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 204
+  spritePixelsToUnits: 355
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -97,133 +97,111 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: atk2_fx_0
+      name: dodge_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 528
-        height: 292
+        width: 726
+        height: 339
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.6708, y: 0.14454001}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7467cb1b82933ad90800000000000000
-      internalID: -7087758541607635385
+      spriteID: 8842086a82be541b0800000000000000
+      internalID: -5672869595778636664
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: atk2_fx_1
+      name: dodge_1
       rect:
         serializedVersion: 2
-        x: 528
+        x: 726
         y: 0
-        width: 528
-        height: 292
+        width: 726
+        height: 339
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.6708, y: 0.14454001}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 915d390f1f6d52fa0800000000000000
-      internalID: -5826014208322185959
+      spriteID: ece765da001056710800000000000000
+      internalID: 1685754737939873486
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: atk2_fx_2
+      name: dodge_2
       rect:
         serializedVersion: 2
-        x: 1056
+        x: 1452
         y: 0
-        width: 528
-        height: 292
+        width: 726
+        height: 339
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.6708, y: 0.14454001}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: df7c7a76145537a80800000000000000
-      internalID: -8470332734753486851
+      spriteID: c628a1f802463ed30800000000000000
+      internalID: 4459518147029533292
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: atk2_fx_3
+      name: dodge_3
       rect:
         serializedVersion: 2
-        x: 1584
+        x: 2178
         y: 0
-        width: 528
-        height: 292
+        width: 726
+        height: 339
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.6708, y: 0.14454001}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 79e2173d36dc7ed30800000000000000
-      internalID: 4460759784566632087
+      spriteID: 975b265a04c07cfb0800000000000000
+      internalID: -4627716620307745415
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: atk2_fx_4
+      name: dodge_4
       rect:
         serializedVersion: 2
-        x: 2112
+        x: 2904
         y: 0
-        width: 528
-        height: 292
+        width: 726
+        height: 339
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.6708, y: 0.14454001}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fe92f95459942c0f0800000000000000
-      internalID: -1098234453657966097
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: atk2_fx_5
-      rect:
-        serializedVersion: 2
-        x: 2640
-        y: 0
-        width: 528
-        height: 292
-      alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fa215a55ac28dd8a0800000000000000
-      internalID: -6278718499952717137
+      spriteID: fc78c7e6bd25d6440800000000000000
+      internalID: 4930688269445531599
       vertices: []
       indices: 
       edges: []
@@ -242,12 +220,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      atk2_fx_0: -7087758541607635385
-      atk2_fx_1: -5826014208322185959
-      atk2_fx_2: -8470332734753486851
-      atk2_fx_3: 4460759784566632087
-      atk2_fx_4: -1098234453657966097
-      atk2_fx_5: -6278718499952717137
+      dodge_0: -5672869595778636664
+      dodge_1: 1685754737939873486
+      dodge_2: 4459518147029533292
+      dodge_3: -4627716620307745415
+      dodge_4: 4930688269445531599
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

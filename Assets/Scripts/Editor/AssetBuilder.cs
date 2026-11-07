@@ -213,27 +213,36 @@ namespace Game.EditorTools
         }
 
         // ---------------------------------------------------------------- characters
-        [System.Serializable] class CharInfo { public int fw, fh; public float ox, oy, h; }
+        [System.Serializable] class CharInfo { public int fw, fh; public float ox, oy, h; public bool painted; }
+        [System.Serializable] class AnimInfo { public int n, fw, fh; public bool fx; public float ox = -1, oy = -1; }
 
         [MenuItem("Tools/Game/Build Character Sheets")]
         public static void BuildCharacterSheets()
         {
             string json = File.ReadAllText($"{Root}/Art/Characters/chars.json");
-            // chars.json: { name: { fw, fh, ox, oy, h, anims: { anim: { n, fx } } } }
+            // chars.json: { name: { fw, fh, ox, oy, h, painted?, anims: { anim: { n, fx, fw?, fh?, ox?, oy? } } } }
+            // painted: finished art, drawn as painted instead of filled with the silhouette colour
             var top = MiniJson(json);
             foreach (var (charName, body) in top)
             {
                 var info = JsonUtility.FromJson<CharInfo>(body);
                 var anims = MiniJson(ExtractObject(body, "anims"));
                 var sheet = LoadOrCreate<CharacterSheet>($"{Root}/Resources/Characters/{charName}.asset");
+                sheet.painted = info.painted;
                 sheet.anims.Clear();
                 foreach (var (anim, a) in anims)
                 {
-                    int n = int.Parse(Regex.Match(a, "\"n\"\\s*:\\s*(\\d+)").Groups[1].Value);
-                    bool hasFx = a.Contains("\"fx\": true") || a.Contains("\"fx\":true");
+                    // an anim's own fw/fh/ox/oy override the character's, so each sheet can be cropped
+                    // to its own frame size and keep its own feet anchor
+                    var ai = JsonUtility.FromJson<AnimInfo>(a);
+                    var ci = new CharInfo
+                    {
+                        fw = ai.fw > 0 ? ai.fw : info.fw, fh = ai.fh > 0 ? ai.fh : info.fh,
+                        ox = ai.ox >= 0 ? ai.ox : info.ox, oy = ai.oy >= 0 ? ai.oy : info.oy, h = info.h,
+                    };
                     var entry = new CharacterSheet.Anim { name = anim };
-                    entry.body = Slice($"{Root}/Art/Characters/{charName}/{anim}.png", info, n);
-                    if (hasFx) entry.fx = Slice($"{Root}/Art/Characters/{charName}/{anim}_fx.png", info, n);
+                    entry.body = Slice($"{Root}/Art/Characters/{charName}/{anim}.png", ci, ai.n);
+                    if (ai.fx) entry.fx = Slice($"{Root}/Art/Characters/{charName}/{anim}_fx.png", ci, ai.n);
                     sheet.anims.Add(entry);
                 }
                 EditorUtility.SetDirty(sheet);

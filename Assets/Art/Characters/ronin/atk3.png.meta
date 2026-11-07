@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 4a08e4c43a089e84a919ac2ce581b877
+guid: c960aa3b8f789e04d8d4e825b99076d8
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 204
+  spritePixelsToUnits: 355
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -97,133 +97,111 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: atk1_fx_0
+      name: atk3_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 528
-        height: 292
+        width: 584
+        height: 348
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.35103, y: 0.008620024}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4aef6d265f9fe78e0800000000000000
-      internalID: -1693641577524167004
+      spriteID: 9713e243fc94fbad0800000000000000
+      internalID: -2684345698607025799
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: atk1_fx_1
+      name: atk3_1
       rect:
         serializedVersion: 2
-        x: 528
+        x: 584
         y: 0
-        width: 528
-        height: 292
+        width: 584
+        height: 348
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.35103, y: 0.008620024}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bff085bb1c18494f0800000000000000
-      internalID: -822890162830176261
+      spriteID: 2a0f0f6db3e48f500800000000000000
+      internalID: 430179783330033826
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: atk1_fx_2
+      name: atk3_2
       rect:
         serializedVersion: 2
-        x: 1056
+        x: 1168
         y: 0
-        width: 528
-        height: 292
+        width: 584
+        height: 348
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.35103, y: 0.008620024}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6a03bf2efd9d351c0800000000000000
-      internalID: -4516026445713428314
+      spriteID: 0180b1b4bdf13f000800000000000000
+      internalID: 68433446059051024
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: atk1_fx_3
+      name: atk3_3
       rect:
         serializedVersion: 2
-        x: 1584
+        x: 1752
         y: 0
-        width: 528
-        height: 292
+        width: 584
+        height: 348
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.35103, y: 0.008620024}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1bf49df6b346c6790800000000000000
-      internalID: -7535537870055321679
+      spriteID: 0edfc0d0c6b192d30800000000000000
+      internalID: 4407083861248114144
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: atk1_fx_4
+      name: atk3_4
       rect:
         serializedVersion: 2
-        x: 2112
+        x: 2336
         y: 0
-        width: 528
-        height: 292
+        width: 584
+        height: 348
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.35103, y: 0.008620024}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7b92bdd67a0b4ba70800000000000000
-      internalID: 8841886201584232887
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: atk1_fx_5
-      rect:
-        serializedVersion: 2
-        x: 2640
-        y: 0
-        width: 528
-        height: 292
-      alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ee0684def3b480470800000000000000
-      internalID: 8361015446149292270
+      spriteID: 5688dec6e0f3f4f70800000000000000
+      internalID: 9173620297166588005
       vertices: []
       indices: 
       edges: []
@@ -242,12 +220,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      atk1_fx_0: -1693641577524167004
-      atk1_fx_1: -822890162830176261
-      atk1_fx_2: -4516026445713428314
-      atk1_fx_3: -7535537870055321679
-      atk1_fx_4: 8841886201584232887
-      atk1_fx_5: 8361015446149292270
+      atk3_0: -2684345698607025799
+      atk3_1: 430179783330033826
+      atk3_2: 68433446059051024
+      atk3_3: 4407083861248114144
+      atk3_4: 9173620297166588005
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

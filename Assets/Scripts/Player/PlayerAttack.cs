@@ -12,7 +12,7 @@ namespace Game.Player
     {
         [Tooltip("Label for the Inspector and telemetry.")]
         public string name;
-        [Tooltip("Sprite animation (atk1 / atk2).")]
+        [Tooltip("Sprite animation (atk1 / atk2 / atk3).")]
         public string anim = "atk1";
         public float wind, act, rec;
         [Tooltip("Seconds after the active window ends before jump / next swing / throw may cancel.")]

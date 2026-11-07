@@ -23,11 +23,15 @@ namespace Game.Player
 
             if (!ribbonBatch) return;
             PinBatch();
-            var anchor = new Vector2(p.x - Facing * 0.06f, p.y + H * 0.74f);
-            float vx = Motor ? Motor.Vx : 0f;
-            ribbon.Update(anchor, dtR, -vx * 0.9f - Facing * 0.6f);
             ribbonBatch.Clear();
-            ribbon.Draw(ribbonBatch, Palette.Red, a);
+            // the old procedural headband; the drawn character wears a gat with red beads instead
+            if (Tuning.headRibbon)
+            {
+                var anchor = new Vector2(p.x - Facing * 0.06f, p.y + H * 0.74f);
+                float vx = Motor ? Motor.Vx : 0f;
+                ribbon.Update(anchor, dtR, -vx * 0.9f - Facing * 0.6f);
+                ribbon.Draw(ribbonBatch, Palette.Red, a);
+            }
             if (State == "guard" || (State == "parry" && !ParrySucceeded))
             {
                 var c = Chest();
