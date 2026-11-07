@@ -84,10 +84,16 @@ namespace Game.Core
             bool flip = facing < 0;
             float inv = 1f / Mathf.Max(0.0001f, height); // children are scaled by height; offsets are in world units
 
-            body.enabled = true; body.sprite = spr; body.flipX = flip; body.color = new Color(color.r, color.g, color.b, alpha);
             // the rim shows only on the plain silhouette, not while a hit flash fades back to black
             var s0 = Palette.Silhouette;
             bool silhouette = Mathf.Abs(color.r - s0.r) < 0.002f && Mathf.Abs(color.g - s0.g) < 0.002f && Mathf.Abs(color.b - s0.b) < 0.002f;
+            // painted sheets show their own colours (black ink with red accents); a flash or the
+            // execution's white silhouette still fills the shape with that colour
+            bool painted = sheet && sheet.painted && silhouette;
+            var bm = painted || !fillMat ? plainMat : fillMat;
+            if (body.sharedMaterial != bm) body.sharedMaterial = bm;
+            body.enabled = true; body.sprite = spr; body.flipX = flip;
+            body.color = painted ? new Color(1f, 1f, 1f, alpha) : new Color(color.r, color.g, color.b, alpha);
             rim.enabled = silhouette || alpha < 1f;
             rim.sprite = spr; rim.flipX = flip; rim.color = new Color(rimColor.r, rimColor.g, rimColor.b, alpha * 0.8f);
             rim.transform.localPosition = new Vector3(-rimSide * 0.022f, 0.02f, 0) * inv;
@@ -131,7 +137,7 @@ namespace Game.Core
             go.transform.SetPositionAndRotation(transform.position, transform.rotation);
             go.transform.localScale = transform.lossyScale;
             var r = go.AddComponent<SpriteRenderer>();
-            r.sprite = body.sprite; r.flipX = body.flipX; r.sharedMaterial = body.sharedMaterial;
+            r.sprite = body.sprite; r.flipX = body.flipX; r.sharedMaterial = fillMat ? fillMat : body.sharedMaterial; // a flat colour copy, even of painted art
             r.sortingLayerName = sortingLayer; r.sortingOrder = body.sortingOrder - 3;
             r.color = new Color(color.r, color.g, color.b, alpha);
             ghosts.Add((r, life));
@@ -144,7 +150,7 @@ namespace Game.Core
             go.transform.SetPositionAndRotation(transform.position, transform.rotation);
             go.transform.localScale = transform.lossyScale;
             var r = go.AddComponent<SpriteRenderer>();
-            r.sprite = body.sprite; r.flipX = body.flipX; r.sharedMaterial = body.sharedMaterial;
+            r.sprite = body.sprite; r.flipX = body.flipX; r.sharedMaterial = fillMat ? fillMat : body.sharedMaterial;
             r.sortingLayerName = sortingLayer; r.sortingOrder = body.sortingOrder; r.color = color;
             return r;
         }
@@ -178,7 +184,7 @@ namespace Game.Core
         }
 
         /// <summary>Looping frame index: <c>floor(t * fps) % n</c>.</summary>
-        public static float LoopF(int n, float fps, float t) => Mathf.Floor(t * fps) % Mathf.Max(1, n);
+        public static float LoopF(int n, float fps, float t) => Mathf.Floor(t * fps * CombatTuning.I.animSpeed) % Mathf.Max(1, n);
 
         /// <summary>Frame spread evenly from <paramref name="from"/> to <paramref name="to"/> over <paramref name="dur"/>.</summary>
         public static float SpanF(float from, float to, float t, float dur) => from + (to - from + 1) * Mathf.Min(0.999f, Mathf.Max(0, t / Mathf.Max(dur, 1e-4f)));

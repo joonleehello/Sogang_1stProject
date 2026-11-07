@@ -20,6 +20,9 @@ namespace Game.Core
             public Sprite[] fx = new Sprite[0];
         }
 
+        [Tooltip("The frames are finished art (the player's hand-drawn sheets): drawn as painted, not filled with the silhouette colour.")]
+        public bool painted;
+
         public List<Anim> anims = new();
 
         Dictionary<string, Anim> map;

@@ -5,6 +5,10 @@ using Game.Combat;
 namespace Game.Player
 {
     // The state machine (prototype Player.update). Runs on game time, before physics.
+    // Poses on the hand-drawn sheet (Art/Characters/ronin): idle 48f, run 10f (feet down on 0 and 5),
+    // jump 6f (played once while rising), fall 4f, atk1 6f overhead cut, atk2 4f sweep, atk3 5f
+    // crouched draw and thrust, hit 5f (white flashes painted on 1 and 3), death 18f, dodge 5f.
+    // Guard and parry hold the crouched draw (atk3 2); a successful parry answers with the sweep.
     public partial class PlayerController
     {
         static readonly Color Dust = Palette.Hex(0x2a241a);
@@ -23,6 +27,10 @@ namespace Game.Player
             onGround = Motor.OnGround && Motor.Vy <= 0.05f;
 
             if (onGround) { coyote = T.coyote; airDash = false; } else coyote -= dt;
+            TickDashCharges(dt);
+            // sprint: holding one direction on the ground; a change of direction or letting go resets it
+            if (ax == 0 || ax != holdDir) { holdT = 0; holdDir = ax; }
+            else if (onGround) holdT += dt;
             if (!GameInput.Held(Act.Jump) && Motor.Vy > 0 && jumpHeld) { Motor.Vy *= T.jumpCut; jumpHeld = false; }
             if (!GameInput.Held(Act.Jump)) jumpHeld = false;
 
@@ -32,7 +40,7 @@ namespace Game.Player
                 case "attack": TickAttack(dt); break;
                 case "parry": TickParry(dt); break;
                 case "guard":
-                    Sprite.Set("atk2", 2);
+                    Sprite.Set("atk3", 2);
                     RunAccel(dt, T.guardMove);
                     if (TryParry() || TryDodge() || TryExec()) break;
                     if (!GameInput.Held(Act.Parry)) Set("free");
@@ -41,13 +49,13 @@ namespace Game.Player
                 case "throw": TickThrow(dt); break;
                 case "heal": TickHeal(); break;
                 case "hurt":
-                    Sprite.Set("hit", SilhouetteSprite.SpanF(0, 3, St, T.hurtStun));
+                    Sprite.Set("hit", SilhouetteSprite.SpanF(0, 4, St, T.hurtStun));
                     Motor.Vx *= Mathf.Exp(-dt * 6);
                     if (St > T.hurtStun) Set("free");
                     break;
                 case "execute": Sprite.Set("atk1", 5); Motor.Vx = 0; break;
                 case "dead":
-                    Sprite.Set("death", SilhouetteSprite.SpanF(0, 5, St, T.deathTime));
+                    Sprite.Set("death", SilhouetteSprite.SpanF(0, 17, St, T.deathTime));
                     Motor.Vx *= Mathf.Exp(-dt * 4);
                     break;
             }
@@ -72,26 +80,64 @@ namespace Game.Player
             if (TryExec() || TryParry() || TryDodge() || TryJump() || TryAttack() || TryThrow() || TryHeal()) return;
             RunAccel(dt);
             if (ax != 0) Facing = ax;
+            if (onGround) { airT = 0; fallT = 0; jumped = false; } else airT += dt;
             if (onGround)
             {
                 float vx = Motor.Vx;
                 if (Mathf.Abs(vx) > T.runAnimMin)
                 {
-                    int prev = Mathf.FloorToInt(runT * 13) % 4;
+                    int prev = (int)SilhouetteSprite.LoopF(10, RunFps, runT);
                     runT += dt * Mathf.Abs(vx) / T.runSpeed;
-                    Sprite.Set("run", SilhouetteSprite.LoopF(8, 13, runT));
-                    int cur = Mathf.FloorToInt(runT * 13) % 4;
-                    if (cur != prev && cur == 0)
+                    int cur = (int)SilhouetteSprite.LoopF(10, RunFps, runT);
+                    Sprite.Set("run", cur);
+                    // a footstep on each of the two frames where a foot plants (0 and 5)
+                    if (cur != prev && cur % 5 == 0)
                     {
                         Sfx.Step(LevelQuery.OnPlank(Feet));
                         if (Rng.Value < 0.35f)
                             Fx?.Directional(Feet + new Vector2(-Facing * 0.1f, 0.04f), 2, Dust, -Facing, 0.8f, 0.9f, PartKind.Ash, new PartOpts(size: 0.03f, grav: 0.3f, max: 0.45f));
                     }
                 }
-                else Sprite.Set("idle", SilhouetteSprite.LoopF(8, 9, World.Real));
+                // a jump's landing on the ground: the impact crouch (jump 4), then standing up (jump 5)
+                else if (landPoseT > 0) Sprite.Set("jump", landPoseT > T.landRiseTime ? 4 : 5);
+                else Sprite.Set("idle", SilhouetteSprite.LoopF(48, 24, World.Real));
             }
-            else Sprite.Set(Motor.Vy > 0 ? "jump" : "fall", SilhouetteSprite.LoopF(2, 10, World.Real));
-            landT -= dt;
+            else AirPose(dt);
+            landT -= dt; landPoseT -= dt;
+        }
+
+        /// <summary>
+        /// Jump and fall are separate animations. A jump shows only the jump sheet, in sheet order.
+        /// In the air: takeoff (0) for jumpLeadTime, rising fast (1, legs hang), then 2 (knee up) from the
+        /// slowing rise through the apex and the whole descent. 3 to 5 are the landing: the legs reach down
+        /// (3) in the last landReachTime before the feet reach the floor below, and after touching down the
+        /// impact crouch (4) for landCrouchTime and standing up (5) for landRiseTime (see TickFree).
+        /// Keeping the landing frames at the contact stops a long jump from looking as if it lands early.
+        /// The fall sheet loops only when dropping further: walking or dropping off a ledge, or sinking
+        /// more than fallBelowJump below the height the jump started from.
+        /// </summary>
+        void AirPose(float dt)
+        {
+            if (jumped && Feet.y > jumpY - T.fallBelowJump)
+            {
+                float vy = Motor.Vy;
+                int f = airT < T.jumpLeadTime ? 0
+                    : vy > T.jumpRiseSpeed ? 1
+                    : vy < 0 && FloorWithin(-vy * T.landReachTime + 0.05f) ? 3 : 2;
+                Sprite.Set("jump", f);
+                return;
+            }
+            jumped = false; // once the fall has taken over it stays until landing
+            fallT += dt;
+            Sprite.Set("fall", SilhouetteSprite.LoopF(4, T.fallFps, fallT));
+        }
+
+        /// <summary>Is there a floor (solid, or a platform unless dropping through) within <paramref name="dist"/> below the feet?</summary>
+        bool FloorWithin(float dist)
+        {
+            int mask = Motor.groundMask | (Motor.Dropping ? 0 : (int)Motor.oneWayMask);
+            var from = Feet + new Vector2(0, 0.02f);
+            return Physics2D.Raycast(from, Vector2.down, dist + 0.02f, mask).collider != null;
         }
 
         void TickAttack(float dt)
@@ -100,11 +146,11 @@ namespace Game.Player
             float t = St;
             if (a.plunge)
             {
-                if (t < a.wind) { Motor.Vy = Mathf.Max(Motor.Vy, T.plungeHold); Motor.Vx *= Mathf.Exp(-dt * 10); Sprite.Set("atk2", 1); }
+                if (t < a.wind) { Motor.Vy = Mathf.Max(Motor.Vy, T.plungeHold); Motor.Vx *= Mathf.Exp(-dt * 10); Sprite.Set(a.anim, a.wf.x); }
                 else
                 {
                     if (!swung) { swung = true; Sfx.Swing(true); }
-                    Motor.Vy = -T.plungeSpeed; Motor.Vx *= Mathf.Exp(-dt * 8); Sprite.Set("atk2", 3);
+                    Motor.Vy = -T.plungeSpeed; Motor.Vx *= Mathf.Exp(-dt * 8); Sprite.Set(a.anim, a.af.x);
                     if (Mathf.Floor(St / 0.03f) != Mathf.Floor((St - dt) / 0.03f)) Sprite.Ghost(Palette.PlayerFx, 0.18f, 0.4f);
                 }
                 if ((onGround && t > a.wind) || t > a.wind + a.act)
@@ -123,6 +169,7 @@ namespace Game.Player
             if (t >= a.wind && !swung)
             {
                 swung = true; Sfx.Swing(a.heavy);
+                ParryLockUntil = now + a.act + a.rec - (t - a.wind);
                 var p = Feet;
                 if (a.lunge > 0 && !Assisted)
                 {
@@ -141,8 +188,10 @@ namespace Game.Player
             if (t >= after + a.cancel)
             {
                 if (TryParry() || TryDodge() || TryJump() || TryAttack() || TryExec() || TryThrow()) return;
+                // pressing the other way ends the recovery so the player can turn (parry stays locked)
+                if (!AtkAir && ax != 0 && ax != Facing) { Set("free"); return; }
             }
-            else if (t > after && (TryParry() || TryDodge() || TryExec())) return;
+            else if (t > after && (TryDodge() || TryExec())) return;
             if (t >= after + a.rec || (AtkAir && onGround && t > after)) Set("free");
         }
 
@@ -151,12 +200,12 @@ namespace Game.Player
             Motor.Vx *= Mathf.Exp(-dt * 14);
             if (ParrySucceeded)
             {
-                Sprite.Set("atk1", SilhouetteSprite.SpanF(4, 5, St, 0.2f));
+                Sprite.Set("atk2", SilhouetteSprite.SpanF(2, 3, St, 0.2f));
                 if (TryAttack() || TryDodge() || TryParry() || TryExec() || TryThrow()) return;
                 if (St > T.parryFollowTime) Set("free");
                 return;
             }
-            Sprite.Set("atk2", St < 0.04f ? 1 : 2);
+            Sprite.Set("atk3", St < 0.04f ? 1 : 2);
             if (St > ParryWin && TryDodge()) return;
             if (St > ParryWin && TryParry()) return;
             if (St > T.parryMissTime)
@@ -168,7 +217,7 @@ namespace Game.Player
 
         void TickDodge(float dt)
         {
-            Sprite.Set("run", 3);
+            Sprite.Set("dodge", SilhouetteSprite.SpanF(0, 4, St, T.dodgeTime));
             float k = St / T.dodgeTime;
             Motor.Vx = Facing * T.dodgeSpeed * (1 - k * k * 0.8f);
             if (Mathf.Floor(St / 0.035f) != Mathf.Floor((St - dt) / 0.035f)) Sprite.Ghost(Palette.PlayerFx, 0.22f, 0.55f);
@@ -182,7 +231,7 @@ namespace Game.Player
         void TickThrow(float dt)
         {
             Motor.Vx *= Mathf.Exp(-dt * 12);
-            Sprite.Set("atk1", St < T.throwRelease ? 2 : 5);
+            Sprite.Set("atk3", St < T.throwRelease ? 2 : 4);
             if (St >= T.throwRelease && !thrown)
             {
                 thrown = true; Sfx.Throw();
@@ -200,7 +249,7 @@ namespace Game.Player
 
         void TickHeal()
         {
-            Sprite.Set("death", 1);
+            Sprite.Set("death", 2);
             if (St > T.healTime)
             {
                 Potions--; Hp = Mathf.Min(MaxHp, Hp + T.healAmount + HealBonus); Sfx.Heal();
@@ -210,13 +259,27 @@ namespace Game.Player
         }
 
         // ---------------------------------------------------------------- actions
+        bool Sprinting => holdT >= T.sprintDelay;
+
         void RunAccel(float dt, float mult = 1f)
         {
-            float target = ax * T.runSpeed * mult;
+            bool sprint = mult >= 1f && Sprinting;
+            float target = ax * (sprint ? T.sprintSpeed : T.runSpeed) * mult;
             float acc = onGround ? T.accelGround : T.accelAir;
             float vx = Motor.Vx;
+            // above run speed the sprint builds up gently instead of jumping straight to its top speed
+            if (sprint && Mathf.Sign(vx) == ax && Mathf.Abs(vx) >= T.runSpeed * 0.98f && Mathf.Abs(target) > Mathf.Abs(vx)) acc = T.sprintAccel;
             if (Mathf.Abs(target - vx) < acc * dt) vx = target; else vx += Mathf.Sign(target - vx) * acc * dt;
             Motor.Vx = vx;
+        }
+
+        void TickDashCharges(float dt)
+        {
+            int max = Mathf.Max(1, T.dashCharges);
+            if (DashCharges >= max) { DashCharges = max; dashRefillT = 0; return; }
+            float need = T.dashRecharge * (World.Passives.Contains("swift") ? T.swiftCooldown : 1f);
+            dashRefillT += dt;
+            if (dashRefillT >= need) { dashRefillT -= need; DashCharges++; }
         }
 
         bool TryJump()
@@ -229,7 +292,8 @@ namespace Game.Player
             }
             if (GameInput.Peek(Act.Jump, now, T.jumpBuffer) && (onGround || coyote > 0))
             {
-                GameInput.Take(Act.Jump, now, 1); Motor.Vy = T.jumpVel; onGround = false; coyote = 0; jumpHeld = true;
+                GameInput.Take(Act.Jump, now, 1); Motor.Vy = T.jumpVel; onGround = false; coyote = 0; jumpHeld = true; airT = 0;
+                jumped = true; jumpY = Feet.y;
                 Set("free"); Sfx.Jump();
                 Fx?.Burst(Feet, 6, Color.black, 1.2f, PartKind.Ink, new PartOpts(size: 0.04f, grav: -2f, max: 0.35f));
                 return true;
@@ -239,7 +303,12 @@ namespace Game.Player
 
         bool TryParry()
         {
+            // a swing that has come out cannot be taken back with a parry until its recovery ends
+            if (now < ParryLockUntil) return false;
             if (!GameInput.Take(Act.Parry, now, 0.12f)) return false;
+            // the parry key wins over attack: an attack pressed with it (or just before) is dropped,
+            // so a parry's counter needs a fresh press
+            GameInput.Take(Act.Attack, now, 1f);
             bool spam = now - LastParryFail < T.parrySpamWindow;
             ParryWin = spam ? T.parryWindow * 0.5f : T.parryWindow;
             if (World.Passives.Contains("wideParryLowHp") && Hp < MaxHp * T.wideParryHpFrac) ParryWin *= T.wideParryMul;
@@ -252,9 +321,10 @@ namespace Game.Player
 
         bool TryDodge()
         {
-            if (now >= DodgeCdUntil && !(airDash && !onGround) && GameInput.Take(Act.Dodge, now, 0.12f))
+            if (DashCharges > 0 && now >= DodgeCdUntil && !(airDash && !onGround) && GameInput.Take(Act.Dodge, now, 0.12f))
             {
                 if (!onGround) airDash = true; // one dash per jump
+                DashCharges--;
                 int dir = ax != 0 ? ax : Facing;
                 Facing = dir; Motor.Vx = T.dodgeSpeed * dir;
                 if (!onGround) Motor.Vy = Mathf.Max(Motor.Vy, 0) * 0.3f; // rising keeps 30%, falling stops
@@ -305,6 +375,7 @@ namespace Game.Player
 
         void StartAtk(PlayerAttack a, bool air)
         {
+            if (ax != 0) Facing = ax; // a swing goes the way the player is holding, so a combo can turn
             Atk = a; AtkAir = air; AtkHit.Clear(); swung = false; Set("attack"); Assisted = false;
             if (air || a.plunge) return;
             // step-in assist: a foe on this floor within reach of a step is closed to ~1.05u, so a

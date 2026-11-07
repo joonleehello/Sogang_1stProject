@@ -14,10 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Player.PlayerTuning
   maxHp: 100
   height: 1.32
-  hurtWidth: 0.46
+  hurtWidth: 0.3
   runSpeed: 3.4
   accelGround: 42
   accelAir: 26
+  sprintDelay: 0.5
+  sprintSpeed: 5
+  sprintAccel: 9
   runAnimMin: 0.4
   airAttackControl: 0.6
   guardMove: 0.25
@@ -31,10 +34,19 @@ MonoBehaviour:
   apexSpeed: 1.7
   fallGravity: 1.12
   hardLanding: 12.5
+  jumpLeadTime: 0.08
+  jumpRiseSpeed: 4
+  landReachTime: 0.1
+  landCrouchTime: 0.07
+  landRiseTime: 0.07
+  fallBelowJump: 0.5
+  fallFps: 10
   dodgeSpeed: 13
   dodgeTime: 0.2
   dodgeIframes: 0.26
   dodgeCooldown: 0.42
+  dashCharges: 2
+  dashRecharge: 1.2
   swiftCooldown: 0.6
   dodgeExitKeep: 0.35
   parryWindow: 0.15
@@ -48,7 +60,7 @@ MonoBehaviour:
   hurtStun: 0.32
   hurtKnockback: 3.8
   hurtPop: 2.6
-  deathTime: 0.8
+  deathTime: 1.2
   potions: 2
   healAmount: 35
   healTime: 0.75
@@ -69,11 +81,11 @@ MonoBehaviour:
     act: 0.08
     rec: 0.22
     cancel: 0.06
-    reach: {x: -0.06, y: 1.5, z: 0.1, w: 1.5}
+    reach: {x: -0.06, y: 1.15, z: 0.1, w: 1.8}
     lunge: 1.7
     heavy: 0
     plunge: 0
-    wf: {x: 2, y: 3}
+    wf: {x: 0, y: 3}
     af: {x: 4, y: 4}
     rf: {x: 5, y: 5}
   light2:
@@ -83,27 +95,27 @@ MonoBehaviour:
     act: 0.08
     rec: 0.22
     cancel: 0.06
-    reach: {x: -0.06, y: 1.5, z: 0.1, w: 1.6}
+    reach: {x: -0.06, y: 1.2, z: 0.1, w: 1.15}
     lunge: 1.7
     heavy: 0
     plunge: 0
-    wf: {x: 2, y: 3}
-    af: {x: 4, y: 4}
-    rf: {x: 5, y: 5}
+    wf: {x: 0, y: 1}
+    af: {x: 2, y: 2}
+    rf: {x: 3, y: 3}
   heavy:
     name: heavy
-    anim: atk1
+    anim: atk3
     wind: 0.15
     act: 0.1
     rec: 0.34
     cancel: 0.15
-    reach: {x: -0.14, y: 1.75, z: 0, w: 1.7}
+    reach: {x: -0.14, y: 1.4, z: 0.1, w: 0.95}
     lunge: 3.2
     heavy: 1
     plunge: 0
-    wf: {x: 0, y: 3}
-    af: {x: 4, y: 4}
-    rf: {x: 5, y: 5}
+    wf: {x: 0, y: 2}
+    af: {x: 3, y: 3}
+    rf: {x: 4, y: 4}
   air:
     name: air
     anim: atk2
@@ -111,13 +123,13 @@ MonoBehaviour:
     act: 0.1
     rec: 0.16
     cancel: 0.08
-    reach: {x: -0.14, y: 1.5, z: -0.14, w: 1.6}
+    reach: {x: -0.3, y: 1.2, z: -0.15, w: 1.15}
     lunge: 0
     heavy: 0
     plunge: 0
-    wf: {x: 3, y: 3}
-    af: {x: 4, y: 4}
-    rf: {x: 5, y: 5}
+    wf: {x: 1, y: 1}
+    af: {x: 2, y: 2}
+    rf: {x: 3, y: 3}
   plunge:
     name: plunge
     anim: atk2
@@ -130,8 +142,8 @@ MonoBehaviour:
     heavy: 0
     plunge: 1
     wf: {x: 1, y: 1}
-    af: {x: 3, y: 3}
-    rf: {x: 4, y: 5}
+    af: {x: 2, y: 2}
+    rf: {x: 3, y: 3}
   plungeSpeed: 13.5
   plungeHold: 0.6
   lungeStopHeights: 0.75
@@ -146,4 +158,5 @@ MonoBehaviour:
   slashLayerTint: {r: 1, g: 0.9019608, b: 0.93333334, a: 1}
   ribbonPoints: 9
   ribbonSegment: 0.08
+  headRibbon: 0
   ribbonWidth: 0.045

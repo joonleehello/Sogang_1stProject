@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 204
+  spritePixelsToUnits: 355
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -102,10 +102,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 528
-        height: 292
+        width: 625
+        height: 514
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.472, y: 0.044749975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -122,12 +122,12 @@ TextureImporter:
       name: atk1_1
       rect:
         serializedVersion: 2
-        x: 528
+        x: 625
         y: 0
-        width: 528
-        height: 292
+        width: 625
+        height: 514
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.472, y: 0.044749975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -144,12 +144,12 @@ TextureImporter:
       name: atk1_2
       rect:
         serializedVersion: 2
-        x: 1056
+        x: 1250
         y: 0
-        width: 528
-        height: 292
+        width: 625
+        height: 514
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.472, y: 0.044749975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -166,12 +166,12 @@ TextureImporter:
       name: atk1_3
       rect:
         serializedVersion: 2
-        x: 1584
+        x: 1875
         y: 0
-        width: 528
-        height: 292
+        width: 625
+        height: 514
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.472, y: 0.044749975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -188,12 +188,12 @@ TextureImporter:
       name: atk1_4
       rect:
         serializedVersion: 2
-        x: 2112
+        x: 2500
         y: 0
-        width: 528
-        height: 292
+        width: 625
+        height: 514
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.472, y: 0.044749975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -210,12 +210,12 @@ TextureImporter:
       name: atk1_5
       rect:
         serializedVersion: 2
-        x: 2640
+        x: 3125
         y: 0
-        width: 528
-        height: 292
+        width: 625
+        height: 514
       alignment: 9
-      pivot: {x: 0.22727273, y: 0.027397275}
+      pivot: {x: 0.472, y: 0.044749975}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

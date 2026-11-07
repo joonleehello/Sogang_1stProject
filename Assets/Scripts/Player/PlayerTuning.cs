@@ -13,13 +13,19 @@ namespace Game.Player
         public int maxHp = 100;
         [Tooltip("Sprite height in units.")]
         public float height = 1.32f;
-        [Tooltip("Hurt box width as a fraction of the height (0.46 -> 0.61u). Height is 95%.")]
-        public float hurtWidth = 0.46f;
+        [Tooltip("Hurt box width as a fraction of the height (0.3 -> 0.40u, the drawn torso and arms). Height is 95%.")]
+        public float hurtWidth = 0.3f;
 
         [Header("Run")]
         public float runSpeed = 3.4f;
         public float accelGround = 42f;
         public float accelAir = 26f;
+        [Tooltip("Holding one direction on the ground this long (seconds) starts the sprint.")]
+        public float sprintDelay = 0.5f;
+        [Tooltip("Sprint speed (u/s). Run speed climbs to it at sprintAccel.")]
+        public float sprintSpeed = 5f;
+        [Tooltip("Acceleration from run speed up to sprint speed (u/s per second).")]
+        public float sprintAccel = 9f;
         [Tooltip("Below this |vx| the idle animation plays instead of run.")]
         public float runAnimMin = 0.4f;
         [Tooltip("Air attack keeps this share of run control.")]
@@ -47,13 +53,33 @@ namespace Game.Player
         public float fallGravity = 1.12f;
         [Tooltip("Landing faster than this (u/s) is a hard landing.")]
         public float hardLanding = 12.5f;
+        [Tooltip("Seconds the takeoff frame (jump 0) shows.")]
+        public float jumpLeadTime = 0.08f;
+        [Tooltip("Rising faster than this (u/s) shows jump 1 (legs hang); slower shows jump 2 (knee up), held through the apex and descent.")]
+        public float jumpRiseSpeed = 4f;
+
+        [Tooltip("The legs reach down (jump 3) when the floor is this many seconds of fall away.")]
+        public float landReachTime = 0.1f;
+        [Tooltip("Seconds of the impact crouch (jump 4) after a jump touches down.")]
+        public float landCrouchTime = 0.07f;
+        [Tooltip("Seconds of standing up (jump 5) after the crouch, before idle (running cuts the landing short).")]
+        public float landRiseTime = 0.07f;
+        [Tooltip("A jump switches to the fall loop once the feet sink this far (units) below where the jump started.")]
+        public float fallBelowJump = 0.5f;
+        [Tooltip("Fall loop frames per second (times CombatTuning.animSpeed).")]
+        public float fallFps = 10f;
 
         [Header("Dodge (spec 3-2)")]
         public float dodgeSpeed = 13f;
         public float dodgeTime = 0.2f;
         public float dodgeIframes = 0.26f;
+        [Tooltip("Shortest gap between two dashes (seconds).")]
         public float dodgeCooldown = 0.42f;
-        [Tooltip("Cooldown multiplier with the 'swift' seal.")]
+        [Tooltip("Dash charges when full. A dash spends one.")]
+        public int dashCharges = 2;
+        [Tooltip("Seconds to refill one dash charge (one at a time).")]
+        public float dashRecharge = 1.2f;
+        [Tooltip("Cooldown and recharge multiplier with the 'swift' seal.")]
         public float swiftCooldown = 0.6f;
         [Tooltip("Horizontal speed kept when the dodge ends.")]
         public float dodgeExitKeep = 0.35f;
@@ -79,7 +105,8 @@ namespace Game.Player
         public float hurtKnockback = 3.8f;
         [Tooltip("Upward pop when hit (u/s).")]
         public float hurtPop = 2.6f;
-        public float deathTime = 0.8f;
+        [Tooltip("The 18-frame death (the body crumbles to ink) plays over this; the stage respawns at 1.6 s.")]
+        public float deathTime = 1.2f;
 
         [Header("Heal (spec 3-8)")]
         public int potions = 2;
@@ -100,17 +127,17 @@ namespace Game.Player
 
         [Header("Attack (spec 3-3)")]
         public float attackBuffer = 0.16f;
-        public PlayerAttack light1 = new("light1", "atk1", 0.07f, 0.08f, 0.22f, 0.06f, new Vector4(-0.06f, 1.5f, 0.1f, 1.5f), 1.7f,
-            new Vector2Int(2, 3), new Vector2Int(4, 4), new Vector2Int(5, 5));
-        public PlayerAttack light2 = new("light2", "atk2", 0.07f, 0.08f, 0.22f, 0.06f, new Vector4(-0.06f, 1.5f, 0.1f, 1.6f), 1.7f,
-            new Vector2Int(2, 3), new Vector2Int(4, 4), new Vector2Int(5, 5));
-        public PlayerAttack heavy = new("heavy", "atk1", 0.15f, 0.1f, 0.34f, 0.15f, new Vector4(-0.14f, 1.75f, 0f, 1.7f), 3.2f,
-            new Vector2Int(0, 3), new Vector2Int(4, 4), new Vector2Int(5, 5), heavy: true);
-        public PlayerAttack air = new("air", "atk2", 0.05f, 0.1f, 0.16f, 0.08f, new Vector4(-0.14f, 1.5f, -0.14f, 1.6f), 0f,
-            new Vector2Int(3, 3), new Vector2Int(4, 4), new Vector2Int(5, 5));
+        public PlayerAttack light1 = new("light1", "atk1", 0.07f, 0.08f, 0.22f, 0.06f, new Vector4(-0.06f, 1.15f, 0.1f, 1.8f), 1.7f,
+            new Vector2Int(0, 3), new Vector2Int(4, 4), new Vector2Int(5, 5));
+        public PlayerAttack light2 = new("light2", "atk2", 0.07f, 0.08f, 0.22f, 0.06f, new Vector4(-0.06f, 1.2f, 0.1f, 1.15f), 1.7f,
+            new Vector2Int(0, 1), new Vector2Int(2, 2), new Vector2Int(3, 3));
+        public PlayerAttack heavy = new("heavy", "atk3", 0.15f, 0.1f, 0.34f, 0.15f, new Vector4(-0.14f, 1.4f, 0.1f, 0.95f), 3.2f,
+            new Vector2Int(0, 2), new Vector2Int(3, 3), new Vector2Int(4, 4), heavy: true);
+        public PlayerAttack air = new("air", "atk2", 0.05f, 0.1f, 0.16f, 0.08f, new Vector4(-0.3f, 1.2f, -0.15f, 1.15f), 0f,
+            new Vector2Int(1, 1), new Vector2Int(2, 2), new Vector2Int(3, 3));
         [Tooltip("Down + attack in the air: act is the longest the dive may last.")]
         public PlayerAttack plunge = new("plunge", "atk2", 0.07f, 1.2f, 0.1f, 0.1f, new Vector4(-0.48f, 0.48f, -0.34f, 0.7f), 0f,
-            new Vector2Int(1, 1), new Vector2Int(3, 3), new Vector2Int(4, 5), plunge: true);
+            new Vector2Int(1, 1), new Vector2Int(2, 2), new Vector2Int(3, 3), plunge: true);
 
         [Tooltip("Plunge dive speed (u/s, downward).")]
         public float plungeSpeed = 13.5f;
@@ -142,6 +169,8 @@ namespace Game.Player
         [Header("Look")]
         [Tooltip("Tint of the white slash layer on the player's frames.")]
         public Color slashLayerTint = new(1f, 0xe6 / 255f, 0xee / 255f);
+        [Tooltip("Draw the old procedural red headband. Off: the drawn character wears a gat with red beads instead.")]
+        public bool headRibbon = false;
         public int ribbonPoints = 9;
         public float ribbonSegment = 0.08f;
         public float ribbonWidth = 0.045f;

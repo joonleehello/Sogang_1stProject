@@ -27,6 +27,10 @@ namespace Game.Core
         public float hitstopHurt = 0.08f;
         public float hitstopBlock = 0.04f;
 
+        [Header("Look")]
+        [Tooltip("Playback speed of every looping animation (idle, run) for the player and enemies. Looks only: attack, dodge and hurt frames follow their own timings, so balance does not change.")]
+        public float animSpeed = 1.15f;
+
         static CombatTuning instance;
         /// <summary>The asset in Resources, or defaults if it has not been created yet.</summary>
         public static CombatTuning I

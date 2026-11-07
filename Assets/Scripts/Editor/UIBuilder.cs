@@ -67,20 +67,24 @@ namespace Game.EditorTools
             var tl = Group("TopLeft", rt, TL);
             var cl = Group("Cluster", tl, TL);
             hud.cluster = cl.gameObject;
-            hud.wash = Img("Wash", cl, "hud_wash", 28, 28, 640, 240, TL, Color.white);
-            hud.hpBack = Img("HpBack", cl, "hud_hp_back", 68, 54, 428, 32, TL, new Color(0, 0, 0, 0.6f));
-            hud.hpTrail = Img("HpTrail", cl, "hud_hp_trail", 68, 54, 428, 32, TL, Hex(0x8a1c26));
+            hud.wash = Img("Wash", cl, "hud_wash", 20, 24, 720, 300, TL, Color.white);
+            hud.washHeightStage = 300; hud.washHeightDuel = 250;
+            // the health bar is one painted brush stroke with no frame; back, trail and fill share
+            // the white stroke picture and differ only by tint
+            hud.hpBack = Img("HpBack", cl, "hud_hp_back", 66, 36, 490, 40, TL, new Color(0.157f, 0.141f, 0.118f, 0.85f));
+            hud.hpTrail = Img("HpTrail", cl, "hud_hp_trail", 66, 36, 490, 40, TL, Hex(0x8a1c26));
             Fill(hud.hpTrail);
-            hud.hpFill = Img("HpFill", cl, "hud_hp_fill", 68, 54, 428, 32, TL, Hex(0xf3ece2));
+            hud.hpFill = Img("HpFill", cl, "hud_hp_fill", 66, 36, 490, 40, TL, Hex(0xf3ece2));
             Fill(hud.hpFill);
             hud.gourdFull = Spr("hud_gourd"); hud.gourdEmpty = Spr("hud_gourd_empty");
-            hud.gourdTemplate = Img("Gourd", cl, "hud_gourd", 532, 70, 28, 40, MC, Color.white);
-            hud.gourdStep = new Vector2(32, 0);
+            hud.gourdTemplate = Img("Gourd", cl, "hud_gourd", 592, 56, 42, 60, MC, Color.white);
+            hud.gourdTemplate.preserveAspect = true; // the full and empty gourds are not the same width
+            hud.gourdStep = new Vector2(48, 0);
             hud.talismanFull = Spr("hud_talisman"); hud.talismanEmpty = Spr("hud_talisman_empty");
-            hud.talismanTemplate = Img("Talisman", cl, "hud_talisman", 68, 96, 20, 32, TL, Color.white);
-            hud.talismanStep = new Vector2(30, 0); hud.talismanFan = 3f;
-            hud.slots = Txt("Slots", cl, "I 봉인 부적", 68, 136, 26, 0xe9e2d6, false, TL);
-            hud.souls = Txt("Souls", cl, "魂 0", 68, 192, 30, 0xfff2d0, true, TL);
+            hud.talismanTemplate = Img("Talisman", cl, "hud_talisman", 72, 98, 18, 70, TL, Color.white);
+            hud.talismanStep = new Vector2(28, 0); hud.talismanFan = 4f;
+            hud.slots = Txt("Slots", cl, "I 봉인 부적", 72, 182, 26, 0xe9e2d6, false, TL);
+            hud.souls = Txt("Souls", cl, "魂 0", 72, 232, 30, 0xfff2d0, true, TL);
             hud.debugText = Txt("Debug", tl, "", 24, 1140, 24, 0x9effc0, false, TL);
             hud.debugText.gameObject.SetActive(false);
 

@@ -54,6 +54,10 @@ namespace Game.Player
 
         // ---- defence
         [System.NonSerialized] public float ParryAt = -9, ParryWin, LastParryFail = -9, IframesUntil, DodgeCdUntil, BarrierReadyAt;
+        /// <summary>Dash charges left; one refills every dashRecharge seconds (spec 3-2).</summary>
+        [System.NonSerialized] public int DashCharges;
+        /// <summary>Once a swing comes out, parry stays locked until its recovery ends, so attacking has a cost (spec 3-3).</summary>
+        [System.NonSerialized] public float ParryLockUntil = -9;
         [System.NonSerialized] public bool ParrySucceeded, Dead;
 
         public PlayerStats Stats = new();
@@ -61,8 +65,10 @@ namespace Game.Player
         [System.NonSerialized] public Vector2 SafePos;
 
         // ---- private state
-        bool swung, thrown, jumpHeld, airDash, onGround;
-        float coyote, runT, landT;
+        bool swung, thrown, jumpHeld, airDash, onGround, jumped;
+        float coyote, runT, landT, landPoseT, airT, fallT, jumpY, holdT, dashRefillT;
+        int holdDir;
+        const float RunFps = 14f; // run frames per second at full speed (10 frames = two steps)
         PlayerRibbon ribbon;
         ShapeBatch ribbonBatch;
 
@@ -93,7 +99,7 @@ namespace Game.Player
             ribbonBatch.SetSorting(Sprite.sortingLayer, Sprite.sortingOrder * 10 - 4);
             ribbon = new PlayerRibbon(t.ribbonPoints, t.ribbonSegment, t.ribbonWidth);
 
-            Hp = MaxHp = t.maxHp; Potions = MaxPotions = t.potions; Ammo = MaxAmmo = t.ammo;
+            Hp = MaxHp = t.maxHp; Potions = MaxPotions = t.potions; Ammo = MaxAmmo = t.ammo; DashCharges = t.dashCharges;
             Atk = t.light1; ParryWin = t.parryWindow;
             World.Player = this;
         }
@@ -116,13 +122,19 @@ namespace Game.Player
 
         void OnDestroy() { if (World.Player == this) World.Player = null; }
 
-        public void Set(string state) { State = state; St = 0; }
+        public void Set(string state)
+        {
+            State = state; St = 0;
+            // anything but moving (and the dash, which keeps the run going) stops the sprint
+            if (state != "free" && state != "idle" && state != "dodge") holdT = 0;
+        }
 
         // ---- body points (prototype head/chest/hip/tip, +y up)
         public Vector2 Head() { var f = Feet; return new Vector2(f.x - Facing * H * 0.02f, f.y + H * 0.9f); }
         public Vector2 Chest() { var f = Feet; return new Vector2(f.x, f.y + H * 0.62f); }
         public Vector2 Hip() { var f = Feet; return new Vector2(f.x, f.y + H * 0.4f); }
-        public Vector2 Tip() { var f = Feet; return new Vector2(f.x + Facing * H * 0.42f, f.y + H * 0.66f); }
+        /// <summary>Blade tip in the guard pose (crouched draw, atk3 2): low and forward.</summary>
+        public Vector2 Tip() { var f = Feet; return new Vector2(f.x + Facing * H * 0.37f, f.y + H * 0.3f); }
 
         public Box HurtBox()
         {
@@ -168,6 +180,7 @@ namespace Game.Player
         {
             bool hard = speed > Tuning.hardLanding;
             landT = hard ? 0.14f : 0.08f; Sfx.Land(hard);
+            if (jumped) landPoseT = Tuning.landCrouchTime + Tuning.landRiseTime; // a jump ends on jump 4 then 5
             Fx?.Burst(Feet + new Vector2(0, 0.02f), hard ? 10 : 5, Palette.Hex(0x2a241a), hard ? 2f : 1.2f, PartKind.Ash,
                 new PartOpts(size: hard ? 0.05f : 0.035f, grav: 0.6f, max: 0.5f, drag: 5f));
             if (hard) World.Shake(0.02f, 0.06f);
@@ -182,9 +195,9 @@ namespace Game.Player
             Dead = false; Set("free");
             Motor.Teleport(feet, true);
             Motor.gravityMultiplier = 1f;
-            IframesUntil = World.Now + 1f;
+            IframesUntil = World.Now + 1f; DashCharges = Tuning.dashCharges; dashRefillT = 0; ParryLockUntil = -9; holdT = 0;
             Flash = 0; ParrySucceeded = false; AtkHit.Clear(); Assisted = false; AtkAir = false;
-            jumpHeld = false; airDash = false; coyote = 0; swung = false; thrown = false;
+            jumpHeld = false; airDash = false; jumped = false; airT = 0; fallT = 0; landPoseT = 0; coyote = 0; swung = false; thrown = false;
             onGround = true;
             ribbon?.Reset();
         }
