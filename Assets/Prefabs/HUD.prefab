@@ -878,8 +878,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 68, y: -96}
-  m_SizeDelta: {x: 20, y: 32}
+  m_AnchoredPosition: {x: 72, y: -98}
+  m_SizeDelta: {x: 18, y: 70}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &2138168613549855753
 CanvasRenderer:
@@ -1729,8 +1729,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.Hud
   cluster: {fileID: 3694243390362815590}
   wash: {fileID: 6682545839970891341}
-  washHeightStage: 240
-  washHeightDuel: 190
+  washHeightStage: 300
+  washHeightDuel: 250
   hpBack: {fileID: 7698921041885637086}
   hpTrail: {fileID: 5249137323219447267}
   hpFill: {fileID: 8618408782380255445}
@@ -1742,12 +1742,12 @@ MonoBehaviour:
   gourdTemplate: {fileID: 2140584713749654802}
   gourdFull: {fileID: 21300000, guid: 51cfb9d2ae16f684e8dc44fe4baea59c, type: 3}
   gourdEmpty: {fileID: 21300000, guid: 97fba0dcca0d2d04e96326cc8f519210, type: 3}
-  gourdStep: {x: 32, y: 0}
+  gourdStep: {x: 48, y: 0}
   talismanTemplate: {fileID: 5191217859450713368}
   talismanFull: {fileID: 21300000, guid: d104320861aec484ba667d12854b3a00, type: 3}
   talismanEmpty: {fileID: 21300000, guid: c1f71ef77e83eeb4ab9c70ac272adc09, type: 3}
-  talismanStep: {x: 30, y: 0}
-  talismanFan: 3
+  talismanStep: {x: 28, y: 0}
+  talismanFan: 4
   slots: {fileID: 1937694768273112300}
   souls: {fileID: 698864001099280223}
   modeLabel: {fileID: 8145498956874582072}
@@ -1795,8 +1795,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 68, y: -54}
-  m_SizeDelta: {x: 428, y: 32}
+  m_AnchoredPosition: {x: 66, y: -36}
+  m_SizeDelta: {x: 490, y: 40}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8642411628163766491
 CanvasRenderer:
@@ -2420,7 +2420,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 68, y: -192}
+  m_AnchoredPosition: {x: 72, y: -232}
   m_SizeDelta: {x: 2400, y: 45}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &603583997139323200
@@ -2654,8 +2654,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 68, y: -54}
-  m_SizeDelta: {x: 428, y: 32}
+  m_AnchoredPosition: {x: 66, y: -36}
+  m_SizeDelta: {x: 490, y: 40}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &1904176318502662874
 CanvasRenderer:
@@ -2678,7 +2678,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.6}
+  m_Color: {r: 0.157, g: 0.141, b: 0.118, a: 0.85}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3352,8 +3352,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 28, y: -28}
-  m_SizeDelta: {x: 640, y: 240}
+  m_AnchoredPosition: {x: 20, y: -24}
+  m_SizeDelta: {x: 720, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &3307346532319563901
 CanvasRenderer:
@@ -6067,8 +6067,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 68, y: -54}
-  m_SizeDelta: {x: 428, y: 32}
+  m_AnchoredPosition: {x: 66, y: -36}
+  m_SizeDelta: {x: 490, y: 40}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &1033138605207012040
 CanvasRenderer:
@@ -6142,8 +6142,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 532, y: -70}
-  m_SizeDelta: {x: 28, y: 40}
+  m_AnchoredPosition: {x: 592, y: -56}
+  m_SizeDelta: {x: 42, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3567792290581044912
 CanvasRenderer:
@@ -6175,7 +6175,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 51cfb9d2ae16f684e8dc44fe4baea59c, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -6479,7 +6479,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 68, y: -136}
+  m_AnchoredPosition: {x: 72, y: -182}
   m_SizeDelta: {x: 2400, y: 39}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &6920099681544101455
