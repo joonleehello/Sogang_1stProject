@@ -100,7 +100,7 @@ namespace Game.Stages
                 int i = System.Array.IndexOf(Talismans, p.Slot2 ?? Element.Fire);
                 p.Slot2 = Talismans[(i + 1) % Talismans.Length];
             }
-            if (GameInput.DebugKeyDown(Key.Escape) && !GameClock.Paused) StageFlow.QuitToTitle();
+            // Esc opens the pause menu (Hud), which has the way back to the title
         }
 
         public void GameTick(float dt)

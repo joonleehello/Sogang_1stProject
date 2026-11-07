@@ -62,7 +62,10 @@ namespace Game.UI
         {
             var id = IconId(icon);
             var s = locked ? IconSet.Sprite(id + "_locked") : null;
-            return s ? s : IconSet.Sprite(id);
+            if (!s) s = IconSet.Sprite(id);
+            // a seal without its own picture yet uses the shared seal icon
+            if (!s && id.StartsWith("seal_")) return Icon("seal", locked);
+            return s;
         }
     }
 

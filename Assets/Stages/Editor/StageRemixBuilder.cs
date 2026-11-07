@@ -364,14 +364,14 @@ namespace Game.EditorTools.Remix
                 z.waves = ParseWaves(a.waves);
             }
 
-            var shrineSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Backgrounds/prop_shrine.png");
+            // the shared placeholder shrine (grey box with its name), same as every other stage
             var gc = Group("Checkpoints");
             int ci = 0;
             foreach (var c in d.checks)
             {
                 var cp = Child(gc, "Checkpoint " + ++ci, c.x, c.y).gameObject.AddComponent<Checkpoint>();
                 cp.Rebuild();
-                cp.shrine = ShrinePicture(cp.transform, shrineSprite, 0.3f, 0.06f, 0.95f);
+                StageBuilder.GreyboxShrine(cp.transform, false);
             }
 
             var gj = Group("Jars");
@@ -630,19 +630,6 @@ namespace Game.EditorTools.Remix
             go.transform.SetParent(parent, false);
             var r = go.AddComponent<SpriteRenderer>();
             r.sprite = s; r.sortingLayerName = layer; r.sortingOrder = order;
-            return r;
-        }
-
-        static SpriteRenderer ShrinePicture(Transform parent, Sprite s, float scale, float sink, float alpha)
-        {
-            var r = StageArt.Child(parent, "Shrine", null, "Terrain", -10);
-            r.sprite = s;
-            r.color = new Color(1, 1, 1, alpha);
-            if (!s) return r;
-            float w = 6.85f * scale, k = w / s.bounds.size.x;
-            r.transform.localScale = new Vector3(k, k, 1);
-            var b = s.bounds;
-            r.transform.localPosition = new Vector3(-b.center.x * k, -sink - b.min.y * k, 0);
             return r;
         }
 

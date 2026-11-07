@@ -59,8 +59,8 @@ namespace Game.Stages
             new("heal", "환약 효과 +15", 200, "gourd"),
             new("ammo", "부적 묶음 +1", 150, "pouch"),
             new("parryHeal", "튕겨내기 회복", 250, "sword"),
-            new("seal_swift", "인장 '날랜 발'", 180, "seal"),
-            new("seal_slowBurn", "인장 '느린 불씨'", 160, "seal"),
+            new("seal_swift", "인장 '날랜 발'", 180, "seal_swift"),
+            new("seal_slowBurn", "인장 '느린 불씨'", 160, "seal_slowBurn"),
         };
 
         public static ShopEntry ShopById(string id)
