@@ -26,7 +26,7 @@ namespace Game.UI
             UiUtil.Show(panel, true);
             UiUtil.Text(title, resultTitle);
             string body = resultLines != null ? string.Join("\n", resultLines) : "";
-            if (hasNext && !string.IsNullOrEmpty(continueHint)) body += "\n\n" + continueHint;
+            if (hasNext && !string.IsNullOrEmpty(continueHint)) body += "\n\n" + Game.Core.GameText.Get("result.continue", "[확인] 계속");
             UiUtil.Text(lines, body);
         }
 

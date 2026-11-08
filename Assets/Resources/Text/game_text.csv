@@ -1,0 +1,173 @@
+﻿key,text,설명
+# 게임 화면 글자 표. text 칸만 고치면 됨. key는 바꾸지 말 것. 엑셀에서 열고 'CSV UTF-8'로 저장.
+# [베기] [튕겨내기] [회피] [부적] [특수부적] [처형] [환약] [점프] [이동] [위] [아래] [확인] [메뉴] [행낭] 은 고른 조작 방식의 키로 바뀜.
+# {0} {1} 은 게임이 숫자나 이름을 채우는 자리. \n 은 줄바꿈. text를 비우면 게임에 들어 있는 기본 글자가 나옴.
+# ---- 조작 방식 고르기
+controls.heading,조작 방식을 고르세요,ControlsPicker
+controls.footer,← → 고르기     Enter 정하기     Esc 돌아가기,ControlsPicker
+controls.keys,이동  {0}\n점프  {1}\n베기  {2}\n튕겨내기  {3}\n회피  {4} / Shift\n부적  {5}     특수 부적  {6}\n처형  {7}     환약  {8},ControlsPicker
+controls.wasd,W A S D + H J K L,조작 방식 카드 제목
+controls.arrows,방향키 + Z X C V,조작 방식 카드 제목
+# ---- 타이틀
+title.stage,스테이지식,타이틀 메뉴
+title.duel,결투 연습,타이틀 메뉴
+ui.title.name,부적 봉인 검술,타이틀 게임 이름
+ui.title.subtitle,프로토타입 (제목 미정),타이틀 부제
+ui.title.keys,↑↓ 고르기 · Enter 시작 · M 소리 켜기/끄기,타이틀 오른쪽 아래 안내
+# ---- HUD
+hud.specialCycle, ([특수부적]마다 바뀜),CampaignDirector
+hud.legend,"이동 [이동]\n점프 [점프]   ([아래]+[점프] 발판 내려가기)\n베기 [베기]   (공중에서 [아래]+[베기] 내려찍기)\n튕겨내기 [튕겨내기]   (방향키와 함께 누르면 그쪽으로, 누르고 있으면 막기)\n회피 [회피] / Shift\n부적 던지기 [부적], 특수 부적 [특수부적]\n처형, 사당, 결투 받기 [처형]\n환약 [환약]\n행낭 [행낭], 메뉴 [메뉴]",오른쪽 위 조작법 목록
+# ---- 일시정지 메뉴
+pause.resume,계속하기,PauseMenu
+pause.bag,행낭,PauseMenu
+pause.title,타이틀로,PauseMenu
+pause.quit,게임 종료,PauseMenu
+# ---- 수련터
+tut.dummy,짚인형,TutorialDirector
+tut.partner,수련 상대,TutorialDirector
+tut.hint.move,"[이동]로 걷고, [점프]로 통나무를 뛰어넘으세요",TutorialDirector
+tut.hint.dash,[회피]로 대시하세요,TutorialDirector
+tut.hint.slash,[베기]를 연달아 눌러 짚인형을 세 번 베세요,TutorialDirector
+tut.hint.parry,흰 칼이 번쩍이면 [튕겨내기]로 튕겨내세요,TutorialDirector
+tut.hint.red,붉은 공격은 튕겨낼 수 없습니다. [회피]로 피하세요,TutorialDirector
+tut.hint.talisman,[부적]로 짚인형에 부적을 던지세요,TutorialDirector
+tut.hint.seal,"부적을 다 붙여 봉인하고, 다가가서 [처형]로 처형하세요",TutorialDirector
+tut.hint.heal,[환약]로 환약을 마셔 체력을 채우세요,TutorialDirector
+tut.hint.done,오른쪽 문을 지나면 황금빛 대숲입니다,TutorialDirector
+# ---- 대화창
+speaker.hero,무사,대화창 이름판
+speaker.kkachi,까치,대화창 이름판
+# ---- 결과 화면
+result.gradeHigh,상,CampaignDirector
+result.gradeMid,중,CampaignDirector
+result.gradeLow,하,CampaignDirector
+result.oathWon,이김,CampaignDirector
+result.oathSkipped,받지 않음,CampaignDirector
+result.title,{0} 통과,CampaignDirector
+result.time,걸린 시간 {0},CampaignDirector
+result.counts,피격 {0}회    정확한 튕겨내기 {1}회    처형 {2}회,CampaignDirector
+result.secrets,숨은 길 {0} / {1},CampaignDirector
+result.oath,    맹세 결투 {0},CampaignDirector
+result.grade,등급  {0},CampaignDirector
+result.continue,[확인] 계속,ResultScreen
+# ---- 엔딩
+ending.title,봉인 완료,CampaignDirector
+ending.time,전체 시간 {0},CampaignDirector
+ending.counts,튕겨내기 {0}회 (정확 {1})    처형 {2}회    피격 {3}회,CampaignDirector
+ending.found,숨은 길 {0} / {1}    맹세 결투 {2} / 1    두루마리 {3} / 2,CampaignDirector
+ending.seals,모은 인장 {0}개    남은 魂 {1},CampaignDirector
+ending.scrollsAll,두루마리를 모두 모아 안개 너머의 이야기를 읽었습니다.,CampaignDirector
+ending.scrollsMissing,못 찾은 두루마리가 남아 있습니다.,CampaignDirector
+# ---- 결과 화면
+time.minsec,{0}분 {1:00}초,CampaignData
+# ---- HUD
+mode.stage,스테이지식,CampaignDirector
+mode.duel,결투 연습,DuelDirector
+# ---- 보스
+boss.name,안개 장수 오보로,CampaignDirector.Arenas
+# ---- 맹세 결투
+oath.name,붉은 매듭의 검객,맹세 결투 상대 이름 (보스 바)
+# ---- 사당
+shrine.next1,二. 해 질 녘 돌계단,StageFlow
+shrine.next2,三. 밤의 신사,StageFlow
+shrine.next3,안개 장수 오보로,StageFlow
+# ---- 스테이지
+stage.tutorial,수련터,결과 화면 제목
+stage.s1,一. 황금빛 대숲,결과 화면 제목
+stage.s2,二. 해 질 녘 돌계단,결과 화면 제목
+stage.s3,三. 밤의 신사,결과 화면 제목
+# ---- 행낭 지도
+map.s1,一. 황금빛 대숲,CampaignData
+map.s2,二. 해 질 녘 돌계단 (간이판),CampaignData
+map.s3,三. 밤의 신사 (간이판),CampaignData
+map.boss,朧. 안개 장수 오보로,CampaignData
+# ---- 행낭
+bag.slotCost,칸 {0},CampaignDirector.Bag
+bag.offered,바쳤음,CampaignDirector.Bag
+bag.price,魂 {0},CampaignDirector.Bag
+bag.carried,몸에 지닌 것,CampaignDirector.Bag
+bag.ammoCount,{0} / {1}장,CampaignDirector.Bag
+bag.found,얻은 것,CampaignDirector.Bag
+bag.tabMap,지도,BagScreen
+bag.tabBag,행낭,BagScreen
+bag.tabSeal,인장,BagScreen
+bag.tabShop,공양,BagScreen
+bag.shrineBig,사당,BagScreen
+bag.shrineSmall,작은 사당,BagScreen
+bag.slotHint,[확인]로 끼우고 뺍니다,BagScreen
+bag.onlyShrine,사당에서만 바꿀 수 있습니다,BagScreen
+bag.equipped,끼움,BagScreen
+bag.here,여기,BagScreen
+bag.specialKey,[특수부적],BagScreen
+bag.alreadyOffered,이미 바쳤습니다,BagScreen
+bag.notEnough,  (모자람),BagScreen
+bag.notYet,아직 얻지 못했습니다,BagScreen
+bag.unequip,빼기,BagScreen
+bag.equip,끼우기,BagScreen
+bag.noSlots,칸이 모자랍니다,BagScreen
+bag.offer,바치기,BagScreen
+bag.specialSet,[특수부적]로 던지는 부적입니다,BagScreen
+bag.setSpecial,[특수부적]에 걸기,BagScreen
+ui.bag.slots,인장 칸,행낭 인장 탭 머리글
+ui.bag.shopNote,혼을 바쳐 강해집니다. 바친 것은 되돌릴 수 없습니다.,행낭 공양 탭 안내
+ui.bag.close,닫기,행낭 닫기 버튼
+ui.bag.footer,"방향키, 마우스 고르기   ·   [메뉴] 닫기",행낭 아래 안내
+ui.bag.mapLegend,흰 점 나   노란 점 사당   붉은 원 맹세 결투,행낭 지도 탭 범례
+# ---- 행낭 물건
+item.sword,낡은 칼,CampaignDirector.Bag
+item.gourd,환약 호리병,CampaignDirector.Bag
+item.pouch,부적 주머니,CampaignDirector.Bag
+item.shard,환약 조각,CampaignDirector.Bag
+# ---- 인장 이름
+seal.perfectTwo,정확한 튕겨내기,Seals
+seal.chain,연쇄 봉인,Seals
+seal.longSeal,긴 봉인,Seals
+seal.recover,부적 회수,Seals
+seal.slowBurn,느린 불씨,Seals
+seal.bloodPrice,피의 값,Seals
+seal.windCut,칼바람,Seals
+seal.thirdCut,세 번째 베기,Seals
+seal.swift,날랜 발,Seals
+seal.barrier,결계,Seals
+seal.wideParryLowHp,벼랑 끝,Seals
+# ---- 부적 이름
+talisman.fire,불 부적,Seals
+talisman.bind,묶음 부적,Seals
+talisman.wind,바람 부적,Seals
+talisman.shadow,그림자 부적,Seals
+talisman.basic,봉인 부적,Seals
+# ---- 공양 품목
+shop.slot,인장 칸 +1,CampaignData
+shop.heal,환약 효과 +15,CampaignData
+shop.ammo,부적 묶음 +1,CampaignData
+shop.parryHeal,튕겨내기 회복,CampaignData
+shop.seal_swift,인장 '날랜 발',CampaignData
+shop.seal_slowBurn,인장 '느린 불씨',CampaignData
+# ---- 두루마리
+scroll.scroll1,옛 두루마리 하나,CampaignData
+scroll.scroll3,옛 두루마리 둘,CampaignData
+# ---- 행낭 설명
+desc.locked,,BagScreen
+desc.perfectTwo,,행낭 설명 (인장)
+desc.chain,,행낭 설명 (인장)
+desc.longSeal,,행낭 설명 (인장)
+desc.recover,,행낭 설명 (인장)
+desc.slowBurn,,행낭 설명 (인장)
+desc.bloodPrice,,행낭 설명 (인장)
+desc.windCut,,행낭 설명 (인장)
+desc.thirdCut,,행낭 설명 (인장)
+desc.swift,,행낭 설명 (인장)
+desc.barrier,,행낭 설명 (인장)
+desc.wideParryLowHp,,행낭 설명 (인장)
+desc.slot,,행낭 설명 (공양)
+desc.heal,,행낭 설명 (공양)
+desc.ammo,,행낭 설명 (공양)
+desc.parryHeal,,행낭 설명 (공양)
+desc.seal_swift,,행낭 설명 (공양)
+desc.seal_slowBurn,,행낭 설명 (공양)
+desc.sword,,행낭 설명 (몸에 지닌 것)
+desc.gourd,,행낭 설명 (몸에 지닌 것)
+desc.pouch,,행낭 설명 (몸에 지닌 것)
+desc.shard,,행낭 설명 (몸에 지닌 것)
+desc.scroll1,,행낭 설명 (얻은 것)
+desc.scroll3,,행낭 설명 (얻은 것)

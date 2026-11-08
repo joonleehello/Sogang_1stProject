@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using System.Text;
+using Game.Core;
 using UnityEngine;
 
 namespace Game.Story
@@ -58,11 +58,11 @@ namespace Game.Story
             scripts = new Dictionary<string, DialogueScript>();
             var asset = Resources.Load<TextAsset>(Path);
             if (!asset) { Debug.LogWarning("[Game] dialogue table missing: Resources/" + Path + ".csv"); return; }
-            var rows = ParseCsv(asset.text);
+            var rows = CsvTable.Parse(asset.text);
             for (int r = 0; r < rows.Count; r++)
             {
                 var row = rows[r];
-                if (row.Count == 0 || string.IsNullOrWhiteSpace(row[0]) || row[0].TrimStart().StartsWith("#")) continue;
+                if (CsvTable.Skip(row)) continue;
                 string id = row[0].Trim();
                 if (r == 0 && id == "id") continue; // header
                 if (!scripts.TryGetValue(id, out var s)) scripts[id] = s = new DialogueScript { id = id };
@@ -80,44 +80,11 @@ namespace Game.Story
 
         static string Col(List<string> row, int i) => i < row.Count ? row[i].Trim() : "";
 
-        /// <summary><c>{word}</c> to red TMP rich text, <c>\n</c> to a line break.</summary>
+        /// <summary><c>{word}</c> to red TMP rich text, <c>\n</c> to a line break, <c>[베기]</c> to the key (see <see cref="GameText.Keys"/>).</summary>
         public static string Markup(string s)
         {
             if (string.IsNullOrEmpty(s)) return "";
-            return s.Replace("\\n", "\n").Replace("{", $"<color={Red}>").Replace("}", "</color>");
-        }
-
-        /// <summary>RFC 4180 style: commas split, double quotes wrap a field that holds commas or line breaks, "" is a quote.</summary>
-        static List<List<string>> ParseCsv(string text)
-        {
-            var rows = new List<List<string>>();
-            var row = new List<string>();
-            var cell = new StringBuilder();
-            bool quoted = false;
-            for (int i = 0; i < text.Length; i++)
-            {
-                char c = text[i];
-                if (quoted)
-                {
-                    if (c == '"')
-                    {
-                        if (i + 1 < text.Length && text[i + 1] == '"') { cell.Append('"'); i++; }
-                        else quoted = false;
-                    }
-                    else cell.Append(c);
-                    continue;
-                }
-                switch (c)
-                {
-                    case '"': quoted = true; break;
-                    case ',': row.Add(cell.ToString()); cell.Clear(); break;
-                    case '\r': break;
-                    case '\n': row.Add(cell.ToString()); cell.Clear(); rows.Add(row); row = new List<string>(); break;
-                    default: cell.Append(c); break;
-                }
-            }
-            if (cell.Length > 0 || row.Count > 0) { row.Add(cell.ToString()); rows.Add(row); }
-            return rows;
+            return GameText.Keys(s).Replace("{", $"<color={Red}>").Replace("}", "</color>");
         }
     }
 }

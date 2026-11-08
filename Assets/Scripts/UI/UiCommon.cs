@@ -7,15 +7,16 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// Korean TextMeshPro fonts from Resources: Fonts/Serif SDF (NanumMyeongjo, the prototype's FONT)
-    /// and Fonts/Sans SDF (NanumGothic, the prototype's SANS). Falls back to the TMP default font.
+    /// Korean TextMeshPro fonts from Resources: Fonts/Serif SDF (NanumMyeongjo, the dialogue font).
+    /// The game uses this one font for all text (2026-11-08), so <see cref="Sans"/> also returns it;
+    /// Fonts/Sans SDF (NanumGothic) stays in the project but is no longer used. Falls back to the TMP default font.
     /// </summary>
     public static class UiFonts
     {
         public const string SerifPath = "Fonts/Serif SDF", SansPath = "Fonts/Sans SDF";
-        static TMP_FontAsset serif, sans;
+        static TMP_FontAsset serif;
         public static TMP_FontAsset Serif => serif ? serif : serif = Load(SerifPath);
-        public static TMP_FontAsset Sans => sans ? sans : sans = Load(SansPath);
+        public static TMP_FontAsset Sans => Serif;
 
         static TMP_FontAsset Load(string path)
         {

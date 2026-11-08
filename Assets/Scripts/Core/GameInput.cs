@@ -13,11 +13,101 @@ namespace Game.Core
     /// WasPressedThisFrame, so a tap that goes down and up between two frames still counts.
     /// <see cref="Injected"/> lets test bots hold actions without a keyboard.
     /// </summary>
+    /// <summary>
+    /// Keyboard layouts the player picks at the start (binding groups in GameControls.inputactions).
+    /// Wasd: move W A S D, J K L H for cut, parry, dash, talisman. Arrows: move with the arrow keys,
+    /// Z X C V for the same. Space, Shift, F, R, Enter, Esc, Tab, Q, E and the gamepad work in both.
+    /// </summary>
+    public enum ControlScheme { Wasd, Arrows }
+
     public static class GameInput
     {
         static readonly int N = System.Enum.GetValues(typeof(Act)).Length;
         static InputActionAsset asset;
         static InputAction[] actions;
+
+        const string SchemePref = "controls";
+        static ControlScheme scheme = ControlScheme.Wasd;
+        static bool schemeLoaded;
+
+        /// <summary>Binding group name of a scheme in GameControls.inputactions.</summary>
+        public static string Group(ControlScheme s) => s == ControlScheme.Arrows ? "Arrows" : "WASD";
+
+        /// <summary>The layout in use (saved between sessions).</summary>
+        public static ControlScheme Scheme
+        {
+            get { LoadScheme(); return scheme; }
+        }
+
+        /// <summary>Use this layout from now on and remember it. Keys of the other layout stop working.</summary>
+        public static void SetScheme(ControlScheme s)
+        {
+            schemeLoaded = true;
+            scheme = s;
+            PlayerPrefs.SetInt(SchemePref, (int)s);
+            PlayerPrefs.Save();
+            ApplyMask();
+        }
+
+        /// <summary>Let every key of both layouts work (the title, before a layout is picked).</summary>
+        public static void UseAllKeys()
+        {
+            if (actions == null) Init();
+            if (asset) asset.bindingMask = null;
+        }
+
+        /// <summary>Back to the saved layout's keys only.</summary>
+        public static void UseSchemeKeys()
+        {
+            if (actions == null) Init();
+            ApplyMask();
+        }
+
+        static void LoadScheme()
+        {
+            if (schemeLoaded) return;
+            schemeLoaded = true;
+            scheme = (ControlScheme)Mathf.Clamp(PlayerPrefs.GetInt(SchemePref, 0), 0, 1);
+        }
+
+        static void ApplyMask()
+        {
+            if (asset) asset.bindingMask = InputBinding.MaskByGroup(Group(Scheme));
+        }
+
+        // actions whose shared key (Space, F, R, Enter...) is the one to name, rather than the layout's own
+        static readonly HashSet<Act> SharedFirst = new() { Act.Jump, Act.Execute, Act.Heal, Act.Confirm, Act.Back, Act.Bag, Act.PrevTab, Act.NextTab };
+
+        /// <summary>
+        /// The key to show for an action in a layout (default: the one in use), e.g. "J" or "Z", "Space",
+        /// "←". Keyboard only. Empty if the action has no key in that layout.
+        /// </summary>
+        public static string KeyName(Act a, ControlScheme? s = null)
+        {
+            if (actions == null) Init();
+            if (actions == null) return "";
+            string group = Group(s ?? Scheme);
+            string own = null, shared = null;
+            foreach (var b in actions[(int)a].bindings)
+            {
+                if (b.isComposite || !b.effectivePath.StartsWith("<Keyboard>")) continue;
+                var groups = b.groups ?? "";
+                bool mine = System.Array.IndexOf(groups.Split(';'), group) >= 0;
+                if (!mine) continue;
+                bool both = groups.Contains("WASD") && groups.Contains("Arrows");
+                string name = Pretty(b.effectivePath.Substring("<Keyboard>/".Length));
+                if (both) shared ??= name; else own ??= name;
+            }
+            return SharedFirst.Contains(a) ? shared ?? own ?? "" : own ?? shared ?? "";
+        }
+
+        static string Pretty(string key) => key switch
+        {
+            "leftArrow" => "←", "rightArrow" => "→", "upArrow" => "↑", "downArrow" => "↓",
+            "space" => "Space", "leftShift" => "Shift", "rightShift" => "Shift",
+            "enter" => "Enter", "numpadEnter" => "Enter", "escape" => "Esc", "tab" => "Tab",
+            _ => key.Length == 1 ? key.ToUpperInvariant() : char.ToUpperInvariant(key[0]) + key.Substring(1),
+        };
         static readonly bool[] held = new bool[N], prev = new bool[N];
         static readonly float[] pressedAt = new float[N];
         static readonly bool[] hasPress = new bool[N];
@@ -34,6 +124,7 @@ namespace Game.Core
             var map = asset.FindActionMap("Game", true);
             actions = new InputAction[N];
             for (int i = 0; i < N; i++) actions[i] = map.FindAction(((Act)i).ToString(), true);
+            ApplyMask();
             map.Enable();
         }
 

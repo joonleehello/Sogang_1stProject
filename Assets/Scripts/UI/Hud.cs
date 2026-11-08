@@ -85,6 +85,11 @@ namespace Game.UI
 
         public int TickOrder => Game.Core.TickOrder.Camera + 60;
 
+        const string DefaultLegend =
+            "이동 [이동]\n점프 [점프]   ([아래]+[점프] 발판 내려가기)\n베기 [베기]   (공중에서 [아래]+[베기] 내려찍기)\n" +
+            "튕겨내기 [튕겨내기]   (방향키와 함께 누르면 그쪽으로, 누르고 있으면 막기)\n회피 [회피] / Shift\n" +
+            "부적 던지기 [부적], 특수 부적 [특수부적]\n처형, 사당, 결투 받기 [처형]\n환약 [환약]\n행낭 [행낭], 메뉴 [메뉴]";
+
         void Awake() => Init();
 
         void Init()
@@ -94,6 +99,8 @@ namespace Game.UI
             talismans = new UiPool<Image>(talismanTemplate);
             if (gourdTemplate) gourd0 = gourdTemplate.rectTransform.anchoredPosition;
             if (talismanTemplate) tal0 = talismanTemplate.rectTransform.anchoredPosition;
+            // the controls list follows the layout picked on the title (keys as [베기] in the table)
+            if (legend) legend.text = GameText.Get("hud.legend", DefaultLegend);
             if (bag) bag.Hide();
             if (result) result.Hide();
             if (ending) ending.Hide();

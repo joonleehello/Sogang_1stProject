@@ -59,7 +59,7 @@ namespace Game.UI
             UiUtil.Show(panel, on);
             if (!on) return;
 
-            UiUtil.Text(nameText, e.IsBoss ? bossName : oathName);
+            UiUtil.Text(nameText, e.IsBoss ? Game.Core.GameText.Get("boss.name", bossName) : Game.Core.GameText.Get("oath.name", oathName));
             if (hpFill) hpFill.fillAmount = Mathf.Clamp01(e.Hp / (float)Mathf.Max(1, e.MaxHp));
 
             int n = Mathf.Max(1, e.Req);

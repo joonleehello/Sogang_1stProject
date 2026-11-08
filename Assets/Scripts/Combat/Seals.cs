@@ -5,9 +5,12 @@ namespace Game.Combat
     /// <summary>One seal (passive) in the catalogue. <see cref="cost"/> = seal slots it takes.</summary>
     public class SealDef
     {
-        public readonly string id, name;
+        public readonly string id;
         public readonly int cost;
-        public SealDef(string id, string name, int cost) { this.id = id; this.name = name; this.cost = cost; }
+        readonly string fallbackName;
+        /// <summary>From the game text table (seal.&lt;id&gt;), else the name written here.</summary>
+        public string name => GameText.Get("seal." + id, fallbackName);
+        public SealDef(string id, string name, int cost) { this.id = id; fallbackName = name; this.cost = cost; }
         /// <summary>IconSet id of this seal's own picture (Art/Icons/seal_&lt;id&gt;.png); falls back to "seal".</summary>
         public string Icon => "seal_" + id;
     }
@@ -42,11 +45,11 @@ namespace Game.Combat
 
         public static string ElementName(Element el) => el switch
         {
-            Element.Fire => "불 부적",
-            Element.Bind => "묶음 부적",
-            Element.Wind => "바람 부적",
-            Element.Shadow => "그림자 부적",
-            _ => "봉인 부적",
+            Element.Fire => GameText.Get("talisman.fire", "불 부적"),
+            Element.Bind => GameText.Get("talisman.bind", "묶음 부적"),
+            Element.Wind => GameText.Get("talisman.wind", "바람 부적"),
+            Element.Shadow => GameText.Get("talisman.shadow", "그림자 부적"),
+            _ => GameText.Get("talisman.basic", "봉인 부적"),
         };
     }
 }

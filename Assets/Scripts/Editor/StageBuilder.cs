@@ -111,6 +111,21 @@ namespace Game.EditorTools
             return d;
         }
 
+        // Training ground in front of the inn (기획: 다이얼로그와 온보딩 기획 5-2), before stage 1. Flat
+        // ground: the inn greybox at the start, a log to jump at 14, the straw dummy and the sparring
+        // partner placed by TutorialDirector, and a gate that opens when the training is done.
+        static Def Tutorial()
+        {
+            var d = new Def("tutorial", "Tutorial", "수련터", "주막 앞 수련터", theme: 0.3f, w: 72, h: 18, sx: 4, sy: 15) { exit = 69, tutorial = true };
+            d.Solid(0, 15, 72, 3);              // ground
+            d.Solid(14, 13, 2, 2);              // the log (0.8u: needs a jump)
+            d.Block("gate", 66, 9, 1, 6);
+            d.Gate("gate");
+            d.Prop("주막", 2.5f, 15, 2.6f, 2.1f);
+            d.Prop("통나무", 15, 15, 0.8f, 0.8f, solid: true);
+            return d;
+        }
+
         // One scene for all three shrines; theme and subtitle come from the flow at runtime.
         static Def Shrine()
         {
@@ -158,6 +173,33 @@ namespace Game.EditorTools
                 StageArt.Lookup = oldLookup;
                 World.Reset();
             }
+        }
+
+        /// <summary>
+        /// Tools/Game/Build Tutorial Scene: (re)creates only Assets/Scenes/Tutorial.unity and puts it in
+        /// Build Settings after Title. Leaves the other stage scenes alone (stages 2 and 3 are hand-made now).
+        /// </summary>
+        [MenuItem("Tools/Game/Build Tutorial Scene", priority = 21)]
+        public static void BuildTutorial()
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            string prev = SceneManager.GetActiveScene().path;
+            var oldLookup = StageArt.Lookup;
+            StageArt.Lookup = Spr;
+            try
+            {
+                EnsureFolder(SceneDir);
+                Build(Tutorial(), GroundTile());
+                UpdateBuildSettings();
+                AssetDatabase.SaveAssets();
+                Debug.Log("[Game] tutorial scene built");
+            }
+            finally
+            {
+                StageArt.Lookup = oldLookup;
+                World.Reset();
+            }
+            if (!string.IsNullOrEmpty(prev) && File.Exists(prev)) EditorSceneManager.OpenScene(prev, OpenSceneMode.Single);
         }
 
         // ================================================================ scene assembly
@@ -437,6 +479,23 @@ namespace Game.EditorTools
                 bamboo.Rebuild();
             }
 
+            // greybox props with their names on them, until the art lands
+            if (d.props.Count > 0)
+            {
+                var gpr = Group("Props");
+                foreach (var pr in d.props)
+                    GreyboxProp(Child(gpr, "Prop " + pr.name, pr.x, pr.y), pr.name, pr.w, pr.h, pr.solid);
+            }
+
+            if (d.tutorial)
+            {
+                var tut = root.AddComponent<Game.Story.TutorialDirector>();
+                tut.gate = info.gate;
+                tut.moveGoalX = 18 * T;
+                tut.dummyX = 31 * T;
+                tut.partnerX = 43 * T;
+            }
+
             var gf = Group("Placed Enemies");
             foreach (var f in d.foes)
             {
@@ -479,7 +538,7 @@ namespace Game.EditorTools
             go.layer = parent.gameObject.layer;
             go.transform.SetParent(parent, false);
             var tmp = go.AddComponent<TextMeshPro>();
-            tmp.font = Resources.Load<TMP_FontAsset>("Fonts/Sans SDF");
+            tmp.font = Resources.Load<TMP_FontAsset>("Fonts/Serif SDF");
             tmp.text = big ? "사당" : "작은 사당";
             tmp.fontSize = big ? 4f : 2f;
             tmp.alignment = TextAlignmentOptions.Center;
@@ -489,6 +548,34 @@ namespace Game.EditorTools
             tmp.rectTransform.anchoredPosition = new Vector2(0, -sink + h * 0.5f);
             var mr = go.GetComponent<MeshRenderer>();
             mr.sortingLayerName = "Terrain"; mr.sortingOrder = -9;
+        }
+
+        /// <summary>
+        /// Grey box w x h (units) standing on <paramref name="parent"/>'s position, its name written on it.
+        /// <paramref name="solid"/>: the box marks terrain that is already there (a log), so it is drawn a
+        /// little darker and in front of the ground tiles.
+        /// </summary>
+        static void GreyboxProp(Transform parent, string name, float w, float h, bool solid)
+        {
+            var box = StageArt.Child(parent, "Greybox", "white", "Terrain", solid ? 2 : -10);
+            box.color = solid ? new Color(0.42f, 0.4f, 0.37f, 1f) : new Color(0.56f, 0.56f, 0.56f, 1f);
+            var b = box.sprite ? box.sprite.bounds : new Bounds(Vector3.zero, Vector3.one);
+            box.transform.localScale = new Vector3(w / b.size.x, h / b.size.y, 1);
+            box.transform.localPosition = new Vector3(-b.center.x * w / b.size.x, h * 0.5f - b.center.y * h / b.size.y, 0);
+            var go = new GameObject("Label", typeof(RectTransform));
+            go.layer = parent.gameObject.layer;
+            go.transform.SetParent(parent, false);
+            var tmp = go.AddComponent<TextMeshPro>();
+            tmp.font = Resources.Load<TMP_FontAsset>("Fonts/Serif SDF");
+            tmp.text = name;
+            tmp.fontSize = Mathf.Clamp(h * 2.2f, 1.6f, 4f);
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.color = solid ? new Color(0.85f, 0.82f, 0.76f, 1f) : new Color(0.12f, 0.12f, 0.12f, 1f);
+            tmp.textWrappingMode = TextWrappingModes.NoWrap;
+            tmp.rectTransform.sizeDelta = new Vector2(w, h);
+            tmp.rectTransform.anchoredPosition = new Vector2(0, h * 0.5f);
+            var mr = go.GetComponent<MeshRenderer>();
+            mr.sortingLayerName = "Terrain"; mr.sortingOrder = solid ? 3 : -9;
         }
 
         static Transform Child(Transform parent, string name, float tx, float ty)
@@ -585,6 +672,7 @@ namespace Game.EditorTools
         class BlockD { public string id; public float x, y, w, h; public bool on, oneWay; }
         class BambooD { public float x, y, len; public string bridge; }
         class OathD { public EnemyKind kind; public float x, y, min, max; public R trig; public string reward; public int souls; }
+        class PropD { public string name; public float x, y, w, h; public bool solid; }
 
         /// <summary>One stage as the prototype's builder wrote it (tile units).</summary>
         class Def
@@ -595,8 +683,9 @@ namespace Game.EditorTools
             public StageKind kind = StageKind.Stage;
             public int secrets;
             public float? exit;
-            public bool duel;
+            public bool duel, tutorial;
             public string gate;
+            public readonly List<PropD> props = new();
             public Vector2? shrine;
             public BambooD bamboo;
             public OathD oath;
@@ -634,6 +723,8 @@ namespace Game.EditorTools
             public void Oath(EnemyKind kind, float x, float y, R trig, float min, float max, string reward, int souls)
                 => oath = new OathD { kind = kind, x = x, y = y, trig = trig, min = min, max = max, reward = reward, souls = souls };
             public void Gate(string blockId) => gate = blockId;
+            /// <summary>Greybox prop centred on tile x, standing on tile row y; size in units.</summary>
+            public void Prop(string name, float x, float y, float w, float h, bool solid = false) => props.Add(new PropD { name = name, x = x, y = y, w = w, h = h, solid = solid });
         }
     }
 }

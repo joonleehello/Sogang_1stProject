@@ -35,6 +35,8 @@ namespace Game.UI
         public float itemX = 240f, itemXSelected = 272f;
         public Color itemColor = UiUtil.Hex(0xc8bba8), itemColorSelected = Color.white;
         public bool startAmbience = true;
+        [Tooltip("Asks for the keyboard layout when a game starts. Optional.")]
+        public ControlsPicker picker;
 
         int sel;
         bool leaving;
@@ -42,10 +44,12 @@ namespace Game.UI
         void Start()
         {
             GameClock.Paused = false;
+            // both layouts work on the title; the picked one takes over when a game starts
+            GameInput.UseAllKeys();
             GameInput.ClearPresses();
             if (startAmbience) Sfx.StartAmbient(false);
             for (int i = 0; i < itemTexts.Length && i < items.Count; i++)
-                if (itemTexts[i]) itemTexts[i].text = items[i].name;
+                if (itemTexts[i]) itemTexts[i].text = GameText.Get(items[i].mode == Mode.Stage ? "title.stage" : "title.duel", items[i].name);
             Refresh();
         }
 
@@ -54,7 +58,7 @@ namespace Game.UI
             float now = Time.unscaledTime;
             if (!GameLoop.Instance) GameInput.Update(now);
             int n = items.Count;
-            if (n == 0 || leaving) return;
+            if (n == 0 || leaving || (picker && picker.IsOpen)) return;
             if (GameInput.Take(Act.Up, now)) { sel = (sel + n - 1) % n; Sfx.Ui(); }
             else if (GameInput.Take(Act.Down, now)) { sel = (sel + 1) % n; Sfx.Ui(); }
             else if (GameInput.Take(Act.Confirm, now) || GameInput.DebugKeyDown(Key.Space)) Go(sel);
@@ -79,11 +83,20 @@ namespace Game.UI
 
         public void Go(int i)
         {
-            if (leaving || i < 0 || i >= items.Count) return;
-            leaving = true;
+            if (leaving || i < 0 || i >= items.Count || (picker && picker.IsOpen)) return;
             Sfx.Ui();
+            var mode = items[i].mode;
+            if (!picker) { Begin(mode); return; }
+            // pick the keyboard layout first; Esc on the picker comes back to the menu
+            picker.Open(s => { GameInput.SetScheme(s); Begin(mode); }, () => GameInput.ClearPresses());
+        }
+
+        void Begin(Mode mode)
+        {
+            leaving = true;
+            GameInput.UseSchemeKeys();
             GameInput.ClearPresses();
-            if (items[i].mode == Mode.Stage) StageFlow.StartRun(); else StageFlow.StartDuel();
+            if (mode == Mode.Stage) StageFlow.StartRun(); else StageFlow.StartDuel();
         }
     }
 }

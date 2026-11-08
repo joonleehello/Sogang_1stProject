@@ -5,16 +5,16 @@ namespace Game.Stages
 {
     /// <summary>
     /// Stage order and scene flow (prototype ORDER and scene.restart). Stage ids map to scenes:
-    /// s1 Stage1, shrine1..3 Shrine (one scene; it reads which shrine from <see cref="Pending"/>),
+    /// tutorial Tutorial (the training ground in front of the inn, before stage 1), s1 Stage1, shrine1..3 Shrine (one scene; it reads which shrine from <see cref="Pending"/>),
     /// s2 Stage2, s3 Stage3, boss Boss. A scene opened directly (title menu or the editor) starts
     /// a fresh run with its own stage id.
     /// </summary>
     public static class StageFlow
     {
-        public static readonly string[] Order = { "s1", "shrine1", "s2", "shrine2", "s3", "shrine3", "boss" };
+        public static readonly string[] Order = { "tutorial", "s1", "shrine1", "s2", "shrine2", "s3", "shrine3", "boss" };
         public const string TitleScene = "Title", DuelScene = "Duel";
         /// <summary>Build Settings order (Title first).</summary>
-        public static readonly string[] BuildScenes = { "Title", "Stage1", "Shrine", "Stage2", "Stage3", "Boss", "Duel" };
+        public static readonly string[] BuildScenes = { "Title", "Tutorial", "Stage1", "Shrine", "Stage2", "Stage3", "Boss", "Duel" };
 
         /// <summary>Stage id the next loaded scene should run (set by <see cref="Go"/>).</summary>
         public static string Pending;
@@ -23,6 +23,7 @@ namespace Game.Stages
 
         public static string SceneFor(string id) => id switch
         {
+            "tutorial" => "Tutorial",
             "s1" => "Stage1",
             "s2" => "Stage2",
             "s3" => "Stage3",
@@ -36,8 +37,10 @@ namespace Game.Stages
             return i >= 0 && i + 1 < Order.Length ? Order[i + 1] : null;
         }
 
-        /// <summary>Title menu "스테이지식": new run from stage 1.</summary>
-        public static void StartRun() { RunState.Reset(); Go("s1"); }
+        /// <summary>Title menu "스테이지식": new run from the training ground (which can be skipped there).</summary>
+        public static void StartRun() { RunState.Reset(); Go("tutorial"); }
+
+        public static bool IsTutorial(string id) => id == "tutorial";
 
         public static void StartDuel() { Pending = null; Current = null; GameClock.Paused = false; SceneManager.LoadScene(DuelScene); }
 
@@ -68,6 +71,6 @@ namespace Game.Stages
         public static float ShrineTheme(string id) => id == "shrine1" ? 0.55f : id == "shrine2" ? 1.45f : 2f;
 
         /// <summary>Name of the stage after a shrine (its subtitle reads "다음은 …입니다").</summary>
-        public static string ShrineNext(string id) => id == "shrine1" ? "二. 해 질 녘 돌계단" : id == "shrine2" ? "三. 밤의 신사" : "안개 장수 오보로";
+        public static string ShrineNext(string id) => id == "shrine1" ? GameText.Get("shrine.next1", "二. 해 질 녘 돌계단") : id == "shrine2" ? GameText.Get("shrine.next2", "三. 밤의 신사") : GameText.Get("shrine.next3", "안개 장수 오보로");
     }
 }

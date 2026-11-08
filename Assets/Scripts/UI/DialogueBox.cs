@@ -202,7 +202,7 @@ namespace Game.UI
             if (!choosing) foreach (var r in rows) UiUtil.Show(r.root, false);
             if (!choosing)
             {
-                UiUtil.Text(nameText, current != null ? current.displayName : line.speaker);
+                UiUtil.Text(nameText, current != null ? GameText.Get("speaker." + current.id, current.displayName) : line.speaker);
                 UiUtil.Show(namePlate, current != null && !string.IsNullOrEmpty(current.displayName));
                 // the tail points at the speaker: the paper is mirrored around the body for the left side
                 if (bubblePaper)
@@ -243,9 +243,25 @@ namespace Game.UI
         void Pick(int i)
         {
             LastChoice = i;
+            var s = script;
             onChoice?.Invoke(index, i);
             Sfx.Ui();
+            if (script != s || !IsOpen || closeT >= 0) return; // the choice moved the talk elsewhere
             NextLine();
+        }
+
+        /// <summary>
+        /// Carry on with another conversation without closing the screen (a choice that leads elsewhere,
+        /// e.g. skipping the training). <paramref name="done"/> replaces the pending end callback.
+        /// </summary>
+        public bool Redirect(string id, Action done = null)
+        {
+            var s = DialogueDb.Get(id);
+            if (s == null || s.lines.Count == 0) { Debug.LogWarning("[Game] no dialogue with id " + id); return false; }
+            seen.Add(id);
+            script = s; index = 0; onDone = done; onChoice = null;
+            ShowLine();
+            return true;
         }
 
         /// <summary>Esc: jump to the next choice line (choices are never skipped), or close.</summary>

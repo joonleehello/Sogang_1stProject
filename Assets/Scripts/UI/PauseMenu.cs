@@ -136,10 +136,10 @@ namespace Game.UI
 
         static string Label(Choice c) => c switch
         {
-            Choice.Resume => "계속하기",
-            Choice.Bag => "행낭",
-            Choice.Title => "타이틀로",
-            _ => "게임 종료",
+            Choice.Resume => GameText.Get("pause.resume", "계속하기"),
+            Choice.Bag => GameText.Get("pause.bag", "행낭"),
+            Choice.Title => GameText.Get("pause.title", "타이틀로"),
+            _ => GameText.Get("pause.quit", "게임 종료"),
         };
 
         /// <summary>Reads Up, Down, Enter and Esc. Returns the chosen option once, or null.</summary>

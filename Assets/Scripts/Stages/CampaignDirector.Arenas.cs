@@ -41,7 +41,7 @@ namespace Game.Stages
             {
                 boss = EnemyFactory.Spawn(EnemyKind.Boss, a.max - 2.6f, new SpawnOpts(y: a.floor, idle: true));
                 boss.Cd = 2.2f; boss.Facing = -1; bossSpawned = true;
-                bossName = "안개 장수 오보로";
+                bossName = GameText.Get("boss.name", "안개 장수 오보로");
                 Sfx.Knot();
                 return;
             }
