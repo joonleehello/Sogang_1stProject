@@ -29,9 +29,9 @@ namespace Game.Stages
         public float spawnAhead = 4.2f;
         public float spawnMaxX = 18.5f;
 
-        public string Label => "결투 연습";
+        public string Label => GameText.Get("mode.duel", "결투 연습");
         public Enemy BossForBar => boss && boss.Alive() ? boss : null;
-        public string BossName => BossForBar ? "안개 장수 오보로" : "";
+        public string BossName => BossForBar ? GameText.Get("boss.name", "안개 장수 오보로") : "";
         public float Theme => theme;
 
         Enemy boss;

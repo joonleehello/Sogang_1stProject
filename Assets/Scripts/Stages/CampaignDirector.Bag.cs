@@ -45,8 +45,8 @@ namespace Game.Stages
                 var items = new List<BagItem>();
                 foreach (var s in Seals.All)
                     items.Add(RunState.Owned.Contains(s.id)
-                        ? new BagItem { id = s.id, name = s.name, icon = s.Icon, state = RunState.Equipped.Contains(s.id) ? "equipped" : "owned", tag = $"칸 {s.cost}" }
-                        : new BagItem { id = s.id, name = "?", icon = s.Icon, state = "locked", tag = $"칸 {s.cost}" });
+                        ? new BagItem { id = s.id, name = s.name, icon = s.Icon, state = RunState.Equipped.Contains(s.id) ? "equipped" : "owned", tag = GameText.Format("bag.slotCost", "칸 {0}", s.cost) }
+                        : new BagItem { id = s.id, name = "?", icon = s.Icon, state = "locked", tag = GameText.Format("bag.slotCost", "칸 {0}", s.cost) });
                 return new List<BagColumn>
                 {
                     new() { items = items.GetRange(0, Mathf.Min(6, items.Count)) },
@@ -59,7 +59,7 @@ namespace Game.Stages
                 foreach (var it in CampaignData.Shop)
                 {
                     bool sold = it.id == "slot" ? RunState.SlotBuys >= it.max : it.id.StartsWith("seal_") ? RunState.Owned.Contains(it.id.Substring(5)) : RunState.Bought.Contains(it.id);
-                    col.items.Add(new BagItem { id = it.id, name = it.name, icon = it.icon, cost = it.cost, state = sold ? "sold" : RunState.Souls >= it.cost ? "owned" : "locked", tag = sold ? "바쳤음" : $"魂 {it.cost}" });
+                    col.items.Add(new BagItem { id = it.id, name = it.name, icon = it.icon, cost = it.cost, state = sold ? "sold" : RunState.Souls >= it.cost ? "owned" : "locked", tag = sold ? GameText.Get("bag.offered", "바쳤음") : GameText.Format("bag.price", "魂 {0}", it.cost) });
                 }
                 return new List<BagColumn> { col };
             }
@@ -67,17 +67,17 @@ namespace Game.Stages
             {
                 var body = new BagColumn
                 {
-                    title = "몸에 지닌 것",
+                    title = GameText.Get("bag.carried", "몸에 지닌 것"),
                     items =
                     {
-                        new BagItem { id = "sword", name = "낡은 칼", icon = "sword" },
-                        new BagItem { id = "gourd", name = "환약 호리병", icon = "gourd", tag = p ? $"{p.Potions} / {p.MaxPotions}" : "" },
-                        new BagItem { id = "pouch", name = "부적 주머니", icon = "pouch", tag = p ? $"{p.Ammo} / {p.MaxAmmo}장" : "" },
-                        new BagItem { id = "shard", name = "환약 조각", icon = "shard", tag = $"{RunState.Shards % 3} / 3" },
+                        new BagItem { id = "sword", name = GameText.Get("item.sword", "낡은 칼"), icon = "sword" },
+                        new BagItem { id = "gourd", name = GameText.Get("item.gourd", "환약 호리병"), icon = "gourd", tag = p ? $"{p.Potions} / {p.MaxPotions}" : "" },
+                        new BagItem { id = "pouch", name = GameText.Get("item.pouch", "부적 주머니"), icon = "pouch", tag = p ? GameText.Format("bag.ammoCount", "{0} / {1}장", p.Ammo, p.MaxAmmo) : "" },
+                        new BagItem { id = "shard", name = GameText.Get("item.shard", "환약 조각"), icon = "shard", tag = $"{RunState.Shards % 3} / 3" },
                         new BagItem { id = "souls", name = "魂", icon = "souls", tag = $"{RunState.Souls}" },
                     },
                 };
-                var got = new BagColumn { title = "얻은 것" };
+                var got = new BagColumn { title = GameText.Get("bag.found", "얻은 것") };
                 foreach (var el in new[] { Element.Fire, Element.Bind, Element.Wind })
                 {
                     string eid = CampaignData.ElId(el);
@@ -87,7 +87,7 @@ namespace Game.Stages
                 }
                 foreach (var kv in CampaignData.Scrolls)
                     got.items.Add(RunState.Scrolls.Contains(kv.Key)
-                        ? new BagItem { id = kv.Key, name = kv.Value, icon = "scroll", state = "owned" }
+                        ? new BagItem { id = kv.Key, name = GameText.Get("scroll." + kv.Key, kv.Value), icon = "scroll", state = "owned" }
                         : new BagItem { id = kv.Key, name = "?", icon = "scroll", state = "locked" });
                 return new List<BagColumn> { body, got };
             }
