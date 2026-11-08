@@ -103,6 +103,7 @@ namespace Game.EditorTools
             hud.result = BuildResult<ResultScreen>("Result", rt);
             hud.ending = BuildResult<EndingScreen>("Ending", rt);
             hud.bag = BuildBag(rt);
+            hud.dialogue = BuildDialogue(rt);
             hud.pause = BuildPause(rt);
 
             int ui = LayerMask.NameToLayer("UI");
@@ -189,6 +190,17 @@ namespace Game.EditorTools
             var tip = new Vector2(0.5f, 0f);
             var sword = Img("Sword", shake, "pause_sword", tipX, tipY, swordW, swordH, tip, Color.white);
             pm.sword = sword.rectTransform;
+            sword.material = MetalMaterial(); // faint glow on the lower blade
+            // and a soft white haze around it, reaching a little past the blade (the picture has a
+            // 160 px margin at the sword's 440 px width, so it overhangs the sword by the same ratio)
+            var glow = Img("Glow", sword.rectTransform, "pause_sword_glow", 0, 0, 0, 0, MC, new Color(1, 1, 1, 0));
+            var grt = glow.rectTransform;
+            grt.anchorMin = Vector2.zero; grt.anchorMax = Vector2.one;
+            float pad = swordW * 160f / 440f;
+            grt.offsetMin = new Vector2(-pad, -pad * swordH / swordW * 440f / 3600f);
+            grt.offsetMax = new Vector2(pad, pad * swordH / swordW * 440f / 3600f);
+            glow.raycastTarget = false;
+            pm.swordGlow = glow;
             // the painted cord and tassel, cut off the sword picture: hangs from where the cord leaves
             // the hilt (72% across, 97% up the sword) and swings around that point
             var tgo = new GameObject("Tassel", typeof(RectTransform));
@@ -223,6 +235,18 @@ namespace Game.EditorTools
         }
 
         /// <summary>Shared material asset for the pause menu's ink frame (Game/UIInkReveal).</summary>
+        static Material MetalMaterial()
+        {
+            const string path = Root + "/Art/UI/pause_metal.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m) return m;
+            var sh = Shader.Find("Game/UIMetal");
+            if (!sh) { Debug.LogWarning("[Game] shader Game/UIMetal not found"); return null; }
+            m = new Material(sh) { name = "pause_metal" };
+            AssetDatabase.CreateAsset(m, path);
+            return m;
+        }
+
         static Material InkRevealMaterial()
         {
             const string path = Root + "/Art/UI/pause_ink.mat";
@@ -488,6 +512,124 @@ namespace Game.EditorTools
         /// Swap the Bag in Assets/Prefabs/HUD.prefab for a fresh <see cref="BuildBag"/> without touching
         /// the rest of the HUD (the Build UI Prefabs menu rebuilds everything, the Title scene too).
         /// </summary>
+        // ================================================================ Dialogue
+        const string PortraitFolder = Root + "/Art/Portraits";
+        static readonly string[] DialogueArt = { "UI/dlg_bubble", "UI/dlg_choice", "UI/dlg_name", "Portraits/portrait_hero", "Portraits/portrait_kkachi" };
+
+        /// <summary>
+        /// Conversation screen (<see cref="DialogueBox"/>) in the ink-wash style of the pause menu:
+        /// dim and a darker floor, half-body portraits at the bottom corners (hero left), a torn hanji
+        /// bubble whose tail points at the speaker, the name on a red brush stroke, and up to three hanji
+        /// slips for choices. Public so an existing HUD prefab can get it without a rebuild (<see cref="PatchDialogue"/>).
+        /// </summary>
+        public static DialogueBox BuildDialogue(RectTransform parent)
+        {
+            if (!serif || !sans) LoadFonts();
+            SetupDialogueArt();
+            var old = parent.Find("Dialogue");
+            if (old) Object.DestroyImmediate(old.gameObject);
+            var root = Group("Dialogue", parent, TL);
+            var box = root.gameObject.AddComponent<DialogueBox>();
+            var panel = Group("Panel", root, TL);
+            box.panel = panel.gameObject;
+            box.dim = Img("Dim", panel, "white", 0, 0, 0, 0, TL, new Color(0.02f, 0.02f, 0.03f, 0f));
+            StretchFill(box.dim.rectTransform);
+            box.dim.raycastTarget = true; // swallow clicks meant for the game behind
+            box.shade = Img("Shade", panel, "white", 0, 560, W, H - 560, TL, new Color(1, 1, 1, 0));
+            var grad = box.shade.gameObject.AddComponent<UiGradient>();
+            grad.top = new Color(0, 0, 0, 0); grad.bottom = new Color(0, 0.0f, 0, 0.75f);
+
+            // portraits stand on the bottom edge, a little past it, in the corners
+            var hero = Portrait("portrait_hero");
+            var bird = Portrait("portrait_kkachi");
+            box.speakers.Add(new DialogueBox.SpeakerArt { id = "hero", displayName = "무사", left = true, portrait = hero, scale = 0.82f, voice = 0.85f });
+            box.speakers.Add(new DialogueBox.SpeakerArt { id = "kkachi", displayName = "까치", left = false, portrait = bird, scale = 0.78f, voice = 1.35f });
+            box.portraitLeft = PortraitImage("Portrait Left", panel, hero, 0.82f, -120, H + 53, new Vector2(0, 0));
+            box.portraitRight = PortraitImage("Portrait Right", panel, bird, 0.78f, W + 53, H + 53, new Vector2(1, 0));
+
+            // bubble: the rect is the paper body; the picture also holds the tail on its right, so it is
+            // centred on the body and mirrored around it when the speaker stands on the left
+            const float bw = 1227f, bh = 320f, picW = 1346f;
+            box.bubble = Node("Bubble", panel, 667, 853, bw, bh, TL);
+            box.bubblePaper = Img("Paper", box.bubble, "dlg_bubble", bw * 0.5f, bh * 0.5f, picW, bh, new Vector2(bw * 0.5f / picW, 0.5f), Color.white);
+            var plate = Img("Name", box.bubble, "dlg_name", 67, -45, 333, 88, TL, Color.white);
+            plate.rectTransform.localRotation = Quaternion.Euler(0, 0, -2f);
+            box.namePlate = plate.rectTransform;
+            box.nameText = Txt("Label", plate.rectTransform, "까치", 44, 46, 40, 0xfaeede, true, ML);
+            box.text = Txt("Text", box.bubble, "", 139, 84, 53, 0x1e1a18, true, TL, width: 980, height: 220, lineSpacingPx: 20);
+            var nxt = Img("Next", box.bubble, "white", bw - 104, bh - 70, 20, 20, MC, Hex(0xc20d17));
+            nxt.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+            box.next = nxt;
+
+            // choices: hanji slips stacked down and a little to the right, under the hero's hat brim
+            for (int i = 0; i < 3; i++)
+            {
+                var row = new DialogueBox.Row();
+                row.root = Node("Choice " + i, panel, 627 + i * 29, 780 + i * 187, 1040, 155, TL);
+                row.paper = Img("Paper", row.root, "dlg_choice", 0, 0, 1040, 155, TL, Color.white);
+                var mark = Img("Marker", row.root, "white", 93, 77, 18, 18, MC, Hex(0xc20d17));
+                mark.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+                row.marker = mark;
+                row.label = Txt("Label", row.root, "", 139, 77, 48, 0x1e1a18, true, ML, width: 860);
+                box.rows.Add(row);
+            }
+            panel.gameObject.SetActive(false);
+            return box;
+        }
+
+        static Sprite Portrait(string id)
+        {
+            var s = AssetDatabase.LoadAssetAtPath<Sprite>($"{PortraitFolder}/{id}.png");
+            if (!s) Debug.LogWarning("[Game] portrait not found: " + id);
+            return s;
+        }
+
+        static Image PortraitImage(string name, Transform parent, Sprite s, float scale, float x, float y, Vector2 pivot)
+        {
+            var size = s ? s.rect.size * scale : new Vector2(800, 1100);
+            var rt = Node(name, parent, x, y, size.x, size.y, pivot);
+            var img = rt.gameObject.AddComponent<Image>();
+            img.sprite = s;
+            img.raycastTarget = false;
+            return img;
+        }
+
+        /// <summary>Import the dialogue pictures as plain sprites (no mipmaps, transparent edges).</summary>
+        static void SetupDialogueArt()
+        {
+            foreach (var id in DialogueArt)
+            {
+                string path = $"{Root}/Art/{id}.png";
+                if (AssetImporter.GetAtPath(path) is not TextureImporter ti) { Debug.LogWarning("[Game] dialogue art missing: " + path); continue; }
+                bool dirty = false;
+                if (ti.textureType != TextureImporterType.Sprite) { ti.textureType = TextureImporterType.Sprite; dirty = true; }
+                if (ti.spriteImportMode != SpriteImportMode.Single) { ti.spriteImportMode = SpriteImportMode.Single; dirty = true; }
+                if (ti.mipmapEnabled) { ti.mipmapEnabled = false; dirty = true; }
+                if (!ti.alphaIsTransparency) { ti.alphaIsTransparency = true; dirty = true; }
+                if (dirty) ti.SaveAndReimport();
+            }
+        }
+
+        /// <summary>Add or replace the Dialogue screen in Assets/Prefabs/HUD.prefab without touching the rest (drawn under the pause menu).</summary>
+        [MenuItem("Tools/Game/Patch Dialogue Into HUD", priority = 23)]
+        public static void PatchDialogue()
+        {
+            LoadFonts();
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var hud = root.GetComponent<Hud>();
+                var rt = (RectTransform)root.transform;
+                hud.dialogue = BuildDialogue(rt);
+                if (hud.pause) hud.dialogue.transform.SetSiblingIndex(hud.pause.transform.GetSiblingIndex());
+                int ui = LayerMask.NameToLayer("UI");
+                foreach (var t in hud.dialogue.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = ui;
+                PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+                Debug.Log("[Game] Dialogue patched into " + PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
         [MenuItem("Tools/Game/Patch Bag Into HUD", priority = 22)]
         public static void PatchBag()
         {

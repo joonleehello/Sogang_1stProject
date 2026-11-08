@@ -71,6 +71,8 @@ namespace Game.UI
         public EndingScreen ending;
         [Tooltip("Esc menu: dim, the sword that sticks in, the options.")]
         public PauseMenu pause;
+        [Tooltip("Conversations: portraits, hanji bubble, choices. F6 plays the test conversation.")]
+        public DialogueBox dialogue;
 
         [Header("Debug (F1, shared with the hitbox view)")]
         public TMP_Text debugText;
@@ -108,8 +110,9 @@ namespace Game.UI
             var duel = camp ? null : DuelDirector.Instance;
             bool stage = camp;
             var p = World.Player;
-            // the pause menu takes the whole screen: the health cluster and the legend step aside
-            bool paused = pause && pause.IsOpen;
+            // the pause menu and conversations take the whole screen: the health cluster and the legend step aside
+            bool talking = dialogue && dialogue.IsOpen;
+            bool paused = (pause && pause.IsOpen) || talking;
             UiUtil.Show(cluster, p && !paused);
             if (!p) return;
 
@@ -119,6 +122,11 @@ namespace Game.UI
                 var pick = pause.HandleInput();
                 if (pick.HasValue) OnPause(pick.Value, camp);
                 // the rest of the HUD keeps drawing under the menu, but takes no keys
+            }
+            else if (talking)
+            {
+                dialogue.Tick(dt);
+                dialogue.HandleInput();
             }
             else HandleKeys(camp, p);
 
@@ -167,6 +175,13 @@ namespace Game.UI
         void HandleKeys(CampaignDirector camp, PlayerController p)
         {
             float now = GameClock.Now;
+            // F6: the test conversation (re-reads the dialogue table, so edits show without a restart)
+            if (dialogue && GameInput.DebugKeyDown(Key.F6) && !p.Dead)
+            {
+                Game.Story.DialogueDb.Reload();
+                dialogue.Open("tutorial_intro");
+                return;
+            }
             if (!camp)
             {
                 // duel: Tab shows or hides the legend, Esc opens the pause menu

@@ -1,0 +1,9 @@
+id,speaker,face,text,choices
+# 대사 표. 같은 id 줄들이 한 대화임. {단어}는 붉은 글씨, \n은 줄바꿈.
+# choices 칸에 | 로 나눈 선택지를 쓰면 그 줄은 선택지 줄이 됨 (말풍선 대신 선택지가 나옴).
+# speaker: hero(주인공), kkachi(까치). 아래는 아트 확정 전 시험용 대사임.
+tutorial_intro,kkachi,normal,"왔어? 주막 술은 입에 맞았나 보네.",
+tutorial_intro,hero,normal,"일 얘기나 하지.",
+tutorial_intro,kkachi,normal,"벌써 전투하는 방법을 잊은 건 아니지?\n{황금빛 대숲} 너머에서 놈이 기다리고 있어.",
+tutorial_intro,hero,normal,,"잊을 리가 있나.|몸이 좀 굳긴 했지. 한번 맞춰 보자.|(대답하지 않고 칼을 고쳐 쥔다)"
+tutorial_intro,kkachi,normal,"좋아. 그럼 저 {짚인형}부터 베어 봐.",
