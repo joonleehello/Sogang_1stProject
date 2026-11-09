@@ -23,6 +23,9 @@ namespace Game.Core
         [Tooltip("The frames are finished art (the player's hand-drawn sheets): drawn as painted, not filled with the silhouette colour.")]
         public bool painted;
 
+        [Tooltip("The frames are drawn facing left (the other sheets face right); the renderer flips them the other way round.")]
+        public bool facesLeft;
+
         public List<Anim> anims = new();
 
         Dictionary<string, Anim> map;

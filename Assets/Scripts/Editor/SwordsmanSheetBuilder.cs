@@ -1,0 +1,99 @@
+#if UNITY_EDITOR
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEngine;
+using Game.Core;
+
+namespace Game.EditorTools
+{
+    /// <summary>
+    /// Tools/Game/Build Swordsman Sheet: slices the team's hand-drawn swordsman sheets in
+    /// Art/Characters/swordsman (Enemy_Swardman_{anim}_{n}f_{cell}..png) on an exact cell grid and
+    /// writes Resources/Characters/swordsman.asset. Cell size and frame count come from the file
+    /// name and are checked against the picture size; the grid is read left to right, top to bottom.
+    /// Same rules as the other character sheets (AssetBuilder.Slice): pivot on the feet, one unit =
+    /// the character's full height, SilhouetteSprite scales it to the enemy's in-game height.
+    /// </summary>
+    public static class SwordsmanSheetBuilder
+    {
+        const string Dir = "Assets/Art/Characters/swordsman";
+        const string SheetPath = "Assets/Resources/Characters/swordsman.asset";
+
+        // Tunables (see the summary of the change for how they were measured)
+        /// <summary>Pixels per unit = the character's height in source pixels (feet 322 px to the top of the topknot ~670 px).</summary>
+        public const float Ppu = 350f;
+        /// <summary>Feet anchor inside every 1000 px cell: x 506 px, y 322 px from the cell bottom.</summary>
+        public static readonly Vector2 Pivot = new(0.506f, 0.322f);
+        /// <summary>The 8000 px sheets are imported at half size (cells 512 px, character ~180 px): about its size on a 1080p screen.</summary>
+        public const int MaxSize = 4096;
+
+        // sheet file anim -> game anim name used by Enemy.AI (atk1/atk2 like the other sheets)
+        static string GameName(string anim) => anim switch { "attack1" => "atk1", "attack2" => "atk2", _ => anim };
+
+        [MenuItem("Tools/Game/Build Swordsman Sheet")]
+        public static string Build()
+        {
+            var sheet = AssetDatabase.LoadAssetAtPath<CharacterSheet>(SheetPath);
+            if (!sheet) { sheet = ScriptableObject.CreateInstance<CharacterSheet>(); AssetDatabase.CreateAsset(sheet, SheetPath); }
+            sheet.painted = true;   // finished colour art: drawn as painted, like the player
+            sheet.facesLeft = true; // the drawings face left
+            sheet.anims.Clear();
+            var log = new System.Text.StringBuilder();
+            var re = new Regex(@"^Enemy_Swardman_([a-z0-9]+)_(\d+)f_(\d+)x(\d+)", RegexOptions.IgnoreCase);
+            foreach (var path in Directory.GetFiles(Dir, "*.png").Select(p => p.Replace('\\', '/')).OrderBy(p => p))
+            {
+                var m = re.Match(Path.GetFileName(path));
+                if (!m.Success) { log.AppendLine("skip " + path); continue; }
+                string anim = m.Groups[1].Value.ToLowerInvariant();
+                int n = int.Parse(m.Groups[2].Value), cw = int.Parse(m.Groups[3].Value), ch = int.Parse(m.Groups[4].Value);
+                var imp = (TextureImporter)AssetImporter.GetAtPath(path);
+                imp.GetSourceTextureWidthAndHeight(out int w, out int h);
+                int cols = w / cw, rows = h / ch;
+                if (w % cw != 0 || h % ch != 0 || cols * rows < n)
+                    throw new System.Exception($"{path}: {w}x{h} does not hold {n} cells of {cw}x{ch}");
+                Slice(imp, path, n, cw, ch, cols, h);
+                var sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()
+                    .OrderBy(s => int.Parse(s.name.Substring(s.name.LastIndexOf('_') + 1))).ToArray();
+                sheet.anims.Add(new CharacterSheet.Anim { name = GameName(anim), body = sprites });
+                log.AppendLine($"{GameName(anim)}: {sprites.Length} frames, {cols}x{rows} grid of {cw}x{ch} ({w}x{h})");
+            }
+            EditorUtility.SetDirty(sheet);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Game] swordsman sheet\n" + log);
+            return log.ToString();
+        }
+
+#pragma warning disable 618 // TextureImporter.spritesheet, as AssetBuilder.Slice
+        static void Slice(TextureImporter imp, string path, int n, int cw, int ch, int cols, int texH)
+        {
+            imp.textureType = TextureImporterType.Sprite;
+            imp.spriteImportMode = SpriteImportMode.Multiple;
+            imp.spritePixelsPerUnit = Ppu;
+            imp.filterMode = FilterMode.Bilinear;
+            imp.mipmapEnabled = false;
+            imp.alphaIsTransparency = true;
+            imp.wrapMode = TextureWrapMode.Clamp;
+            imp.maxTextureSize = MaxSize;
+            imp.textureCompression = TextureImporterCompression.CompressedHQ; // BC7 on desktop: keeps the brush edges
+            var s = new TextureImporterSettings(); imp.ReadTextureSettings(s);
+            s.spriteMeshType = SpriteMeshType.FullRect; // whole cells: every frame has the same size and anchor
+            imp.SetTextureSettings(s);
+            string baseName = Path.GetFileNameWithoutExtension(path);
+            var metas = new SpriteMetaData[n];
+            for (int i = 0; i < n; i++)
+                metas[i] = new SpriteMetaData
+                {
+                    name = $"{baseName}_{i}",
+                    rect = new Rect(i % cols * cw, texH - (i / cols + 1) * ch, cw, ch),
+                    alignment = (int)SpriteAlignment.Custom,
+                    pivot = Pivot,
+                };
+            imp.spritesheet = metas;
+            imp.SaveAndReimport();
+        }
+#pragma warning restore 618
+    }
+}
+#endif
