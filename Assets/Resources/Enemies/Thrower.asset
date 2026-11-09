@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: Thrower
   m_EditorClassIdentifier: Assembly-CSharp::Game.Enemies.EnemyDefinition
   kind: 1
-  sheet: {fileID: 11400000, guid: f4deb97b79886484ea1ec431ba16f81f, type: 2}
-  sheetName: ninja
+  sheet: {fileID: 11400000, guid: a973ca1a67a046048b2b5d8ec7303180, type: 2}
+  sheetName: swordsman
   height: 1.1999999
-  idleFps: 7
+  idleFps: 12
   kneelAnim: death
-  kneelFrame: 2
+  kneelFrame: 3
   hp: 50
   speed: 2
   req: 02000000
@@ -45,32 +45,33 @@ MonoBehaviour:
     reach: {x: 0, y: 0, z: -0, w: -0}
     dmg: 10
     lunge: 0
-    anim: atk2
-    wf: {x: 0, y: 1}
-    af: {x: 3, y: 3}
-    rf: {x: 3, y: 3}
-    range: {x: 1.8, y: 7}
-    weight: 3
-    minPhase: 0
-    chain: 
-    chainP: 0
-    proj: 1
-    leap: 0
-    noFx: 1
+    fxBounds: {x: 0, y: 0, z: 0, w: 0}
     hitboxPadding: 0
     ignoresTerrain: 0
     cooldown: 1.2
     preferredDistance: 4.4
     distanceBias: 0.65
+    anim: atk1
+    wf: {x: 0, y: 0}
+    af: {x: 1, y: 1}
+    rf: {x: 1, y: 1}
+    range: {x: 1.8, y: 7}
+    weight: 3
+    minPhase: 0
+    chain: 
+    chainP: 0
     missRecovery: 0
     eliteWind: 0
     eliteRecovery: 0
     recheckChain: 0
-    eliteChain:
+    eliteChain: 
     eliteChainP: 0
     eliteOnly: 0
     lockAim: 1
     aimLockLead: 0.25
+    proj: 1
+    leap: 0
+    noFx: 1
   - id: jab
     red: 0
     wind: 0.38
@@ -79,29 +80,30 @@ MonoBehaviour:
     reach: {x: 0, y: 1.1999999, z: 0.29999998, w: 1.3}
     dmg: 10
     lunge: 2.6
-    anim: atk1
-    wf: {x: 0, y: 1}
-    af: {x: 2, y: 2}
-    rf: {x: 3, y: 3}
-    range: {x: 0, y: 1.4}
-    weight: 2
-    minPhase: 0
-    chain: 
-    chainP: 0
-    proj: 0
-    leap: 0
-    noFx: 0
+    fxBounds: {x: 0, y: 0, z: 0, w: 0}
     hitboxPadding: 0.06
     ignoresTerrain: 0
     cooldown: 0
     preferredDistance: 0.7
     distanceBias: 0.65
+    anim: atk1
+    wf: {x: 0, y: 4}
+    af: {x: 5, y: 5}
+    rf: {x: 6, y: 6}
+    range: {x: 0, y: 1.4}
+    weight: 2
+    minPhase: 0
+    chain: 
+    chainP: 0
     missRecovery: 0.12
     eliteWind: 0
     eliteRecovery: 0
     recheckChain: 0
-    eliteChain:
+    eliteChain: 
     eliteChainP: 0
     eliteOnly: 0
     lockAim: 0
     aimLockLead: 0.25
+    proj: 0
+    leap: 0
+    noFx: 0

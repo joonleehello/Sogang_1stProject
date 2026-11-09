@@ -81,7 +81,7 @@ namespace Game.Core
             Facing = facing;
             var a = sheet ? sheet.Get(Anim) : null;
             Sprite spr = a != null && a.body.Length > 0 ? a.body[Mathf.Min(Frame, a.body.Length - 1)] : null;
-            bool flip = facing < 0;
+            bool flip = (facing < 0) != (sheet && sheet.facesLeft);
             float inv = 1f / Mathf.Max(0.0001f, height); // children are scaled by height; offsets are in world units
 
             // the rim shows only on the plain silhouette, not while a hit flash fades back to black

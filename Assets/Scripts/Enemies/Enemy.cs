@@ -278,6 +278,7 @@ namespace Game.Enemies
         }
 
         int Frames(string anim) => Sprite ? Sprite.Frames(anim) : 1;
+        float Rate(string anim) => Sprite && Sprite.sheet ? Sprite.sheet.Rate(anim) : 1f;
 
         void Tel(string ev, string extra = null) =>
             World.Telemetry(ev, extra == null ? $"{{\"kind\":\"{KindId}\"}}" : $"{{\"kind\":\"{KindId}\",{extra}}}");

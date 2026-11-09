@@ -20,20 +20,23 @@ namespace Game.Enemies
             switch (kind)
             {
                 case EnemyKind.Swordsman:
-                    Body(d, "ninja", 140, 90, 170, new[] { 3 }, 120, 0.5f, 1.3f, 0.55f, 1f, "death", 2, 7, souls: 30);
+                    // hand-drawn swordsman sheet (Tools/Game/Build Swordsman Sheet): kneel on death frame 3,
+                    // idle 56 frames at 12 fps; atk1 7 frames (blade comes down on 5), atk2 8 frames (on 4)
+                    Body(d, "swordsman", 140, 90, 170, new[] { 3 }, 120, 0.5f, 1.3f, 0.55f, 1f, "death", 3, 12, souls: 30);
                     d.attacks = new List<EnemyAttack>
                     {
-                        A("slash", false, 0.5f, 0.1f, 0.5f, R(-6, 150, -150, -10), 14, "atk1", F(0, 1), F(2, 2), F(3, 3), G(0, 170), lunge: 240, weight: 3, chain: "slash2", chainP: 0.4f),
-                        A("slash2", false, 0.28f, 0.1f, 0.55f, R(-6, 150, -160, -10), 14, "atk2", F(0, 1), F(2, 2), F(3, 3), G(0, 0), lunge: 200, weight: 0),
-                        A("thrust", true, 0.7f, 0.16f, 0.75f, R(0, 175, -120, -40), 22, "atk2", F(0, 1), F(2, 2), F(3, 3), G(90, 300), lunge: 780, weight: 1),
+                        A("slash", false, 0.5f, 0.1f, 0.5f, R(-6, 150, -150, -10), 14, "atk1", F(0, 4), F(5, 5), F(6, 6), G(0, 170), lunge: 240, weight: 3, chain: "slash2", chainP: 0.4f),
+                        A("slash2", false, 0.28f, 0.1f, 0.55f, R(-6, 150, -160, -10), 14, "atk2", F(0, 3), F(4, 4), F(5, 7), G(0, 0), lunge: 200, weight: 0),
+                        A("thrust", true, 0.7f, 0.16f, 0.75f, R(0, 175, -120, -40), 22, "atk2", F(0, 3), F(4, 4), F(5, 7), G(90, 300), lunge: 780, weight: 1),
                     };
                     break;
                 case EnemyKind.Thrower:
-                    Body(d, "ninja", 120, 50, 200, new[] { 2 }, 360, 0.9f, 1.7f, 0.6f, 1f, "death", 2, 7, souls: 25, engagePx: 760, retreatPx: 170);
+                    // same hand-drawn swordsman sheet: the throw releases on atk1 frame 1 (arm flung out, no slash arc)
+                    Body(d, "swordsman", 120, 50, 200, new[] { 2 }, 360, 0.9f, 1.7f, 0.6f, 1f, "death", 3, 12, souls: 25, engagePx: 760, retreatPx: 170);
                     d.attacks = new List<EnemyAttack>
                     {
-                        A("shuriken", false, 0.45f, 0.05f, 0.5f, R(0, 0, 0, 0), 10, "atk2", F(0, 1), F(3, 3), F(3, 3), G(180, 700), weight: 3, proj: EnemyProj.Shuriken, noFx: true),
-                        A("jab", false, 0.38f, 0.08f, 0.45f, R(0, 120, -130, -30), 10, "atk1", F(0, 1), F(2, 2), F(3, 3), G(0, 140), lunge: 260, weight: 2),
+                        A("shuriken", false, 0.45f, 0.05f, 0.5f, R(0, 0, 0, 0), 10, "atk1", F(0, 0), F(1, 1), F(1, 1), G(180, 700), weight: 3, proj: EnemyProj.Shuriken, noFx: true),
+                        A("jab", false, 0.38f, 0.08f, 0.45f, R(0, 120, -130, -30), 10, "atk1", F(0, 4), F(5, 5), F(6, 6), G(0, 140), lunge: 260, weight: 2),
                     };
                     break;
                 case EnemyKind.Leaper:

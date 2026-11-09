@@ -136,7 +136,7 @@ namespace Game.Enemies
                 case "enter":
                 {
                     Face();
-                    runT += dt; Anim("run", SilhouetteSprite.LoopF(Frames("run"), 12, runT));
+                    runT += dt; Anim("run", SilhouetteSprite.LoopF(Frames("run"), 12 * Rate("run"), runT));
                     vx = Facing * Def.speed * 1.4f;
                     var b = World.Bounds;
                     if ((feet.x > b.min + 0.6f && feet.x < b.max - 0.6f) || St > 0.5f) Set("idle");
@@ -181,7 +181,7 @@ namespace Game.Enemies
                     {
                         bool back = Sgn(vx) != Facing;
                         runT += dt * Mathf.Abs(vx) / 2f * (back ? -1 : 1);
-                        Anim("run", SilhouetteSprite.LoopF(Frames("run"), pace < 1 ? 9 : 13, Mathf.Abs(runT)));
+                        Anim("run", SilhouetteSprite.LoopF(Frames("run"), (pace < 1 ? 9 : 13) * Rate("run"), Mathf.Abs(runT)));
                     }
                     else Anim("idle", SilhouetteSprite.LoopF(Frames("idle"), Def.idleFps, World.Real + feet.x));
                     if (Cd <= 0 && onGround && facingPlayer) TryAttack(dist, dy);
