@@ -18,6 +18,8 @@ namespace Game.Core
             public string name;
             public Sprite[] body = new Sprite[0];
             public Sprite[] fx = new Sprite[0];
+            [Tooltip("Multiplies the frame rate code picks for this animation (e.g. a long walk cycle on a sheet drawn with more frames).")]
+            public float rate = 1f;
         }
 
         [Tooltip("The frames are finished art (the player's hand-drawn sheets): drawn as painted, not filled with the silhouette colour.")]
@@ -41,5 +43,8 @@ namespace Game.Core
         }
 
         public int Frames(string name) { var a = Get(name); return a != null && a.body.Length > 0 ? a.body.Length : 1; }
+
+        /// <summary>Frame-rate multiplier of an animation (1 when unset).</summary>
+        public float Rate(string name) { var a = Get(name); return a != null && a.rate > 0 ? a.rate : 1f; }
     }
 }

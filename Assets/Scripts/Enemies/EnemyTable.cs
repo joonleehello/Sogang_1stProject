@@ -31,11 +31,12 @@ namespace Game.Enemies
                     };
                     break;
                 case EnemyKind.Thrower:
-                    Body(d, "ninja", 120, 50, 200, new[] { 2 }, 360, 0.9f, 1.7f, 0.6f, 1f, "death", 2, 7, souls: 25, engagePx: 760, retreatPx: 170);
+                    // same hand-drawn swordsman sheet: the throw releases on atk1 frame 1 (arm flung out, no slash arc)
+                    Body(d, "swordsman", 120, 50, 200, new[] { 2 }, 360, 0.9f, 1.7f, 0.6f, 1f, "death", 3, 12, souls: 25, engagePx: 760, retreatPx: 170);
                     d.attacks = new List<EnemyAttack>
                     {
-                        A("shuriken", false, 0.45f, 0.05f, 0.5f, R(0, 0, 0, 0), 10, "atk2", F(0, 1), F(3, 3), F(3, 3), G(180, 700), weight: 3, proj: EnemyProj.Shuriken, noFx: true),
-                        A("jab", false, 0.38f, 0.08f, 0.45f, R(0, 120, -130, -30), 10, "atk1", F(0, 1), F(2, 2), F(3, 3), G(0, 140), lunge: 260, weight: 2),
+                        A("shuriken", false, 0.45f, 0.05f, 0.5f, R(0, 0, 0, 0), 10, "atk1", F(0, 0), F(1, 1), F(1, 1), G(180, 700), weight: 3, proj: EnemyProj.Shuriken, noFx: true),
+                        A("jab", false, 0.38f, 0.08f, 0.45f, R(0, 120, -130, -30), 10, "atk1", F(0, 4), F(5, 5), F(6, 6), G(0, 140), lunge: 260, weight: 2),
                     };
                     break;
                 case EnemyKind.Leaper:

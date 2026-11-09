@@ -28,9 +28,17 @@ namespace Game.EditorTools
         public static readonly Vector2 Pivot = new(0.506f, 0.322f);
         /// <summary>The 8000 px sheets are imported at half size (cells 512 px, character ~180 px): about its size on a 1080p screen.</summary>
         public const int MaxSize = 4096;
+        /// <summary>Wider strips (walk: 22 frames = 22000 px) get Unity's largest size, or 4096 would leave ~65 px per character.</summary>
+        public const int MaxSizeWide = 16384;
 
-        // sheet file anim -> game anim name used by Enemy.AI (atk1/atk2 like the other sheets)
-        static string GameName(string anim) => anim switch { "attack1" => "atk1", "attack2" => "atk2", _ => anim };
+        /// <summary>
+        /// Walk frame-rate multiplier. Enemy.AI advances "run" by distance walked (9 fps per 2 u at walking pace),
+        /// tuned for short run cycles; 22 frames need about 4.5x so one cycle covers ~1.1 u and the feet do not slide.
+        /// </summary>
+        public const float WalkRate = 4.5f;
+
+        // sheet file anim -> game anim name used by Enemy.AI (atk1/atk2 like the other sheets; the walk plays as "run")
+        static string GameName(string anim) => anim switch { "attack1" => "atk1", "attack2" => "atk2", "walk" => "run", _ => anim };
 
         [MenuItem("Tools/Game/Build Swordsman Sheet")]
         public static string Build()
@@ -56,8 +64,9 @@ namespace Game.EditorTools
                 Slice(imp, path, n, cw, ch, cols, h);
                 var sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()
                     .OrderBy(s => int.Parse(s.name.Substring(s.name.LastIndexOf('_') + 1))).ToArray();
-                sheet.anims.Add(new CharacterSheet.Anim { name = GameName(anim), body = sprites });
-                log.AppendLine($"{GameName(anim)}: {sprites.Length} frames, {cols}x{rows} grid of {cw}x{ch} ({w}x{h})");
+                float rate = anim == "walk" ? WalkRate : 1f;
+                sheet.anims.Add(new CharacterSheet.Anim { name = GameName(anim), body = sprites, rate = rate });
+                log.AppendLine($"{GameName(anim)} ({anim}): {sprites.Length} frames, {cols}x{rows} grid of {cw}x{ch} ({w}x{h}), import max {imp.maxTextureSize}, rate {rate}");
             }
             EditorUtility.SetDirty(sheet);
             AssetDatabase.SaveAssets();
@@ -75,7 +84,8 @@ namespace Game.EditorTools
             imp.mipmapEnabled = false;
             imp.alphaIsTransparency = true;
             imp.wrapMode = TextureWrapMode.Clamp;
-            imp.maxTextureSize = MaxSize;
+            imp.GetSourceTextureWidthAndHeight(out int srcW, out int srcH);
+            imp.maxTextureSize = Mathf.Max(srcW, srcH) > 8192 ? MaxSizeWide : MaxSize;
             imp.textureCompression = TextureImporterCompression.CompressedHQ; // BC7 on desktop: keeps the brush edges
             var s = new TextureImporterSettings(); imp.ReadTextureSettings(s);
             s.spriteMeshType = SpriteMeshType.FullRect; // whole cells: every frame has the same size and anchor
