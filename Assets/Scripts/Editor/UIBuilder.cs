@@ -518,7 +518,7 @@ namespace Game.EditorTools
         /// </summary>
         // ================================================================ Dialogue
         const string PortraitFolder = Root + "/Art/Portraits";
-        static readonly string[] DialogueArt = { "UI/dlg_bubble", "UI/dlg_choice", "UI/dlg_name", "Portraits/portrait_hero", "Portraits/portrait_kkachi" };
+        static readonly string[] DialogueArt = { "UI/dlg_bubble", "UI/dlg_choice", "UI/dlg_name", "Portraits/portrait_hero", "Portraits/portrait_kkachi", "Portraits/title_hero" };
 
         /// <summary>
         /// Conversation screen (<see cref="DialogueBox"/>) in the ink-wash style of the pause menu:
@@ -732,8 +732,7 @@ namespace Game.EditorTools
             { "닫기", "ui.bag.close" },
             { "방향키, 마우스 고르기   ·   Backspace 타이틀로", "ui.bag.footer" },
             { "흰 점 나   노란 점 사당   붉은 원 맹세 결투", "ui.bag.mapLegend" },
-            { "부적 봉인 검술", "ui.title.name" },
-            { "프로토타입 (제목 미정)", "ui.title.subtitle" },
+            { "프로토타입 (제목 미정)", "ui.title.name" },
             { "↑↓ 고르기 · Enter 시작 · M 소리 켜기/끄기", "ui.title.keys" },
         };
 
@@ -884,28 +883,50 @@ namespace Game.EditorTools
             var bd = camGo.AddComponent<TitleBackdrop>();
             bd.parallax = par;
 
-            // dark veil, lighter at the top
-            var veil = Img("Veil", rt, "white", 0, 0, 0, 0, TL, Color.white);
+            // near-black over the moving forest, so the art and the red read like a poster
+            var veil = Img("Veil", rt, "white", 0, 0, 0, 0, TL, new Color(0.02f, 0.018f, 0.02f, 0.93f));
             StretchFill(veil.rectTransform);
-            var grad = veil.gameObject.AddComponent<UiGradient>();
-            grad.top = new Color(0, 0, 0, 0.05f); grad.bottom = new Color(0, 0, 0, 0.7f);
+            var fade = Img("Floor", rt, "white", 0, 980, W, H - 980, TL, Color.white);
+            var fg = fade.gameObject.AddComponent<UiGradient>();
+            fg.top = new Color(0.35f, 0.02f, 0.04f, 0f); fg.bottom = new Color(0.35f, 0.02f, 0.04f, 0.45f);
+
+            var menu = root.AddComponent<TitleMenu>();
+            // key art on the right: the hero portrait over a red ink burst, cut by the bottom edge
+            var art = Node("Art", rt, 0, 0, W, H, TL);
+            menu.artGroup = art.gameObject.AddComponent<CanvasGroup>();
+            menu.artGroup.blocksRaycasts = false;
+            var splash = Img("Splash", art, "pause_splash", 2150, 1010, 1100, 790, MC, new Color(0.55f, 0.05f, 0.08f, 0.9f));
+            splash.rectTransform.localRotation = Quaternion.Euler(0, 0, -8f);
+            var heroSpr = Portrait("title_hero");
+            var heroImg = PortraitImage("Hero", art, heroSpr, 1.0f, 1940, 1480, new Vector2(0.5f, 0f));
+            heroImg.preserveAspect = true;
 
             var l = Group("Left", rt, TL);
-            Txt("GameTitle", l, "부적 봉인 검술", 220, 300, 192, 0xfff8ec, true, TL, stroke: 12, strokeColor: 0x1a1208);
-            Txt("Subtitle", l, "프로토타입 (제목 미정)", 232, 536, 48, 0xfff3e2, true, TL, stroke: 8, strokeColor: 0x1a1208);
-            var menu = root.AddComponent<TitleMenu>();
-            menu.itemTexts = new TMP_Text[menu.items.Count];
-            for (int i = 0; i < menu.items.Count; i++)
+            // the name in blood red with a thin underline, like a logo
+            var head = Node("Title", l, 0, 0, 1400, 520, TL);
+            menu.titleGroup = head.gameObject.AddComponent<CanvasGroup>();
+            Txt("GameTitle", head, "프로토타입 (제목 미정)", 150, 250, 140, 0xd3283a, true, ML, stroke: 6, strokeColor: 0x120406);
+            Img("Underline", head, "white", 158, 345, 1180, 6, ML, new Color(0.83f, 0.16f, 0.23f, 0.9f));
+
+            // plain menu: the chosen row is white with a red diamond and steps right
+            int n = menu.items.Count;
+            menu.itemTexts = new TMP_Text[n]; menu.itemRows = new RectTransform[n]; menu.itemMarkers = new Graphic[n];
+            for (int i = 0; i < n; i++)
             {
-                var t = Txt("Item" + i, l, menu.items[i].name, 240, 720 + i * 104, 60, 0xffffff, true, TL, stroke: 8, width: 640);
-                t.raycastTarget = true;
-                var item = t.gameObject.AddComponent<TitleMenuItem>();
+                var row = Node("Item" + i, l, 200, 640 + i * 118, 700, 110, TL);
+                var hit = Img("Hit", row, "white", 0, 0, 700, 110, TL, new Color(0, 0, 0, 0));
+                hit.raycastTarget = true;
+                var mark = Img("Marker", row, "white", 22, 55, 26, 26, MC, Hex(0xd3283a));
+                mark.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+                var label = Txt("Label", row, menu.items[i].name, 70, 55, 62, 0xffffff, true, ML);
+                var item = row.gameObject.AddComponent<TitleMenuItem>();
                 item.menu = menu; item.index = i;
-                menu.itemTexts[i] = t;
+                menu.itemTexts[i] = label; menu.itemRows[i] = row; menu.itemMarkers[i] = mark;
             }
-            menu.itemX = 240; menu.itemXSelected = 272;
-            var br = Group("BottomRight", rt, BR);
-            Txt("Keys", br, "↑↓ 고르기 · Enter 시작 · M 소리 켜기/끄기", 2500, 1380, 28, 0xe9dfd0, false, BR, stroke: 6);
+            menu.itemX = 0; menu.itemXSelected = 22;
+            menu.itemColor = Hex(0x8e8a9a); menu.itemColorSelected = Hex(0xfff6ea);
+            menu.rowsStart = 0.3f; menu.rowStagger = 0.08f;
+            Txt("Keys", l, "↑↓ 고르기 · Enter 시작 · M 소리 켜기/끄기", 150, 1380, 30, 0xb8ad9f, true, ML);
 
             // the layout picker last, so it covers everything when it opens
             menu.picker = BuildControlsPicker(rt);
@@ -920,6 +941,17 @@ namespace Game.EditorTools
                 EditorSceneManager.CloseScene(scene, true);
             }
             Debug.Log("[Game] Title scene written: " + ScenePath);
+        }
+
+        /// <summary>Rebuild only Assets/Scenes/Title.unity (the HUD prefab is left alone), then link its fixed texts to the text table.</summary>
+        [MenuItem("Tools/Game/Build Title Scene", priority = 21)]
+        public static void BuildTitleScene()
+        {
+            LoadFonts();
+            AssetDatabase.Refresh();
+            SetupDialogueArt(); // the title's key art is a portrait sprite too
+            BuildTitle();
+            LinkStaticTexts();
         }
 
         static void AddTitleToBuildSettings()
