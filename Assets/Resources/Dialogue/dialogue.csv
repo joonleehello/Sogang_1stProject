@@ -1,34 +1,34 @@
 ﻿id,speaker,face,text,choices
-# 대사 표. 같은 id 줄들이 한 대화임. {단어}는 붉은 글씨, \n은 줄바꿈.
-# choices 칸에 | 로 나눈 선택지를 쓰면 그 줄은 선택지 줄이 됨 (말풍선 대신 선택지가 나옴).
+# 대사 표. 같은 id 줄들이 한 대화임. {단어}는 붉은 글씨, \n은 줄바꿈.,,,
+# choices 칸에 | 로 나눈 선택지를 쓰면 그 줄은 선택지 줄이 됨 (말풍선 대신 선택지가 나옴).,,,,
 # speaker: hero(무사, 말수 적고 건조함), kkachi(까치, 반말, 놀리기 좋아하는 수다쟁이).
-# 조작 설명은 화면 위 안내 줄이 맡음. 대사는 조작을 설명하지 않음. 아트와 스토리 확정 전 임시 대사임.
-#
-# ---- 시험용 (게임 중 F6)
-tutorial_intro,kkachi,normal,"어이, 나그네 양반. 술 냄새가 여기까지 나네.",
-tutorial_intro,hero,normal,"용건만.",
-tutorial_intro,kkachi,normal,"벌써 칼 쓰는 법 까먹은 건 아니지?\n{황금빛 대숲} 너머에서 놈이 기다린대.",
-tutorial_intro,hero,normal,,"까먹을 리가.|좀 굳긴 했다. 맞춰 보지.|(대꾸 없이 칼을 고쳐 쥔다)"
-tutorial_intro,kkachi,normal,"그럼 저 {짚인형}부터 상대해 봐.",
-#
-# ---- 수련터 (TutorialDirector). tut_intro의 마지막 선택지는 수련을 건너뛰고 tut_skip으로 넘어감.
-tut_intro,hero,normal,"슬슬 일하러 가 볼까.",
-tut_intro,kkachi,normal,"어이, 나그네 양반. 술 냄새가 여기까지 나네.",
-tut_intro,hero,normal,"용건만.",
-tut_intro,kkachi,normal,"벌써 칼 쓰는 법 까먹은 건 아니지?\n{황금빛 대숲} 들어가기 전에 몸 좀 풀고 가.",
-tut_intro,hero,normal,,"까먹을 리가.|좀 굳긴 했다. 맞춰 보지.|됐다. 바로 간다."
-tut_intro,kkachi,normal,"그럼 따라와. 저 {통나무} 넘어서.",
+# 조작 설명은 화면 위 안내 줄이 맡음. 대사는 조작을 설명하지 않음. 아트와 스토리 확정 전 임시 대사임.,,,,
+#,,,,
+# ---- 시험용 (게임 중 F6),,,,
+tutorial_intro,kkachi,normal,"어이, 칼 쓰는 양반.\n술 냄새가 여기까지 나네.",
+tutorial_intro,hero,normal,용건만 간단히 말하지.,
+tutorial_intro,kkachi,normal,벌써 전투하는 방법을 까먹은 건 아니지?\n{황금빛 대숲} 너머에서 놈이 기다린대.,
+tutorial_intro,hero,normal,,까먹을 리가.|좀 굳긴 했다. 맞춰 보지.|(대꾸 없이 칼을 고쳐 쥔다)
+tutorial_intro,kkachi,normal,그럼 저 {짚인형}부터 상대해 봐.,
+#,,,,
+# ---- 수련터 (TutorialDirector). tut_intro의 마지막 선택지는 수련을 건너뛰고 tut_skip으로 넘어감.,,,,
+tut_intro,hero,normal,슬슬 일하러 가 볼까.,
+tut_intro,kkachi,normal,"어이, 칼 쓰는 양반.\n술 냄새가 여기까지 나네.",
+tut_intro,hero,normal,용건만 간단히 말해.,
+tut_intro,kkachi,normal,벌써 전투하는 법을 까먹은 건 아니지?\n{황금빛 대숲}에 들어가기 전에 몸 좀 풀고 가.,
+tut_intro,hero,normal,,까먹을 리가.|좀 굳긴 했다. 맞춰 보지.|됐다. 바로 간다.
+tut_intro,kkachi,normal,그럼 따라와. 일단 {통나무}를 넘어보자.,
 tut_skip,kkachi,normal,"쳇, 재미없긴. {황금빛 대숲}에서 보자.",
-tut_dash,kkachi,normal,"다리는 멀쩡하네. 휙휙 빠지는 것도 되나 보자.",
-tut_slash,kkachi,normal,"오, 아직 날래네.\n이번엔 {짚인형}. 세 번 연달아.",
-tut_parry,kkachi,normal,"칼은 안 녹슬었고. 자, {수련 상대} 왔다.",
-tut_parry,hero,normal,"살살 하라고 해.",
-tut_parry,kkachi,normal,"싫대. 흰 칼은 쳐내. 피하지 말고.",
-tut_red,hero,normal,"이쯤이면 됐겠지.",
-tut_red,kkachi,normal,"아직. {붉은 칼}은 막다간 손목 나가.\n그건 피해.",
+tut_dash,kkachi,normal,다리는 멀쩡하네.\n더 빨리 움직여볼 수 있겠어?,
+tut_slash,kkachi,normal,"오, 아직 날래네.\n이번엔 {짚인형}을 때려 봐.",
+tut_parry,kkachi,normal,"칼은 안 녹슬었네.\n자, {수련 상대}를 준비했어.",
+tut_parry,hero,normal,좋지.,
+tut_parry,kkachi,normal,흰 공격을 쳐내 봐.,
+tut_red,hero,normal,이쯤이면 됐겠지.,
+tut_red,kkachi,normal,{붉은 공격}은 막다간 손목이 나갈 거야.\n그건 피해.,
 tut_talisman,kkachi,normal,"됐어, 됐어. {부적}은 챙겼지?\n{짚인형}한테 한 장 붙여 봐.",
-tut_seal,kkachi,normal,"부적이 다 붙으면 놈들 발이 묶여.\n그때 가서 끝내.",
-tut_heal,kkachi,normal,"꽤 맞았네? {환약} 한 모금 마셔 둬.\n그 꼴로 보내면 나만 창피해.",
-tut_done,kkachi,normal,"됐다, 몸은 다 풀렸네. 문 열어 놨어.",
-tut_done,hero,normal,"다녀오지.",
-tut_done,kkachi,normal,"{황금빛 대숲} 지나면 놈이 있어.\n죽지만 마.",
+tut_seal,kkachi,normal,부적이 다 붙으면 놈들 발이 묶여.\n그때 가서 전투를 끝내라고.,
+tut_heal,kkachi,normal,꽤 맞았네? {환약}을 한 모금 마셔 둬.,
+tut_done,kkachi,normal,이제 출발해도 되겠네.,
+tut_done,hero,normal,다녀오지.,
+tut_done,kkachi,normal,{황금빛 대숲} 너머에서 기다릴게.,

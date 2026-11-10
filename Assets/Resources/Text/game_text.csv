@@ -9,10 +9,10 @@ controls.keys,이동  {0}\n점프  {1}\n베기  {2}\n튕겨내기  {3}\n회피  
 controls.wasd,W A S D + H J K L,조작 방식 카드 제목
 controls.arrows,방향키 + Z X C V,조작 방식 카드 제목
 # ---- 타이틀
-title.stage,스테이지식,타이틀 메뉴
+title.stage,시작하기,타이틀 메뉴
 title.duel,결투 연습,타이틀 메뉴
-ui.title.name,부적 봉인 검술,타이틀 게임 이름
-ui.title.subtitle,프로토타입 (제목 미정),타이틀 부제
+title.quit,게임 종료,타이틀 메뉴
+ui.title.name,프로토타입 (제목 미정),타이틀 게임 이름
 ui.title.keys,↑↓ 고르기 · Enter 시작 · M 소리 켜기/끄기,타이틀 오른쪽 아래 안내
 # ---- HUD
 hud.specialCycle, ([특수부적]마다 바뀜),CampaignDirector
