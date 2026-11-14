@@ -116,7 +116,7 @@ namespace Game.FinalBoss
             Gizmos.color = new Color(1, 1, 1, 0.4f);
             Gizmos.DrawLine(new Vector3(minX, floorY), new Vector3(maxX, floorY));
             Gizmos.color = new Color(0.85f, 0.15f, 0.2f, 0.8f);
-            Gizmos.DrawWireCube(new Vector3(bossX, floorY + 1.25f), new Vector3(1f, 2.5f, 0));
+            Gizmos.DrawWireCube(new Vector3(bossX, floorY + 2.25f), new Vector3(1.8f, 4.5f, 0));
         }
     }
 }

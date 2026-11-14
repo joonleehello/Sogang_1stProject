@@ -1,7 +1,40 @@
 fileFormatVersion: 2
 guid: 5b3dec400cb59ae43a101a5697110326
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 8149217947508481520
+    second: FinalBoss_death_11f_519x313_0
+  - first:
+      213: -4012529313417266018
+    second: FinalBoss_death_11f_519x313_1
+  - first:
+      213: 1195621545480970731
+    second: FinalBoss_death_11f_519x313_2
+  - first:
+      213: 7055262210410740617
+    second: FinalBoss_death_11f_519x313_3
+  - first:
+      213: 7560420326530979589
+    second: FinalBoss_death_11f_519x313_4
+  - first:
+      213: -7201831229502000589
+    second: FinalBoss_death_11f_519x313_5
+  - first:
+      213: -4240143738806889899
+    second: FinalBoss_death_11f_519x313_6
+  - first:
+      213: -1712518428725261843
+    second: FinalBoss_death_11f_519x313_7
+  - first:
+      213: -6149750304067810594
+    second: FinalBoss_death_11f_519x313_8
+  - first:
+      213: 5199706055203717344
+    second: FinalBoss_death_11f_519x313_9
+  - first:
+      213: -3436407318790149267
+    second: FinalBoss_death_11f_519x313_10
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -97,243 +130,243 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: FinalBoss_death_11f_493x295_0
+      name: FinalBoss_death_11f_519x313_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 295
-        width: 493
-        height: 295
+        y: 313
+        width: 519
+        height: 313
       alignment: 9
-      pivot: {x: 0.5, y: 0.0989}
+      pivot: {x: 0.5118, y: 0.1655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 76f62f205ec21db50800000000000000
-      internalID: 6616118689692544871
+      spriteID: 0fd1b7efb86d71170800000000000000
+      internalID: 8149217947508481520
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_death_11f_493x295_1
+      name: FinalBoss_death_11f_519x313_1
       rect:
         serializedVersion: 2
-        x: 493
-        y: 295
-        width: 493
-        height: 295
+        x: 519
+        y: 313
+        width: 519
+        height: 313
       alignment: 9
-      pivot: {x: 0.5, y: 0.0989}
+      pivot: {x: 0.5118, y: 0.1655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3e819ef9df4bc3be0800000000000000
-      internalID: -1496121974791268125
+      spriteID: e9cfbe649d1a058c0800000000000000
+      internalID: -4012529313417266018
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_death_11f_493x295_2
+      name: FinalBoss_death_11f_519x313_2
       rect:
         serializedVersion: 2
-        x: 986
-        y: 295
-        width: 493
-        height: 295
+        x: 1038
+        y: 313
+        width: 519
+        height: 313
       alignment: 9
-      pivot: {x: 0.5, y: 0.0989}
+      pivot: {x: 0.5118, y: 0.1655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4eea53c6db8e1f710800000000000000
-      internalID: 1725416032521531108
+      spriteID: be162300673b79010800000000000000
+      internalID: 1195621545480970731
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_death_11f_493x295_3
+      name: FinalBoss_death_11f_519x313_3
       rect:
         serializedVersion: 2
-        x: 1479
-        y: 295
-        width: 493
-        height: 295
+        x: 1557
+        y: 313
+        width: 519
+        height: 313
       alignment: 9
-      pivot: {x: 0.5, y: 0.0989}
+      pivot: {x: 0.5118, y: 0.1655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c79e5af42ca02e620800000000000000
-      internalID: 2801813747854076284
+      spriteID: 98bf4c8999359e160800000000000000
+      internalID: 7055262210410740617
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_death_11f_493x295_4
+      name: FinalBoss_death_11f_519x313_4
       rect:
         serializedVersion: 2
-        x: 1972
-        y: 295
-        width: 493
-        height: 295
+        x: 2076
+        y: 313
+        width: 519
+        height: 313
       alignment: 9
-      pivot: {x: 0.5, y: 0.0989}
+      pivot: {x: 0.5118, y: 0.1655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: da1233b9f3abf3840800000000000000
-      internalID: 5206084476613108141
+      spriteID: 507958bea320ce860800000000000000
+      internalID: 7560420326530979589
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_death_11f_493x295_5
+      name: FinalBoss_death_11f_519x313_5
       rect:
         serializedVersion: 2
-        x: 2465
-        y: 295
-        width: 493
-        height: 295
+        x: 2595
+        y: 313
+        width: 519
+        height: 313
       alignment: 9
-      pivot: {x: 0.5, y: 0.0989}
+      pivot: {x: 0.5118, y: 0.1655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 71827712abf7094d0800000000000000
-      internalID: -3129861303620392937
+      spriteID: 332f73957a4fd0c90800000000000000
+      internalID: -7201831229502000589
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_death_11f_493x295_6
+      name: FinalBoss_death_11f_519x313_6
       rect:
         serializedVersion: 2
-        x: 2958
-        y: 295
-        width: 493
-        height: 295
+        x: 3114
+        y: 313
+        width: 519
+        height: 313
       alignment: 9
-      pivot: {x: 0.5, y: 0.0989}
+      pivot: {x: 0.5118, y: 0.1655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4e4ba011442782e00800000000000000
-      internalID: 1020190952268674276
+      spriteID: 55291db1cbbf725c0800000000000000
+      internalID: -4240143738806889899
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_death_11f_493x295_7
-      rect:
-        serializedVersion: 2
-        x: 3451
-        y: 295
-        width: 493
-        height: 295
-      alignment: 9
-      pivot: {x: 0.5, y: 0.0989}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0c9d40287f6bff430800000000000000
-      internalID: 3818972183188003264
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinalBoss_death_11f_493x295_8
+      name: FinalBoss_death_11f_519x313_7
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 493
-        height: 295
+        width: 519
+        height: 313
       alignment: 9
-      pivot: {x: 0.5, y: 0.0989}
+      pivot: {x: 0.5118, y: 0.1655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8ea589fbfad5ce880800000000000000
-      internalID: -8580380180632544536
+      spriteID: de94588ff89eb38e0800000000000000
+      internalID: -1712518428725261843
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_death_11f_493x295_9
+      name: FinalBoss_death_11f_519x313_8
       rect:
         serializedVersion: 2
-        x: 493
+        x: 519
         y: 0
-        width: 493
-        height: 295
+        width: 519
+        height: 313
       alignment: 9
-      pivot: {x: 0.5, y: 0.0989}
+      pivot: {x: 0.5118, y: 0.1655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 09e3e4c8258ff1b80800000000000000
-      internalID: -8421739744734593392
+      spriteID: eda00b46ea2b7aaa0800000000000000
+      internalID: -6149750304067810594
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_death_11f_493x295_10
+      name: FinalBoss_death_11f_519x313_9
       rect:
         serializedVersion: 2
-        x: 986
+        x: 1038
         y: 0
-        width: 493
-        height: 295
+        width: 519
+        height: 313
       alignment: 9
-      pivot: {x: 0.5, y: 0.0989}
+      pivot: {x: 0.5118, y: 0.1655}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5d3d5a5fee3d401c0800000000000000
-      internalID: -4538269501205654571
+      spriteID: 0e08dd4ab11192840800000000000000
+      internalID: 5199706055203717344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FinalBoss_death_11f_519x313_10
+      rect:
+        serializedVersion: 2
+        x: 1557
+        y: 0
+        width: 519
+        height: 313
+      alignment: 9
+      pivot: {x: 0.5118, y: 0.1655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6be5fb10cd6f40d0800000000000000
+      internalID: -3436407318790149267
       vertices: []
       indices: 
       edges: []
@@ -363,6 +396,17 @@ TextureImporter:
       FinalBoss_death_11f_493x295_7: 3818972183188003264
       FinalBoss_death_11f_493x295_8: -8580380180632544536
       FinalBoss_death_11f_493x295_9: -8421739744734593392
+      FinalBoss_death_11f_519x313_0: 8149217947508481520
+      FinalBoss_death_11f_519x313_1: -4012529313417266018
+      FinalBoss_death_11f_519x313_10: -3436407318790149267
+      FinalBoss_death_11f_519x313_2: 1195621545480970731
+      FinalBoss_death_11f_519x313_3: 7055262210410740617
+      FinalBoss_death_11f_519x313_4: 7560420326530979589
+      FinalBoss_death_11f_519x313_5: -7201831229502000589
+      FinalBoss_death_11f_519x313_6: -4240143738806889899
+      FinalBoss_death_11f_519x313_7: -1712518428725261843
+      FinalBoss_death_11f_519x313_8: -6149750304067810594
+      FinalBoss_death_11f_519x313_9: 5199706055203717344
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

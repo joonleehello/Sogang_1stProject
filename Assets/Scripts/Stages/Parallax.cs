@@ -81,6 +81,10 @@ namespace Game.Stages
             float halfH = cam.orthographicSize, halfW = halfH * cam.aspect;
             Vector2 c = cam.transform.position;
             float sy = Mathf.Max(0, levelTop - (c.y + halfH)); // how far the view is below the level top
+            // CameraRig.ViewScale (a wider boss-fight view): everything but the ground strip is laid out for
+            // the normal view, then scaled by k about the view centre, so the pictures still fill the frame
+            float k = Application.isPlaying && World.Camera ? World.Camera.ViewScale : 1f;
+            float vHalfH = halfH / k, vHalfW = halfW / k;
             float viewLeft = c.x - RefHalfW;                     // prototype cam.scrollX, in units
             float viewTop = c.y + RefHalfH;
             float sxPx = viewLeft * 100f, syPx = sy * 100f;
@@ -89,7 +93,7 @@ namespace Game.Stages
             float nightA = Mathf.Clamp01(theme - 1);
             float sun = (1 - nightA) * (theme < 1 ? 1 : 1 - (theme - 1) * 0.4f);
             Color sunTint = nightA > 0.5f ? Palette.Hex(0x8ea4e8) : Lerp(0xffc870, 0xff9040, Mathf.Min(1, theme));
-            float wideHalf = Mathf.Max(RefHalfW, halfW);
+            float wideHalf = Mathf.Max(RefHalfW, vHalfW);
 
             foreach (var l in layers)
             {
@@ -119,10 +123,15 @@ namespace Game.Stages
                         PlaceCentred(r, viewLeft + 1280 * 0.72f / 100f, viewTop - (-syPx * 0.11f + 720 * 0.1f) / 100f, 28f, 19f);
                         tint = WithA(sunTint, sun * 0.62f + nightA * 0.05f);
                         break;
-                    default:
+                    case Kind.Ground: // the painted floor lines up with the real floor: never scaled
                         PlaceTiled(r, l, c, halfW, halfH, viewLeft, sy);
                         break;
+                    default:
+                        PlaceTiled(r, l, c, vHalfW, vHalfH, viewLeft, sy);
+                        break;
                 }
+                bool scaled = k != 1f && l.kind != Kind.Ground;
+                if (scaled) ScaleAbout(r.transform, c, k);
 
                 switch (l.kind)
                 {
@@ -145,7 +154,7 @@ namespace Game.Stages
                         break;
                     case Kind.Near:
                     {
-                        float cover = preview ? 0 : Coverage(l, l.height / Mathf.Max(0.01f, r.sprite.bounds.size.y));
+                        float cover = preview ? 0 : Coverage(l, (scaled ? k : 1f) * l.height / Mathf.Max(0.01f, r.sprite.bounds.size.y));
                         float open = light ? 0.2f : 0.95f, hidden = light ? 0.06f : 0.38f;
                         if (preview) nearFade = open;
                         else nearFade += ((cover > 0.4f ? hidden : open) - nearFade) * Mathf.Min(1, dt * 8);
@@ -187,6 +196,13 @@ namespace Game.Stages
             if (r.transform.localScale != scale) r.transform.localScale = scale;
             var pos = new Vector3(x0 - b.min.x * scale.x, yTop - h - b.min.y * scale.y, r.transform.position.z);
             if (r.transform.position != pos) r.transform.position = pos;
+        }
+
+        static void ScaleAbout(Transform t, Vector2 c, float k)
+        {
+            var p = t.position;
+            t.position = new Vector3(c.x + (p.x - c.x) * k, c.y + (p.y - c.y) * k, p.z);
+            t.localScale = new Vector3(t.localScale.x * k, t.localScale.y * k, 1);
         }
 
         static void PlaceCentred(SpriteRenderer r, float cx, float cy, float w, float h) => PlaceRect(r, cx - w / 2, cy + h / 2, w, h);

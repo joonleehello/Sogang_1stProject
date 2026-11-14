@@ -32,8 +32,8 @@ namespace Game.EditorTools
         [System.Serializable] class Layout { public float ppu; public bool facesLeft, painted; public List<AnimLayout> anims; }
         [System.Serializable] class AnimLayout { public string name, file; public int frames, cellW, cellH, cols; public float pivotX, pivotY; }
 
-        /// <summary>Walk frame-rate multiplier (Enemy AI runs "run" by distance; 29 frames need ~3.5x).</summary>
-        const float WalkRate = 3.5f;
+        /// <summary>Walk frame-rate multiplier on the AI's 12 fps: 58 frames at 2.5x = 30 fps, a slow ~1.9 s stride cycle.</summary>
+        const float WalkRate = 2.5f;
 
         [MenuItem("Tools/Game/Final Boss/Build Assets")]
         public static string BuildAssets()
@@ -71,7 +71,7 @@ namespace Game.EditorTools
         static void FillDefinition(EnemyDefinition d)
         {
             d.kind = EnemyKind.Boss;          // boss rules: armour, knots, boss bar, execution
-            d.height = 2.5f;
+            d.height = 4.5f;          // 2.5 -> 3.0 -> 4.5 (feedback: more presence)
             d.idleFps = 12;
             d.kneelAnim = "death"; d.kneelFrame = 1;
             d.hp = 120;                       // per knot; the seal gauge is the usual way in
@@ -92,9 +92,9 @@ namespace Game.EditorTools
                 new()
                 {
                     id = "counter", red = false, wind = 0.34f, act = 0.14f, rec = 0.6f,
-                    reach = new Vector4(-0.3f, 2.3f, 0f, 2.3f), dmg = 14, lunge = 2.2f,
+                    reach = new Vector4(-0.54f, 4.14f, 0f, 4.14f), dmg = 14, lunge = 2.2f,
                     anim = "atk1", wf = new Vector2Int(3, 6), af = new Vector2Int(7, 8), rf = new Vector2Int(9, 10),
-                    range = new Vector2(0f, 2.6f), weight = 0f,
+                    range = new Vector2(0f, 4.68f), weight = 0f,
                 },
             };
         }

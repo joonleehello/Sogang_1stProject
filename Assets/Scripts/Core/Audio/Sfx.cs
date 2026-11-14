@@ -91,6 +91,8 @@ namespace Game.Core
         public static void Glint() { Tone(3100, Sine, 0.12f, 0.07f); Play("metalL", 0.08f, 2.2f); }
         /// <summary>"둥": low drum for an unparryable red attack.</summary>
         public static void Drum() { Tone(95, Sine, 0.55f, 0.9f, 48); Noise(0.12f, 0.35f, LP, 300, 80); Play("thudH", 0.5f, 0.6f); }
+        /// <summary>Low ground rumble that swells for <paramref name="seconds"/> (the final boss climbing out of the floor).</summary>
+        public static void Rumble(float seconds) { Noise(seconds, 0.5f, LP, 120, 220, 1); Tone(42, Sine, seconds, 0.45f, 58); Play("thudH", 0.25f, 0.45f); }
         public static void Hurt() { if (!Play("thudH", 0.9f, 0.95f)) Noise(0.15f, 0.6f, LP, 1500, 200); Play("slice", 0.4f, 0.78f); Tone(180, Saw, 0.14f, 0.12f, 80); }
         public static void Seal() { Tone(720, Tri, 0.08f, 0.18f, 980); Noise(0.05f, 0.25f, BP, 3000); }
         public static void SealPartial() { Tone(520, Tri, 0.05f, 0.08f); }

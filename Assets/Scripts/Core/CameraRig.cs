@@ -25,10 +25,21 @@ namespace Game.Core
         public Vector2? FocusOverride;
         public float Zoom = 1f;
 
+        /// <summary>
+        /// How much more of the world the view shows (1 = the normal 12.8 × 7.2). Big fights (the final
+        /// boss) set <see cref="ViewScaleTarget"/>; the view eases there. Unlike <see cref="Zoom"/>, the
+        /// background layers scale with it so they still fill the frame (see Parallax).
+        /// </summary>
+        public float ViewScaleTarget = 1f;
+        public float ViewScale { get; private set; } = 1f;
+        [Tooltip("How fast the view eases to a new ViewScaleTarget (1/s).")]
+        public float viewEase = 1.6f;
+
         Camera cam;
         Vector2 pos; float look; float shakeAmp, shakeT;
-        public float HalfW => orthoSize / Zoom * cam.aspect;
-        public float HalfH => orthoSize / Zoom;
+        float ViewH => orthoSize * ViewScale;
+        public float HalfW => ViewH / Zoom * cam.aspect;
+        public float HalfH => ViewH / Zoom;
 
         public int TickOrder => Core.TickOrder.Camera;
 
@@ -49,6 +60,7 @@ namespace Game.Core
         {
             var p = World.Player;
             if (!p) return;
+            ViewScale = ViewScaleTarget;
             pos = Target(p.Feet, p.Facing, 0, false);
             look = p.Facing * lookAhead;
             Apply(0);
@@ -60,14 +72,22 @@ namespace Game.Core
             if (FocusOverride.HasValue) tx = FocusOverride.Value.x;
             float ty = feet.y + heightOffset - (vy < -5f ? fallLook : 0f);
             var b = World.Bounds;
-            float hw = orthoSize * cam.aspect, hh = orthoSize;
+            float hw = ViewH * cam.aspect, hh = ViewH;
             tx = b.max - b.min > hw * 2 ? Mathf.Clamp(tx, b.min + hw, b.max - hw) : (b.min + b.max) * 0.5f;
-            ty = levelTop - levelBottom > hh * 2 ? Mathf.Clamp(ty, levelBottom + hh, levelTop - hh) : (levelTop + levelBottom) * 0.5f;
+            // a view taller than the level: centred on it at ViewScale 1; a larger ViewScale grows the view
+            // upward (its bottom stays at the level bottom or the normal view's bottom), so more sky shows
+            ty = levelTop - levelBottom > hh * 2 ? Mathf.Clamp(ty, levelBottom + hh, levelTop - hh)
+                : Mathf.Min(levelBottom + hh, (levelTop + levelBottom) * 0.5f + (hh - orthoSize));
             return new Vector2(tx, ty);
         }
 
         public void RealTick(float dtR)
         {
+            if (ViewScale != ViewScaleTarget)
+            {
+                ViewScale += (ViewScaleTarget - ViewScale) * (1 - Mathf.Exp(-dtR * viewEase));
+                if (Mathf.Abs(ViewScaleTarget - ViewScale) < 0.002f) ViewScale = ViewScaleTarget;
+            }
             var p = World.Player;
             if (p)
             {
@@ -91,7 +111,7 @@ namespace Game.Core
             if (shakeT <= 0) shakeAmp = 0;
             var o = new Vector2((Random.value - 0.5f) * sh * 2, (Random.value - 0.5f) * sh * 1.4f);
             transform.position = new Vector3(pos.x + o.x, pos.y + o.y, -10);
-            cam.orthographicSize = orthoSize / Mathf.Max(0.01f, Zoom);
+            cam.orthographicSize = ViewH / Mathf.Max(0.01f, Zoom);
         }
     }
 }

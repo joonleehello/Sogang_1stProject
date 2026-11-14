@@ -54,7 +54,7 @@ namespace Game.FinalBoss
         void OnDrawGizmos()
         {
             Gizmos.color = new Color(0.85f, 0.15f, 0.2f, 0.8f);
-            Gizmos.DrawWireCube(transform.position + new Vector3(0, 1.25f), new Vector3(1f, 2.5f, 0));
+            Gizmos.DrawWireCube(transform.position + new Vector3(0, 2.25f), new Vector3(1.8f, 4.5f, 0));
             if (arenaMax > arenaMin)
             {
                 Gizmos.color = new Color(1, 0.4f, 0.4f, 0.5f);

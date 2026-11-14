@@ -19,6 +19,8 @@ namespace Game.FinalBoss
         public const string DisplayName = "먹그림자 묵령";
         /// <summary>Knots to cut (executions). The old boss has 3; two keep the fight around a minute.</summary>
         public const int Knots = 2;
+        /// <summary>Camera view scale while the boss stands (1 = normal view; 1.225 shows 22.5% more each way).</summary>
+        public const float CameraView = 1.1f;
 
         public static EnemyDefinition Definition()
         {

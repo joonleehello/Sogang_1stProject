@@ -1,67 +1,67 @@
-﻿{
-    "ppu":  290,
-    "facesLeft":  true,
-    "painted":  true,
-    "anims":  [
-                  {
-                      "name":  "idle",
-                      "file":  "FinalBoss_idle_36f_253x299.png",
-                      "frames":  36,
-                      "cellW":  253,
-                      "cellH":  299,
-                      "cols":  16,
-                      "pivotX":  0.5039,
-                      "pivotY":  0.0187
-                  },
-                  {
-                      "name":  "run",
-                      "file":  "FinalBoss_run_29f_230x309.png",
-                      "frames":  29,
-                      "cellW":  230,
-                      "cellH":  309,
-                      "cols":  17,
-                      "pivotX":  0.5548,
-                      "pivotY":  0.0246
-                  },
-                  {
-                      "name":  "atk1",
-                      "file":  "FinalBoss_atk1_22f_483x413.png",
-                      "frames":  22,
-                      "cellW":  483,
-                      "cellH":  413,
-                      "cols":  8,
-                      "pivotX":  0.7672,
-                      "pivotY":  0.0465
-                  },
-                  {
-                      "name":  "atk2",
-                      "file":  "FinalBoss_atk2_39f_759x512.png",
-                      "frames":  39,
-                      "cellW":  759,
-                      "cellH":  512,
-                      "cols":  5,
-                      "pivotX":  0.4829,
-                      "pivotY":  0.0383
-                  },
-                  {
-                      "name":  "appear",
-                      "file":  "FinalBoss_appear_24f_482x356.png",
-                      "frames":  24,
-                      "cellW":  482,
-                      "cellH":  356,
-                      "cols":  8,
-                      "pivotX":  0.4834,
-                      "pivotY":  0.1279
-                  },
-                  {
-                      "name":  "death",
-                      "file":  "FinalBoss_death_11f_493x295.png",
-                      "frames":  11,
-                      "cellW":  493,
-                      "cellH":  295,
-                      "cols":  8,
-                      "pivotX":  0.5,
-                      "pivotY":  0.0989
-                  }
-              ]
+{
+    "ppu": 290,
+    "facesLeft": true,
+    "painted": true,
+    "anims": [
+        {
+            "name": "idle",
+            "file": "FinalBoss_idle_36f_263x300.png",
+            "frames": 36,
+            "cellW": 263,
+            "cellH": 300,
+            "cols": 15,
+            "pivotX": 0.5308,
+            "pivotY": 0.0133
+        },
+        {
+            "name": "run",
+            "file": "FinalBoss_run_58f_261x308.png",
+            "frames": 58,
+            "cellW": 261,
+            "cellH": 308,
+            "cols": 15,
+            "pivotX": 0.5977,
+            "pivotY": 0.0234
+        },
+        {
+            "name": "atk1",
+            "file": "FinalBoss_atk1_22f_510x405.png",
+            "frames": 22,
+            "cellW": 510,
+            "cellH": 405,
+            "cols": 8,
+            "pivotX": 0.7427,
+            "pivotY": 0.0331
+        },
+        {
+            "name": "atk2",
+            "file": "FinalBoss_atk2_39f_759x512.png",
+            "frames": 39,
+            "cellW": 759,
+            "cellH": 512,
+            "cols": 5,
+            "pivotX": 0.4829,
+            "pivotY": 0.0383
+        },
+        {
+            "name": "appear",
+            "file": "FinalBoss_appear_24f_482x356.png",
+            "frames": 24,
+            "cellW": 482,
+            "cellH": 356,
+            "cols": 8,
+            "pivotX": 0.4834,
+            "pivotY": 0.1279
+        },
+        {
+            "name": "death",
+            "file": "FinalBoss_death_11f_519x313.png",
+            "frames": 11,
+            "cellW": 519,
+            "cellH": 313,
+            "cols": 7,
+            "pivotX": 0.5118,
+            "pivotY": 0.1655
+        }
+    ]
 }

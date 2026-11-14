@@ -15,7 +15,7 @@ MonoBehaviour:
   kind: 4
   sheet: {fileID: 11400000, guid: 84852f3d72fdf4441b80ef022e6d5b7c, type: 2}
   sheetName: finalboss
-  height: 2.5
+  height: 4.5
   idleFps: 12
   kneelAnim: death
   kneelFrame: 1
@@ -42,7 +42,7 @@ MonoBehaviour:
     wind: 0.34
     act: 0.14
     rec: 0.6
-    reach: {x: -0.3, y: 2.3, z: 0, w: 2.3}
+    reach: {x: -0.54, y: 4.14, z: 0, w: 4.14}
     dmg: 14
     lunge: 2.2
     fxBounds: {x: 0, y: 0, z: 0, w: 0}
@@ -55,7 +55,7 @@ MonoBehaviour:
     wf: {x: 3, y: 6}
     af: {x: 7, y: 8}
     rf: {x: 9, y: 10}
-    range: {x: 0, y: 2.6}
+    range: {x: 0, y: 4.68}
     weight: 0
     minPhase: 0
     chain: 

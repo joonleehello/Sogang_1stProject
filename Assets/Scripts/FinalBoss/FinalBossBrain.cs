@@ -61,6 +61,8 @@ namespace Game.FinalBoss
         bool hidden;            // body sunk into the floor (Ink Dive): invisible
         bool untouchable;       // reads as "enter" to combat: blades and talismans pass through
         float floorY;
+        const float QuakeEnd = 1.6f; // intro: the body breaks the surface (appear frame 14)
+        float quakeGrit;             // intro: seconds until the next spray of ink grit
 
         // pattern scratch
         float targetX, rippleX;
@@ -85,7 +87,7 @@ namespace Game.FinalBoss
 
         FinalBossBrain() { late = new LateStep(this); }
 
-        float H => E ? E.H : 2.5f;
+        float H => E ? E.H : 4.5f;
         static FxSystem Fx => World.Fx;
         static FxSystem FxTop => World.FxTop;
         float Sm => E ? E.SpeedMul() : 1f;
@@ -102,7 +104,11 @@ namespace Game.FinalBoss
         }
 
         void OnEnable() { GameLoop.Register((IGameTick)this); GameLoop.Register((IRealTick)this); GameLoop.Register(late); }
-        void OnDisable() { GameLoop.Unregister((IGameTick)this); GameLoop.Unregister((IRealTick)this); GameLoop.Unregister(late); }
+        void OnDisable()
+        {
+            GameLoop.Unregister((IGameTick)this); GameLoop.Unregister((IRealTick)this); GameLoop.Unregister(late);
+            if (World.Camera) World.Camera.ViewScaleTarget = 1f;
+        }
 
         void OnDestroy()
         {
@@ -312,7 +318,28 @@ namespace Game.FinalBoss
             // appear 0-8 the mound draws in, 9-14 the body climbs out, 15-23 stands up
             Anim("appear", Curve(t, new Vector2(0, 0), new Vector2(0.9f, 8), new Vector2(1.6f, 14), new Vector2(2.4f, 23)));
             if (untouchable && t >= 1.0f) untouchable = false; // touchable once it is out of the ink
-            if (Cross(1.6f)) { World.Shake(0.06f, 0.3f); Sfx.Knot(); if (Fx) Fx.Burst(E.Feet + new Vector2(0, 0.3f), 24, Palette.Ink, 3f, PartKind.Ink, new PartOpts(size: 0.07f, grav: -6f, max: 0.8f)); }
+            // earthquake: the ground trembles harder and harder while the mound draws in and the body
+            // climbs out, kicking up ink grit on both sides, then one heavy jolt as it breaks the surface
+            if (Cross(0.02f)) Sfx.Rumble(1.7f);
+            if (t < QuakeEnd)
+            {
+                float q = Mathf.SmoothStep(0f, 1f, t / QuakeEnd);
+                World.Shake(0.05f + 0.13f * q, 0.12f);
+                quakeGrit -= GameClock.Dt;
+                if (quakeGrit <= 0 && Fx)
+                {
+                    quakeGrit = Mathf.Lerp(0.1f, 0.03f, q);
+                    float side = Random.value < 0.5f ? -1f : 1f;
+                    Fx.Burst(E.Feet + new Vector2(side * H * Random.Range(0.1f, 0.9f), 0.04f), 4 + (int)(q * 6), Palette.Ink,
+                        1.8f + 3.2f * q, PartKind.Ink, new PartOpts(size: 0.05f + 0.05f * q, grav: -10f, max: 0.6f));
+                }
+            }
+            if (Cross(QuakeEnd))
+            {
+                World.Shake(0.3f, 0.55f); Sfx.Knot(); Sfx.Drum();
+                if (Fx) Fx.Burst(E.Feet + new Vector2(0, 0.3f), 40, Palette.Ink, 4.5f, PartKind.Ink, new PartOpts(size: 0.09f, grav: -6f, max: 0.9f));
+                if (FxTop) FxTop.Ring(E.Feet + new Vector2(0, 0.2f), 0.4f, H * 1.4f, Palette.Ink, 0.6f, 0.08f, 0.35f);
+            }
             if (t >= 2.6f) EndPattern(true);
         }
 
@@ -686,6 +713,8 @@ namespace Game.FinalBoss
         // ------------------------------------------------------------------ drawing (real time)
         public void RealTick(float dtR)
         {
+            // the boss is too big for the normal view: pull the camera back while it stands (eases back once it is killed)
+            if (World.Camera) World.Camera.ViewScaleTarget = E && !E.Removed ? FinalBossSpawner.CameraView : 1f;
             if (!E || !g) return;
             // hide the body while it is under the floor (the Enemy drew it at 800)
             if (hidden)

@@ -1,7 +1,115 @@
 fileFormatVersion: 2
 guid: 09d31530fc4747f44965bf9f52d39fa4
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 1293684958822949067
+    second: FinalBoss_idle_36f_263x300_0
+  - first:
+      213: 4166628826801273449
+    second: FinalBoss_idle_36f_263x300_1
+  - first:
+      213: -6444904725415308667
+    second: FinalBoss_idle_36f_263x300_2
+  - first:
+      213: 5556867712387703331
+    second: FinalBoss_idle_36f_263x300_3
+  - first:
+      213: -8981370331771270846
+    second: FinalBoss_idle_36f_263x300_4
+  - first:
+      213: -4008134072182757085
+    second: FinalBoss_idle_36f_263x300_5
+  - first:
+      213: -8742708501366427865
+    second: FinalBoss_idle_36f_263x300_6
+  - first:
+      213: 7872451795496815704
+    second: FinalBoss_idle_36f_263x300_7
+  - first:
+      213: 3218492038733294647
+    second: FinalBoss_idle_36f_263x300_8
+  - first:
+      213: -549401737888875453
+    second: FinalBoss_idle_36f_263x300_9
+  - first:
+      213: 6684190594323069353
+    second: FinalBoss_idle_36f_263x300_10
+  - first:
+      213: -8098234171514550424
+    second: FinalBoss_idle_36f_263x300_11
+  - first:
+      213: 4902305639343211189
+    second: FinalBoss_idle_36f_263x300_12
+  - first:
+      213: -7351696959994875546
+    second: FinalBoss_idle_36f_263x300_13
+  - first:
+      213: 3502051062113451357
+    second: FinalBoss_idle_36f_263x300_14
+  - first:
+      213: -688581039799910008
+    second: FinalBoss_idle_36f_263x300_15
+  - first:
+      213: 6182425581451320923
+    second: FinalBoss_idle_36f_263x300_16
+  - first:
+      213: 6941349353389889401
+    second: FinalBoss_idle_36f_263x300_17
+  - first:
+      213: 2185052001787855146
+    second: FinalBoss_idle_36f_263x300_18
+  - first:
+      213: -3654618671163065549
+    second: FinalBoss_idle_36f_263x300_19
+  - first:
+      213: -6984746761556733907
+    second: FinalBoss_idle_36f_263x300_20
+  - first:
+      213: 7182580738539301350
+    second: FinalBoss_idle_36f_263x300_21
+  - first:
+      213: -3803604484011948429
+    second: FinalBoss_idle_36f_263x300_22
+  - first:
+      213: -2292884278271191526
+    second: FinalBoss_idle_36f_263x300_23
+  - first:
+      213: -1275493132670431001
+    second: FinalBoss_idle_36f_263x300_24
+  - first:
+      213: 4031270749762024169
+    second: FinalBoss_idle_36f_263x300_25
+  - first:
+      213: -1326219860245242715
+    second: FinalBoss_idle_36f_263x300_26
+  - first:
+      213: 7238926436021346714
+    second: FinalBoss_idle_36f_263x300_27
+  - first:
+      213: -7121481624852309651
+    second: FinalBoss_idle_36f_263x300_28
+  - first:
+      213: -1928557282947785017
+    second: FinalBoss_idle_36f_263x300_29
+  - first:
+      213: -235153879963937490
+    second: FinalBoss_idle_36f_263x300_30
+  - first:
+      213: -3704835090207761867
+    second: FinalBoss_idle_36f_263x300_31
+  - first:
+      213: -4407755120866876213
+    second: FinalBoss_idle_36f_263x300_32
+  - first:
+      213: 3170284278289160783
+    second: FinalBoss_idle_36f_263x300_33
+  - first:
+      213: -8937008056101183946
+    second: FinalBoss_idle_36f_263x300_34
+  - first:
+      213: 2193156986722811293
+    second: FinalBoss_idle_36f_263x300_35
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -97,793 +205,793 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_0
+      name: FinalBoss_idle_36f_263x300_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 598
-        width: 253
-        height: 299
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b1445155ecdff2b10800000000000000
-      internalID: 1959063425562002459
+      spriteID: bc068e5ad9714f110800000000000000
+      internalID: 1293684958822949067
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_1
+      name: FinalBoss_idle_36f_263x300_1
       rect:
         serializedVersion: 2
-        x: 253
-        y: 598
-        width: 253
-        height: 299
+        x: 263
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 692027c18556d80e0800000000000000
-      internalID: -2266043608388730218
+      spriteID: 96a746c97d6d2d930800000000000000
+      internalID: 4166628826801273449
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_2
+      name: FinalBoss_idle_36f_263x300_2
       rect:
         serializedVersion: 2
-        x: 506
-        y: 598
-        width: 253
-        height: 299
+        x: 526
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a8fd3263ed97b0a20800000000000000
-      internalID: 3029649169634811786
+      spriteID: 582526e7c491f86a0800000000000000
+      internalID: -6444904725415308667
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_3
+      name: FinalBoss_idle_36f_263x300_3
       rect:
         serializedVersion: 2
-        x: 759
-        y: 598
-        width: 253
-        height: 299
+        x: 789
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a8e99657c11734d50800000000000000
-      internalID: 6720339436009791114
+      spriteID: 322e4bc2eb5fd1d40800000000000000
+      internalID: 5556867712387703331
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_4
+      name: FinalBoss_idle_36f_263x300_4
       rect:
         serializedVersion: 2
-        x: 1012
-        y: 598
-        width: 253
-        height: 299
+        x: 1052
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 49970c9a7d7c0aff0800000000000000
-      internalID: -26801868684363372
+      spriteID: 2498a82c443cb5380800000000000000
+      internalID: -8981370331771270846
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_5
+      name: FinalBoss_idle_36f_263x300_5
       rect:
         serializedVersion: 2
-        x: 1265
-        y: 598
-        width: 253
-        height: 299
+        x: 1315
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 605291728b9cd9410800000000000000
-      internalID: 1485565244869256454
+      spriteID: 329286f1c4f3068c0800000000000000
+      internalID: -4008134072182757085
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_6
+      name: FinalBoss_idle_36f_263x300_6
       rect:
         serializedVersion: 2
-        x: 1518
-        y: 598
-        width: 253
-        height: 299
+        x: 1578
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bba9f22eef9913420800000000000000
-      internalID: 2608034979219741371
+      spriteID: 72f244950f8aba680800000000000000
+      internalID: -8742708501366427865
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_7
+      name: FinalBoss_idle_36f_263x300_7
       rect:
         serializedVersion: 2
-        x: 1771
-        y: 598
-        width: 253
-        height: 299
+        x: 1841
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d4f62a19237818010800000000000000
-      internalID: 1189380427863977805
+      spriteID: 85c49fda231904d60800000000000000
+      internalID: 7872451795496815704
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_8
+      name: FinalBoss_idle_36f_263x300_8
       rect:
         serializedVersion: 2
-        x: 2024
-        y: 598
-        width: 253
-        height: 299
+        x: 2104
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aed7c865148a54fc0800000000000000
-      internalID: -3511215335887045142
+      spriteID: 73cee19f4716aac20800000000000000
+      internalID: 3218492038733294647
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_9
+      name: FinalBoss_idle_36f_263x300_9
       rect:
         serializedVersion: 2
-        x: 2277
-        y: 598
-        width: 253
-        height: 299
+        x: 2367
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 686f21f7b9f485960800000000000000
-      internalID: 7590904701203445382
+      spriteID: 34cb62eb7022068f0800000000000000
+      internalID: -549401737888875453
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_10
+      name: FinalBoss_idle_36f_263x300_10
       rect:
         serializedVersion: 2
-        x: 2530
-        y: 598
-        width: 253
-        height: 299
+        x: 2630
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e24c5586ee051d170800000000000000
-      internalID: 8201425381301273646
+      spriteID: 9a932a16ee303cc50800000000000000
+      internalID: 6684190594323069353
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_11
+      name: FinalBoss_idle_36f_263x300_11
       rect:
         serializedVersion: 2
-        x: 2783
-        y: 598
-        width: 253
-        height: 299
+        x: 2893
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ab92d284ef8758fa0800000000000000
-      internalID: -5799095911641699910
+      spriteID: 86702f26dea4d9f80800000000000000
+      internalID: -8098234171514550424
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_12
+      name: FinalBoss_idle_36f_263x300_12
       rect:
         serializedVersion: 2
-        x: 3036
-        y: 598
-        width: 253
-        height: 299
+        x: 3156
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aa63168fcb3a17760800000000000000
-      internalID: 7453918890291181226
+      spriteID: 5b24275610d780440800000000000000
+      internalID: 4902305639343211189
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_13
+      name: FinalBoss_idle_36f_263x300_13
       rect:
         serializedVersion: 2
-        x: 3289
-        y: 598
-        width: 253
-        height: 299
+        x: 3419
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3dd1c5f3ea0cba2b0800000000000000
-      internalID: -5572148259321012781
+      spriteID: 661bf2bd09689f990800000000000000
+      internalID: -7351696959994875546
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_14
+      name: FinalBoss_idle_36f_263x300_14
       rect:
         serializedVersion: 2
-        x: 3542
-        y: 598
-        width: 253
-        height: 299
+        x: 3682
+        y: 600
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6eb466792e26f0a60800000000000000
-      internalID: 7642435818013215718
+      spriteID: d5d3d86e2e8c99030800000000000000
+      internalID: 3502051062113451357
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_15
-      rect:
-        serializedVersion: 2
-        x: 3795
-        y: 598
-        width: 253
-        height: 299
-      alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 486641ff0310c1ff0800000000000000
-      internalID: -64174984740444540
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_16
+      name: FinalBoss_idle_36f_263x300_15
       rect:
         serializedVersion: 2
         x: 0
-        y: 299
-        width: 253
-        height: 299
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a4b74666ac39a8030800000000000000
-      internalID: 3497770558117149514
+      spriteID: 88148ab413ba176f0800000000000000
+      internalID: -688581039799910008
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_17
+      name: FinalBoss_idle_36f_263x300_16
       rect:
         serializedVersion: 2
-        x: 253
-        y: 299
-        width: 253
-        height: 299
+        x: 263
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dd60461c16b5f1490800000000000000
-      internalID: -7773393956403673379
+      spriteID: b5e91b87f436cc550800000000000000
+      internalID: 6182425581451320923
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_18
+      name: FinalBoss_idle_36f_263x300_17
       rect:
         serializedVersion: 2
-        x: 506
-        y: 299
-        width: 253
-        height: 299
+        x: 526
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 80e7dff6df161e950800000000000000
-      internalID: 6476565480268987912
+      spriteID: 97711b6c570a45060800000000000000
+      internalID: 6941349353389889401
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_19
+      name: FinalBoss_idle_36f_263x300_18
       rect:
         serializedVersion: 2
-        x: 759
-        y: 299
-        width: 253
-        height: 299
+        x: 789
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 67e52df440dd84840800000000000000
-      internalID: 5208655979642773110
+      spriteID: a21425ef73dd25e10800000000000000
+      internalID: 2185052001787855146
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_20
+      name: FinalBoss_idle_36f_263x300_19
       rect:
         serializedVersion: 2
-        x: 1012
-        y: 299
-        width: 253
-        height: 299
+        x: 1052
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cd0fc52d108bfe930800000000000000
-      internalID: 4174757697559523548
+      spriteID: 33bb0db7eaf284dc0800000000000000
+      internalID: -3654618671163065549
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_21
+      name: FinalBoss_idle_36f_263x300_20
       rect:
         serializedVersion: 2
-        x: 1265
-        y: 299
-        width: 253
-        height: 299
+        x: 1315
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cdd14cdf3a8ed7a40800000000000000
-      internalID: 5367702121930300892
+      spriteID: d20d95fb3d1311f90800000000000000
+      internalID: -6984746761556733907
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_22
+      name: FinalBoss_idle_36f_263x300_21
       rect:
         serializedVersion: 2
-        x: 1518
-        y: 299
-        width: 253
-        height: 299
+        x: 1578
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2e4e7d2a8674930e0800000000000000
-      internalID: -2289720420806957854
+      spriteID: 6e9a2337027ada360800000000000000
+      internalID: 7182580738539301350
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_23
+      name: FinalBoss_idle_36f_263x300_22
       rect:
         serializedVersion: 2
-        x: 1771
-        y: 299
-        width: 253
-        height: 299
+        x: 1841
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4b6b0e4f835014ba0800000000000000
-      internalID: -6106593877553006924
+      spriteID: 3768268cfd1e63bc0800000000000000
+      internalID: -3803604484011948429
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_24
+      name: FinalBoss_idle_36f_263x300_23
       rect:
         serializedVersion: 2
-        x: 2024
-        y: 299
-        width: 253
-        height: 299
+        x: 2104
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bdf798773c850a770800000000000000
-      internalID: 8619987283334496219
+      spriteID: a16519aa5e90e20e0800000000000000
+      internalID: -2292884278271191526
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_25
+      name: FinalBoss_idle_36f_263x300_24
       rect:
         serializedVersion: 2
-        x: 2277
-        y: 299
-        width: 253
-        height: 299
+        x: 2367
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dc28c530075faa0d0800000000000000
-      internalID: -3410643906338192691
+      spriteID: 7e09ab1f0c98c4ee0800000000000000
+      internalID: -1275493132670431001
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_26
+      name: FinalBoss_idle_36f_263x300_25
       rect:
         serializedVersion: 2
-        x: 2530
-        y: 299
-        width: 253
-        height: 299
+        x: 2630
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 055fb7f19ee3f9460800000000000000
-      internalID: 7250583096066307408
+      spriteID: 9e2fcf86363f1f730800000000000000
+      internalID: 4031270749762024169
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_27
+      name: FinalBoss_idle_36f_263x300_26
       rect:
         serializedVersion: 2
-        x: 2783
-        y: 299
-        width: 253
-        height: 299
+        x: 2893
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aada9782a628dbef0800000000000000
-      internalID: -90773025020334678
+      spriteID: 5ac93005012589de0800000000000000
+      internalID: -1326219860245242715
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_28
+      name: FinalBoss_idle_36f_263x300_27
       rect:
         serializedVersion: 2
-        x: 3036
-        y: 299
-        width: 253
-        height: 299
+        x: 3156
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8dc3a139c70eee7c0800000000000000
-      internalID: -4040044990056219432
+      spriteID: a91ac367d35d57460800000000000000
+      internalID: 7238926436021346714
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_29
+      name: FinalBoss_idle_36f_263x300_28
       rect:
         serializedVersion: 2
-        x: 3289
-        y: 299
-        width: 253
-        height: 299
+        x: 3419
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 53726365a67b33d70800000000000000
-      internalID: 9021756145894041397
+      spriteID: d69d434813a6b2d90800000000000000
+      internalID: -7121481624852309651
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_30
+      name: FinalBoss_idle_36f_263x300_29
       rect:
         serializedVersion: 2
-        x: 3542
-        y: 299
-        width: 253
-        height: 299
+        x: 3682
+        y: 300
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6833ebf19e7374820800000000000000
-      internalID: 2902349959263040390
+      spriteID: 7ce97ec7e536c35e0800000000000000
+      internalID: -1928557282947785017
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_31
-      rect:
-        serializedVersion: 2
-        x: 3795
-        y: 299
-        width: 253
-        height: 299
-      alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 033efd1c1dc98cbd0800000000000000
-      internalID: -2609663559346429136
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_32
+      name: FinalBoss_idle_36f_263x300_30
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 253
-        height: 299
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bf9df99bc3663eaa0800000000000000
-      internalID: -6132945856550151685
+      spriteID: e25d135cac09cbcf0800000000000000
+      internalID: -235153879963937490
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_33
+      name: FinalBoss_idle_36f_263x300_31
       rect:
         serializedVersion: 2
-        x: 253
+        x: 263
         y: 0
-        width: 253
-        height: 299
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e533e5fbc3e63ef70800000000000000
-      internalID: 9215330469717881694
+      spriteID: 53a93c05d18c59cc0800000000000000
+      internalID: -3704835090207761867
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_34
+      name: FinalBoss_idle_36f_263x300_32
       rect:
         serializedVersion: 2
-        x: 506
+        x: 526
         y: 0
-        width: 253
-        height: 299
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 35b35e70b5598a5c0800000000000000
-      internalID: -4203946033943332013
+      spriteID: bc422d3221284d2c0800000000000000
+      internalID: -4407755120866876213
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_idle_36f_253x299_35
+      name: FinalBoss_idle_36f_263x300_33
       rect:
         serializedVersion: 2
-        x: 759
+        x: 789
         y: 0
-        width: 253
-        height: 299
+        width: 263
+        height: 300
       alignment: 9
-      pivot: {x: 0.5039, y: 0.0187}
+      pivot: {x: 0.5308, y: 0.0133}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 55a51de7614b49750800000000000000
-      internalID: 6310866986562837077
+      spriteID: f4a5e6411cc1ffb20800000000000000
+      internalID: 3170284278289160783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FinalBoss_idle_36f_263x300_34
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 0
+        width: 263
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5308, y: 0.0133}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ed845f58e59f380800000000000000
+      internalID: -8937008056101183946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FinalBoss_idle_36f_263x300_35
+      rect:
+        serializedVersion: 2
+        x: 1315
+        y: 0
+        width: 263
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5308, y: 0.0133}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d774ad8a8af6e10800000000000000
+      internalID: 2193156986722811293
       vertices: []
       indices: 
       edges: []
@@ -938,6 +1046,42 @@ TextureImporter:
       FinalBoss_idle_36f_253x299_7: 1189380427863977805
       FinalBoss_idle_36f_253x299_8: -3511215335887045142
       FinalBoss_idle_36f_253x299_9: 7590904701203445382
+      FinalBoss_idle_36f_263x300_0: 1293684958822949067
+      FinalBoss_idle_36f_263x300_1: 4166628826801273449
+      FinalBoss_idle_36f_263x300_10: 6684190594323069353
+      FinalBoss_idle_36f_263x300_11: -8098234171514550424
+      FinalBoss_idle_36f_263x300_12: 4902305639343211189
+      FinalBoss_idle_36f_263x300_13: -7351696959994875546
+      FinalBoss_idle_36f_263x300_14: 3502051062113451357
+      FinalBoss_idle_36f_263x300_15: -688581039799910008
+      FinalBoss_idle_36f_263x300_16: 6182425581451320923
+      FinalBoss_idle_36f_263x300_17: 6941349353389889401
+      FinalBoss_idle_36f_263x300_18: 2185052001787855146
+      FinalBoss_idle_36f_263x300_19: -3654618671163065549
+      FinalBoss_idle_36f_263x300_2: -6444904725415308667
+      FinalBoss_idle_36f_263x300_20: -6984746761556733907
+      FinalBoss_idle_36f_263x300_21: 7182580738539301350
+      FinalBoss_idle_36f_263x300_22: -3803604484011948429
+      FinalBoss_idle_36f_263x300_23: -2292884278271191526
+      FinalBoss_idle_36f_263x300_24: -1275493132670431001
+      FinalBoss_idle_36f_263x300_25: 4031270749762024169
+      FinalBoss_idle_36f_263x300_26: -1326219860245242715
+      FinalBoss_idle_36f_263x300_27: 7238926436021346714
+      FinalBoss_idle_36f_263x300_28: -7121481624852309651
+      FinalBoss_idle_36f_263x300_29: -1928557282947785017
+      FinalBoss_idle_36f_263x300_3: 5556867712387703331
+      FinalBoss_idle_36f_263x300_30: -235153879963937490
+      FinalBoss_idle_36f_263x300_31: -3704835090207761867
+      FinalBoss_idle_36f_263x300_32: -4407755120866876213
+      FinalBoss_idle_36f_263x300_33: 3170284278289160783
+      FinalBoss_idle_36f_263x300_34: -8937008056101183946
+      FinalBoss_idle_36f_263x300_35: 2193156986722811293
+      FinalBoss_idle_36f_263x300_4: -8981370331771270846
+      FinalBoss_idle_36f_263x300_5: -4008134072182757085
+      FinalBoss_idle_36f_263x300_6: -8742708501366427865
+      FinalBoss_idle_36f_263x300_7: 7872451795496815704
+      FinalBoss_idle_36f_263x300_8: 3218492038733294647
+      FinalBoss_idle_36f_263x300_9: -549401737888875453
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
