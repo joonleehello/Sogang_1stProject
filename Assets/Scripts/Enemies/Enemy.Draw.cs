@@ -12,6 +12,13 @@ namespace Game.Enemies
         static readonly List<Vector2> pts = new();
         Transform attackFx;
 
+        /// <summary>
+        /// Effect-layer tint set each tick by code that drives the animation itself (the final boss's
+        /// patterns): white draws the sheet's effect frame as painted, red fills it red, null = the usual
+        /// rule (shown only in an attack's active phase).
+        /// </summary>
+        [System.NonSerialized] public Color? FxTintOverride;
+
         public void RealTick(float realDt)
         {
             if (!inited || !Sprite) return;
@@ -34,7 +41,8 @@ namespace Game.Enemies
                 else if (left <= 0.24f) { glow = Color.white; glowA = 0.9f; }
             }
             var body = BodyColor();
-            Sprite.Draw(Facing, body, World.Rim, side, alpha, showFx ? (Atk.red ? Palette.Red : Color.white) : (Color?)null, glow, glowA);
+            Color? fxTint = FxTintOverride ?? (showFx ? (Atk.red ? Palette.Red : Color.white) : (Color?)null);
+            Sprite.Draw(Facing, body, World.Rim, side, alpha, fxTint, glow, glowA);
             FitAttackFx(showFx);
             if (Deco) { DrawDeco(Deco, side, body); Deco.Flush(); }
             // World.WorldUi is cleared at order 790 and flushed at 850 by CombatDirector

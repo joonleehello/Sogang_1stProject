@@ -75,9 +75,10 @@ namespace Game.FinalBoss
         readonly LateStep late;
         SpriteRenderer[] bodyRenderers;
 
-        static readonly Color InkShade = new(0.05f, 0.05f, 0.07f, 0.55f);
+        /// <summary>White echo afterimage (attack trails are only ever white = parry, or red = dodge).</summary>
+        static readonly Color EchoWhite = new(0.93f, 0.93f, 0.96f, 0.55f);
 
-        class Echo { public SpriteRenderer r; public Vector2 feet; public int facing; public float delay, t; public bool red, warned, glinted, done; public Box box; }
+        class Echo { public SpriteRenderer r, fx; public Vector2 feet; public int facing; public float delay, t; public bool red, warned, glinted, done; public Box box; }
         class Drop { public float x, gy, warn, t; public bool done; public bool big; }
         class RingWave { public Vector2 c; public float r0, r1, dur, t, band; public bool hitDone; }
         class Vortex { public float t, dur; public Vector2 c; }
@@ -112,7 +113,7 @@ namespace Game.FinalBoss
 
         void OnDestroy()
         {
-            foreach (var ec in echoes) if (ec.r) Destroy(ec.r.gameObject);
+            foreach (var ec in echoes) { if (ec.r) Destroy(ec.r.gameObject); if (ec.fx) Destroy(ec.fx.gameObject); }
             echoes.Clear();
         }
 
@@ -129,6 +130,7 @@ namespace Game.FinalBoss
         public void GameTick(float dt)
         {
             if (!E) return;
+            E.FxTintOverride = null; // the atk1 patterns turn the slash art on again below
             if (E.State == "enter" && untouchable) E.State = PatternState; // undo the late-tick mask (see LateStep)
             UpdateHazards(dt);
             if (!E.Alive()) { EndPattern(false); return; }
@@ -305,7 +307,7 @@ namespace Game.FinalBoss
             var c = feet + new Vector2(facing * H * 0.35f, H * 0.45f);
             var col = red ? Palette.Red : Color.white;
             if (FxTop) FxTop.Slash(c, facing, H * 0.62f, 1.9f, -0.5f, col, 0.1f, 0.18f);
-            if (Fx) Fx.Directional(feet + new Vector2(facing * H * 0.7f, 0.05f), 10, Palette.Ink, facing, 0.8f, 4f, PartKind.Ink, new PartOpts(size: 0.06f, grav: -8f, max: 0.5f));
+            if (Fx) Fx.Directional(feet + new Vector2(facing * H * 0.7f, 0.05f), 10, col, facing, 0.8f, 4f, PartKind.Ink, new PartOpts(size: 0.06f, grav: -8f, max: 0.5f));
             Sfx.Swing(true, true);
             World.Shake(red ? 0.05f : 0.03f, 0.1f);
         }
@@ -347,12 +349,15 @@ namespace Game.FinalBoss
         // atk1 is a three-cut sheet: cuts land on frames 7, 12 and 19.
         static readonly float[] EchoCuts = { 0.75f, 1.2f, 1.85f };
         static readonly int[] EchoFrames = { 7, 12, 19 };
+        /// <summary>Seconds from the third cut to its echo's strike (also the red warning's lead in phase 2).</summary>
+        const float EchoLastDelay = 0.4f;
 
         void StepEcho()
         {
             float sm = Sm;
             float tt = t * sm;
             Anim("atk1", Curve(tt, new Vector2(0, 0), new Vector2(0.75f, 7), new Vector2(0.9f, 9), new Vector2(1.2f, 12), new Vector2(1.4f, 14), new Vector2(1.85f, 19), new Vector2(2.5f, 21)));
+            E.FxTintOverride = Color.white; // the boss's own three cuts are white
             for (int i = 0; i < 3; i++)
             {
                 float cut = EchoCuts[i] / sm;
@@ -364,7 +369,10 @@ namespace Game.FinalBoss
                     SlashFx(feet, E.Facing, false);
                     Strike(SlashBox(feet, E.Facing), false, slashDmg, feet.x, chain: i < 2);
                     bool redEcho = Phase >= 1 && i == 2;
-                    SpawnEcho(feet, E.Facing, Phase >= 1 ? 0.55f : 0.7f, redEcho);
+                    // the last echo follows its cut sooner, so it chains on instead of trailing after a pause
+                    // (phase 1: 0.7 s left a 0.65 s gap after the previous strike; now about 0.35 s)
+                    float delay = i == 2 ? EchoLastDelay : Phase >= 1 ? 0.55f : 0.7f;
+                    SpawnEcho(feet, E.Facing, delay, redEcho);
                     if (E.State != PatternState) return; // the last cut was parried: staggered
                 }
             }
@@ -374,9 +382,12 @@ namespace Game.FinalBoss
         void SpawnEcho(Vector2 feet, int facing, float delay, bool red)
         {
             if (!E.Sprite) return;
-            var r = E.Sprite.Snapshot(red ? new Color(Palette.Red.r, Palette.Red.g, Palette.Red.b, 0.45f) : InkShade);
+            var r = E.Sprite.Snapshot(red ? new Color(Palette.Red.r, Palette.Red.g, Palette.Red.b, 0.45f) : EchoWhite);
             r.sortingOrder -= 4;
-            echoes.Add(new Echo { r = r, feet = feet, facing = facing, delay = delay, red = red, box = SlashBox(feet, facing) });
+            // the cut's slash art, hidden until the echo strikes (then white, or dyed red for a red echo)
+            var fx = E.Sprite.SnapshotFx(Color.clear);
+            if (fx) fx.sortingOrder = r.sortingOrder + 1;
+            echoes.Add(new Echo { r = r, fx = fx, feet = feet, facing = facing, delay = delay, red = red, box = SlashBox(feet, facing) });
         }
 
         // ------------------------------------------------------------------ 묵우 Ink Rain
@@ -422,9 +433,9 @@ namespace Game.FinalBoss
             }
             float hit1 = FinHit1(end), start2 = FinStart2(end), hit2 = FinHit2(end), rec = hit2 + FinHold;
             if (t < hit1) RainSlamWind(end, hit1, finSide1, finRedFirst);
-            else if (t < start2) Anim("atk2", Mathf.Lerp(15, 17.99f, (t - hit1) / FinHold));
+            else if (t < start2) { Anim("atk2", Mathf.Lerp(15, 17.99f, (t - hit1) / FinHold)); E.FxTintOverride = finRedFirst ? Palette.Red : Color.white; }
             else if (t < hit2) RainSlamWind(start2, hit2, -finSide1, !finRedFirst);
-            else if (t < rec) Anim("atk2", Mathf.Lerp(15, 17.99f, (t - hit2) / FinHold));
+            else if (t < rec) { Anim("atk2", Mathf.Lerp(15, 17.99f, (t - hit2) / FinHold)); E.FxTintOverride = finRedFirst ? Color.white : Palette.Red; }
             else Anim("atk2", Mathf.Lerp(32, 38, Mathf.Min(1, (t - rec) / FinRecover)));
 
             if (Cross(hit1)) RainSlam(finSide1, finRedFirst, last: false);
@@ -454,7 +465,7 @@ namespace Game.FinalBoss
             E.Facing = side;
             var feet = E.Feet;
             SlashFx(feet, side, red);
-            if (Fx) Fx.Burst(feet + new Vector2(side * H * 0.75f, 0.1f), 16, Palette.Ink, 3.5f, PartKind.Ink, new PartOpts(size: 0.07f, grav: -9f, max: 0.6f));
+            if (Fx) Fx.Burst(feet + new Vector2(side * H * 0.75f, 0.1f), 16, red ? Palette.Red : Color.white, 3.5f, PartKind.Ink, new PartOpts(size: 0.07f, grav: -9f, max: 0.6f));
             World.Shake(red ? 0.07f : 0.04f, 0.15f);
             var box = Box.FromFeet(feet, side, -0.2f * H, 1.05f * H, 0f, 0.9f * H);
             Strike(box, red, red ? dropDmg + 4 : slashDmg, feet.x, chain: !last && !red);
@@ -503,7 +514,7 @@ namespace Game.FinalBoss
                     var box = new Box(targetX - 0.65f, floorY - 0.2f, 1.3f, 3.2f);
                     Strike(box, true, pillarDmg, targetX, chain: false);
                     World.Shake(0.09f, 0.3f); Sfx.Hit(true);
-                    if (Fx) Fx.Burst(new Vector2(targetX, floorY + 0.2f), 30, Palette.Ink, 5f, PartKind.Ink, new PartOpts(size: 0.08f, grav: -9f, max: 0.9f));
+                    if (Fx) Fx.Burst(new Vector2(targetX, floorY + 0.2f), 30, Palette.Red, 5f, PartKind.Ink, new PartOpts(size: 0.08f, grav: -9f, max: 0.9f));
                     pillarT = 0; pillarX = targetX;
                     // rise beside the pillar, facing the player
                     float side = p && p.Feet.x < targetX ? 1 : -1;
@@ -527,7 +538,8 @@ namespace Game.FinalBoss
             {
                 // instant answer: a white cut straight out of the rise
                 const float wind = 0.42f;
-                Anim("atk1", Mathf.Lerp(3, 7, Mathf.Min(1, since / wind)));
+                Anim("atk1", Mathf.Lerp(3, 6.99f, Mathf.Min(1, since / wind))); // raise (3-6); the cut frame 7 lands with the strike
+                E.FxTintOverride = Color.white;
                 if (Cross(diveLockAt + wind - 0.22f)) { FacePlayer(); Glint(Front(0.7f)); }
                 if (since >= wind)
                 {
@@ -538,7 +550,13 @@ namespace Game.FinalBoss
                 }
                 return;
             }
-            Anim("atk1", Mathf.Lerp(8, 21, Mathf.Min(1, since / 0.8f)));
+            // the cut: hold frame 7 so its slash reads, then stay down with the weapon driven into the ground (8: the
+            // recovery reads as deliberate), lift it (9, a passing frame: it is mid-motion) and stand up through the
+            // windup frames backwards (2-1-0, arms hanging; 0 is the idle pose). 10-21 belong to the other cuts
+            // (their raises, arcs, the big cut's ground splash, and 21's crossed claws without the brush): skipped.
+            // Same 0.9 s as before, so the opening after the cut does not change.
+            Anim("atk1", since < 0.1f ? 7 : since < 0.5f ? 8 : since < 0.6f ? 9 : since < 0.7f ? 2 : since < 0.8f ? 1 : 0);
+            E.FxTintOverride = Color.white;
             if (since >= 0.9f) EndPattern(true);
         }
 
@@ -559,7 +577,7 @@ namespace Game.FinalBoss
                 // No hold: 17, 30 and 31 are near-identical bent poses, so holding or playing them reads as a freeze.
                 // Frame 19 is a strike behind and 20-29 the back-and-forth sweeps: skipped on purpose.
                 float after = t - pullEnd - VortexSlam;
-                if (after < SlamSettle) Anim("atk2", Mathf.Lerp(15, 17.99f, after / SlamSettle));
+                if (after < SlamSettle) { Anim("atk2", Mathf.Lerp(15, 17.99f, after / SlamSettle)); E.FxTintOverride = Palette.Red; }
                 else Anim("atk2", Mathf.Lerp(32, 38, Mathf.Min(1, (after - SlamSettle) / VortexGetUp)));
             }
 
@@ -580,7 +598,7 @@ namespace Game.FinalBoss
                 Strike(box, true, burstDmg, c.x, chain: false);
                 World.Shake(0.12f, 0.35f); Sfx.Knot();
                 if (FxTop) FxTop.Ring(c + new Vector2(0, 0.6f), 0.4f, 2.6f, Palette.Red, 0.35f, 0.12f, 0.45f);
-                if (Fx) Fx.Burst(c + new Vector2(0, 0.4f), 36, Palette.Ink, 6f, PartKind.Ink, new PartOpts(size: 0.08f, grav: -7f, max: 0.9f));
+                if (Fx) Fx.Burst(c + new Vector2(0, 0.4f), 36, Palette.Red, 6f, PartKind.Ink, new PartOpts(size: 0.08f, grav: -7f, max: 0.9f));
                 rings.Add(new RingWave { c = c, r0 = 2.4f, r1 = 5.2f, dur = 0.45f, band = 0.45f });
             }
             if (t >= pullEnd + VortexSlam + SlamSettle + VortexGetUp + 0.1f) EndPattern(true);
@@ -617,8 +635,16 @@ namespace Game.FinalBoss
             float cut = FlurryCuts[k], prev = k > 0 ? FlurryCuts[k - 1] + 0.1f : 0f;
             int pose = FlurryPose[k];
             if (tt < cut) Anim("atk1", Mathf.Lerp(pose == 7 ? 3 : pose - 2, pose - 0.01f, Mathf.InverseLerp(prev, cut, tt)));
-            else if (tt < cut + 0.1f) Anim("atk1", pose + 1);
-            else Anim("atk1", Mathf.Lerp(pose + 1, 21, Mathf.Min(1, (tt - cut - 0.1f) / 0.7f)));
+            else if (tt < cut + 0.1f) Anim("atk1", tt < cut + 0.05f ? pose : pose + 1); // the cut frame (with its slash art), then follow-through
+            else
+            {
+                // last follow-through: hold it, then the landing splash and recovery (20-21); the frames in
+                // between belong to the other cuts, whose arcs are painted in black ink on the body
+                float ft = Mathf.Min(1, (tt - cut - 0.1f) / 0.7f);
+                Anim("atk1", ft < 0.4f ? pose + 1 : Mathf.Lerp(20, 21.99f, (ft - 0.4f) / 0.6f));
+            }
+            // the slash art (and the trail ink) is white, or dyed red on the red cut
+            E.FxTintOverride = k == FlurryRed ? Palette.Red : Color.white;
 
             for (int i = 0; i < FlurryCuts.Length; i++)
             {
@@ -662,15 +688,21 @@ namespace Game.FinalBoss
                 if (ec.r)
                 {
                     // fade in, flash just before the strike, dissolve after it
-                    var c = ec.red ? Palette.Red : InkShade;
+                    var c = ec.red ? Palette.Red : EchoWhite;
                     float a = ec.done ? Mathf.Max(0, 0.6f - (ec.t - ec.delay) * 2.5f)
                         : Mathf.Lerp(0.15f, ec.red ? 0.75f : 0.65f, ec.t / ec.delay);
-                    if (!ec.done && ec.delay - ec.t < 0.12f) c = ec.red ? new Color(1f, 0.55f, 0.55f) : new Color(0.85f, 0.85f, 0.9f);
+                    if (!ec.done && ec.delay - ec.t < 0.12f) c = ec.red ? new Color(1f, 0.55f, 0.55f) : Color.white;
                     ec.r.color = new Color(c.r, c.g, c.b, a);
+                }
+                if (ec.fx)
+                {
+                    var c = ec.red ? Palette.Red : Color.white;
+                    ec.fx.color = new Color(c.r, c.g, c.b, ec.done ? Mathf.Max(0, 1f - (ec.t - ec.delay) * 3.3f) : 0f);
                 }
                 if (ec.done && ec.t > ec.delay + 0.3f)
                 {
                     if (ec.r) Destroy(ec.r.gameObject);
+                    if (ec.fx) Destroy(ec.fx.gameObject);
                     echoes.RemoveAt(i);
                 }
             }
@@ -686,7 +718,7 @@ namespace Game.FinalBoss
                     Strike(new Box(d.x - w, d.gy - 0.2f, w * 2, 2.2f), true, dropDmg, d.x, chain: false);
                     World.Shake(d.big ? 0.07f : 0.035f, 0.12f);
                     Sfx.Hit(d.big);
-                    if (Fx) Fx.Burst(new Vector2(d.x, d.gy + 0.05f), d.big ? 26 : 14, Palette.Ink, d.big ? 4.5f : 3f, PartKind.Ink, new PartOpts(size: 0.07f, grav: -9f, max: 0.6f));
+                    if (Fx) Fx.Burst(new Vector2(d.x, d.gy + 0.05f), d.big ? 26 : 14, Palette.Red, d.big ? 4.5f : 3f, PartKind.Ink, new PartOpts(size: 0.07f, grav: -9f, max: 0.6f));
                 }
                 if (d.t > d.warn + 0.5f) drops.RemoveAt(i);
             }
@@ -743,11 +775,11 @@ namespace Game.FinalBoss
 
             if (pillarT >= 0)
             {
-                // ink spike shooting out of the floor with a red core, side spikes, then sinking back
+                // red spike shooting out of the floor (dark red body, bright core), side spikes, then sinking back
                 float k = pillarT / PillarLife;
                 float h = 3.3f * (k < 0.2f ? k / 0.2f : 1f) * (k > 0.6f ? 1f - (k - 0.6f) / 0.4f * 0.7f : 1f);
                 float a = k > 0.6f ? 1f - (k - 0.6f) / 0.4f : 1f;
-                var ink = new Color(0.02f, 0.02f, 0.03f, a);
+                var ink = new Color(Palette.RedDark.r, Palette.RedDark.g, Palette.RedDark.b, a);
                 var red = new Color(Palette.Red.r, Palette.Red.g, Palette.Red.b, 0.9f * a);
                 g.Tri(new Vector2(pillarX - 0.55f, floorY), new Vector2(pillarX + 0.55f, floorY), new Vector2(pillarX + 0.05f, floorY + h), ink);
                 g.Tri(new Vector2(pillarX - 0.18f, floorY), new Vector2(pillarX + 0.18f, floorY), new Vector2(pillarX, floorY + h * 0.82f), red);
@@ -771,14 +803,14 @@ namespace Game.FinalBoss
                         // the drop falls in the last part of the warning
                         float f = (k - 0.55f) / 0.45f;
                         float y = Mathf.Lerp(d.gy + 6f, d.gy, f * f);
-                        g.Line(new Vector2(d.x, y + 0.9f), new Vector2(d.x, y), (d.big ? 0.32f : 0.16f), new Color(0.02f, 0.02f, 0.03f, 0.95f));
-                        g.Circle(new Vector2(d.x, y), d.big ? 0.22f : 0.12f, new Color(0.02f, 0.02f, 0.03f, 1f), 12);
+                        g.Line(new Vector2(d.x, y + 0.9f), new Vector2(d.x, y), (d.big ? 0.32f : 0.16f), new Color(Palette.Red.r, Palette.Red.g, Palette.Red.b, 0.95f));
+                        g.Circle(new Vector2(d.x, y), d.big ? 0.22f : 0.12f, Palette.Red, 12);
                     }
                 }
                 else
                 {
                     float f = Mathf.Clamp01((d.t - d.warn) / 0.5f);
-                    g.Ellipse(new Vector2(d.x, d.gy + 0.02f), (d.big ? 1.3f : 0.7f) * (1 + f * 0.3f), 0.1f, new Color(0.02f, 0.02f, 0.03f, 0.9f * (1 - f)));
+                    g.Ellipse(new Vector2(d.x, d.gy + 0.02f), (d.big ? 1.3f : 0.7f) * (1 + f * 0.3f), 0.1f, new Color(Palette.Red.r, Palette.Red.g, Palette.Red.b, 0.9f * (1 - f)));
                 }
             }
 
@@ -797,7 +829,7 @@ namespace Game.FinalBoss
 
             if (vortex != null)
             {
-                // ink streaks spiralling in toward the boss
+                // red streaks spiralling in toward the boss (the pull leads into the red burst)
                 float k = Mathf.Min(1, vortex.t / 0.3f);
                 for (int i = 0; i < 10; i++)
                 {
@@ -805,7 +837,7 @@ namespace Game.FinalBoss
                     float rr = 3.6f - Mathf.Repeat(real * 2.6f + i * 0.37f, 3f);
                     var a0 = vortex.c + new Vector2(Mathf.Cos(ang), Mathf.Sin(ang) * 0.45f) * rr;
                     var a1 = vortex.c + new Vector2(Mathf.Cos(ang + 0.5f), Mathf.Sin(ang + 0.5f) * 0.45f) * (rr - 0.5f);
-                    g.Line(a0, a1, 0.05f, new Color(0.02f, 0.02f, 0.03f, 0.7f * k));
+                    g.Line(a0, a1, 0.05f, new Color(Palette.Red.r, Palette.Red.g, Palette.Red.b, 0.6f * k));
                 }
                 g.Arc(vortex.c, 1.1f + Mathf.Sin(real * 12) * 0.08f, 0, Mathf.PI * 2, 0.04f, new Color(Palette.Red.r, Palette.Red.g, Palette.Red.b, 0.45f * k), 0.45f);
             }

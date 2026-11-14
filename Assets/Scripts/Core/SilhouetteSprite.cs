@@ -155,6 +155,26 @@ namespace Game.Core
             return r;
         }
 
+        /// <summary>
+        /// A frozen copy of the current frame's effect art (the sheet's fx), filled with <paramref name="color"/>;
+        /// null when this frame has none. Used by the final boss's echoes.
+        /// </summary>
+        public SpriteRenderer SnapshotFx(Color color)
+        {
+            Build();
+            var a = sheet ? sheet.Get(Anim) : null;
+            var spr = a != null && a.fx.Length > 0 ? a.fx[Mathf.Min(Frame, a.fx.Length - 1)] : null;
+            if (!spr) return null;
+            var go = new GameObject("SnapshotFx");
+            go.transform.SetPositionAndRotation(transform.position, transform.rotation);
+            go.transform.localScale = transform.lossyScale;
+            var r = go.AddComponent<SpriteRenderer>();
+            r.sprite = spr; r.flipX = (Facing < 0) != sheet.facesLeft;
+            r.sharedMaterial = fillMat ? fillMat : plainMat;
+            r.sortingLayerName = sortingLayer; r.sortingOrder = fx.sortingOrder; r.color = color;
+            return r;
+        }
+
         /// <summary>Raise this character above the others (the execution cinematic draws its pair on top).</summary>
         public void SetSortingBoost(int boost)
         {

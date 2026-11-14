@@ -397,6 +397,9 @@ namespace Game.Enemies
                 Motor.Vy = 10.2f; onGround = false;
             }
             else if (a.lunge != 0) vx = Facing * a.lunge;
+            // show the active frame at once: a hit's hitstop would otherwise hold the last windup frame
+            // (and hide the slash art drawn on the active frame) until the next tick
+            if (!a.leap) Anim(a.anim, a.af.x);
             Sfx.Swing(a.red, true);
             var hand = new Vector2(feet.x + Facing * H * 0.2f, feet.y + H * 0.62f);
             var aim = new Vector2(pf.x, pf.y + 0.9f); // the player's chest

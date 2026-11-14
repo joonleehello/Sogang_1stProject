@@ -63,5 +63,28 @@
             "pivotX": 0.5118,
             "pivotY": 0.1655
         }
+    ],
+    "fx": [
+        {
+            "name": "atk1",
+            "file": "FinalBoss_atk1fx_22f_499x402.png",
+            "frames": 22,
+            "cellW": 499,
+            "cellH": 402,
+            "cols": 8,
+            "pivotX": 0.7591,
+            "pivotY": 0.0249
+        },
+        {
+            "name": "atk2",
+            "file": "FinalBoss_atk2fx_2f_759x512.png",
+            "frames": 2,
+            "firstFrame": 15,
+            "cellW": 759,
+            "cellH": 512,
+            "cols": 2,
+            "pivotX": 0.4829,
+            "pivotY": 0.0383
+        }
     ]
 }

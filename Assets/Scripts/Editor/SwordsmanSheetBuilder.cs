@@ -65,13 +65,43 @@ namespace Game.EditorTools
                 var sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()
                     .OrderBy(s => int.Parse(s.name.Substring(s.name.LastIndexOf('_') + 1))).ToArray();
                 float rate = anim == "walk" ? WalkRate : 1f;
-                sheet.anims.Add(new CharacterSheet.Anim { name = GameName(anim), body = sprites, rate = rate });
+                var fx = SliceFx(anim, n, log);
+                sheet.anims.Add(new CharacterSheet.Anim { name = GameName(anim), body = sprites, fx = fx, rate = rate });
                 log.AppendLine($"{GameName(anim)} ({anim}): {sprites.Length} frames, {cols}x{rows} grid of {cw}x{ch} ({w}x{h}), import max {imp.maxTextureSize}, rate {rate}");
             }
             EditorUtility.SetDirty(sheet);
             AssetDatabase.SaveAssets();
             Debug.Log("[Game] swordsman sheet\n" + log);
             return log.ToString();
+        }
+
+        /// <summary>
+        /// Effect overlay for one animation: fx/Enemy_Swardman_{anim}_effect_{n}f_{cell}..png, the team's white
+        /// slash art drawn on the same 1000 px cells, so it is sliced exactly like the body and lines up with it.
+        /// Drawn on top of the body during the attack's active frames (red attacks fill it red).
+        /// </summary>
+        static Sprite[] SliceFx(string anim, int bodyFrames, System.Text.StringBuilder log)
+        {
+            string fxDir = Dir + "/fx";
+            if (!Directory.Exists(fxDir)) return new Sprite[0];
+            var re = new Regex($@"^Enemy_Swardman_{anim}_effect_(\d+)f_(\d+)x(\d+)", RegexOptions.IgnoreCase);
+            foreach (var path in Directory.GetFiles(fxDir, "*.png").Select(p => p.Replace('\\', '/')).OrderBy(p => p))
+            {
+                var m = re.Match(Path.GetFileName(path));
+                if (!m.Success) continue;
+                int n = int.Parse(m.Groups[1].Value), cw = int.Parse(m.Groups[2].Value), ch = int.Parse(m.Groups[3].Value);
+                if (n != bodyFrames) throw new System.Exception($"{path}: {n} effect frames for {bodyFrames} body frames");
+                var imp = (TextureImporter)AssetImporter.GetAtPath(path);
+                imp.GetSourceTextureWidthAndHeight(out int w, out int h);
+                int cols = w / cw;
+                if (w % cw != 0 || h % ch != 0 || cols * (h / ch) < n)
+                    throw new System.Exception($"{path}: {w}x{h} does not hold {n} cells of {cw}x{ch}");
+                Slice(imp, path, n, cw, ch, cols, h);
+                log.AppendLine($"  fx: {Path.GetFileName(path)}");
+                return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()
+                    .OrderBy(s => int.Parse(s.name.Substring(s.name.LastIndexOf('_') + 1))).ToArray();
+            }
+            return new Sprite[0];
         }
 
 #pragma warning disable 618 // TextureImporter.spritesheet, as AssetBuilder.Slice

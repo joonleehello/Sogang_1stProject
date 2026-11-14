@@ -24,7 +24,14 @@ MonoBehaviour:
     - {fileID: 5633068112543300187, guid: f7bee3c3d9ac010428da331a70e0b3e7, type: 3}
     - {fileID: 1344172196122887755, guid: f7bee3c3d9ac010428da331a70e0b3e7, type: 3}
     - {fileID: 8079641574716696325, guid: f7bee3c3d9ac010428da331a70e0b3e7, type: 3}
-    fx: []
+    fx:
+    - {fileID: 4714970231231791399, guid: acec14c16c63a164dac7609225347826, type: 3}
+    - {fileID: -6831393246149689364, guid: acec14c16c63a164dac7609225347826, type: 3}
+    - {fileID: -2973246285478579184, guid: acec14c16c63a164dac7609225347826, type: 3}
+    - {fileID: -7782815003687738944, guid: acec14c16c63a164dac7609225347826, type: 3}
+    - {fileID: -2984254278624520727, guid: acec14c16c63a164dac7609225347826, type: 3}
+    - {fileID: 7876489707705454908, guid: acec14c16c63a164dac7609225347826, type: 3}
+    - {fileID: 7590452363175501338, guid: acec14c16c63a164dac7609225347826, type: 3}
     rate: 1
   - name: atk2
     body:
@@ -36,7 +43,15 @@ MonoBehaviour:
     - {fileID: -7530821557872798742, guid: 965b010bf8b748b4aaa7d292910a972e, type: 3}
     - {fileID: 1248704158613821377, guid: 965b010bf8b748b4aaa7d292910a972e, type: 3}
     - {fileID: 7416965820321233397, guid: 965b010bf8b748b4aaa7d292910a972e, type: 3}
-    fx: []
+    fx:
+    - {fileID: -8908590079057528464, guid: c2976298ba0050a4eb70dee66e26f6cd, type: 3}
+    - {fileID: 1093260853474187288, guid: c2976298ba0050a4eb70dee66e26f6cd, type: 3}
+    - {fileID: 3374824714904778930, guid: c2976298ba0050a4eb70dee66e26f6cd, type: 3}
+    - {fileID: 771393079402539582, guid: c2976298ba0050a4eb70dee66e26f6cd, type: 3}
+    - {fileID: -4809505498721034871, guid: c2976298ba0050a4eb70dee66e26f6cd, type: 3}
+    - {fileID: -6531657182521631664, guid: c2976298ba0050a4eb70dee66e26f6cd, type: 3}
+    - {fileID: 9028656173512667488, guid: c2976298ba0050a4eb70dee66e26f6cd, type: 3}
+    - {fileID: -1653270432685454254, guid: c2976298ba0050a4eb70dee66e26f6cd, type: 3}
     rate: 1
   - name: death
     body:

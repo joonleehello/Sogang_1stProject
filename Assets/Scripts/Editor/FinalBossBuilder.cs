@@ -29,8 +29,10 @@ namespace Game.EditorTools
         const string DuelScene = "Assets/Scenes/Duel.unity";
         const string TrainingScene = "Assets/Scenes/FinalBossTraining.unity";
 
-        [System.Serializable] class Layout { public float ppu; public bool facesLeft, painted; public List<AnimLayout> anims; }
-        [System.Serializable] class AnimLayout { public string name, file; public int frames, cellW, cellH, cols; public float pivotX, pivotY; }
+        /// <param name="fx">Effect overlays (white slash art) per animation, cut the same way as the body so they line up.</param>
+        [System.Serializable] class Layout { public float ppu; public bool facesLeft, painted; public List<AnimLayout> anims, fx; }
+        /// <param name="firstFrame">fx only: the animation frame the sheet's first cell belongs to (a sheet may cover just a few frames).</param>
+        [System.Serializable] class AnimLayout { public string name, file; public int frames, cellW, cellH, cols, firstFrame; public float pivotX, pivotY; }
 
         /// <summary>Walk frame-rate multiplier on the AI's 12 fps: 58 frames at 2.5x = 30 fps, a slow ~1.9 s stride cycle.</summary>
         const float WalkRate = 2.5f;
@@ -54,6 +56,20 @@ namespace Game.EditorTools
                 sheet.anims.Add(new CharacterSheet.Anim { name = a.name, body = sprites, rate = a.name == "run" ? WalkRate : 1f });
                 log.AppendLine($"{a.name}: {sprites.Length} frames ({a.file})");
             }
+            if (layout.fx != null)
+                foreach (var f in layout.fx)
+                {
+                    var anim = sheet.anims.Find(x => x.name == f.name);
+                    if (anim == null) { log.AppendLine($"fx {f.name}: no such animation, skipped"); continue; }
+                    string path = ArtDir + "/" + f.file;
+                    Slice(path, f, layout.ppu);
+                    var cells = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()
+                        .OrderBy(s => int.Parse(s.name.Substring(s.name.LastIndexOf('_') + 1))).ToArray();
+                    // indexed by animation frame; frames without art stay empty (nothing drawn)
+                    anim.fx = new Sprite[Mathf.Max(anim.body.Length, f.firstFrame + cells.Length)];
+                    for (int i = 0; i < cells.Length; i++) anim.fx[f.firstFrame + i] = cells[i];
+                    log.AppendLine($"{f.name} fx: {cells.Length} cells from frame {f.firstFrame} ({f.file})");
+                }
             EditorUtility.SetDirty(sheet);
 
             if (!AssetDatabase.IsValidFolder(DefDir)) AssetDatabase.CreateFolder("Assets/Resources", "FinalBoss");

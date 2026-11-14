@@ -36,6 +36,7 @@ namespace Game.Enemies
                     d.attacks = new List<EnemyAttack>
                     {
                         A("shuriken", false, 0.45f, 0.05f, 0.5f, R(0, 0, 0, 0), 10, "atk1", F(0, 0), F(1, 1), F(1, 1), G(180, 700), weight: 3, proj: EnemyProj.Shuriken, noFx: true),
+                        // shares the swordsman sheet, so the jab shows the swordsman's atk1 slash art too
                         A("jab", false, 0.38f, 0.08f, 0.45f, R(0, 120, -130, -30), 10, "atk1", F(0, 4), F(5, 5), F(6, 6), G(0, 140), lunge: 260, weight: 2),
                     };
                     break;
@@ -104,12 +105,8 @@ namespace Game.Enemies
                 var follow = thrust.Clone(); follow.id = "eliteThrust"; follow.eliteOnly = true; follow.weight = 0;
                 follow.wind = 0.65f; follow.rec = 0.85f; follow.range = new Vector2(0.65f, 3f);
                 d.attacks.Add(delayed); d.attacks.Add(follow);
-                // Existing ninja active-frame FX alpha bounds, measured from the source PNGs
-                // (220 px/u, feet pivot 112,12). Fit the effect rather than extending invisible damage.
-                foreach (var a in d.attacks)
-                    a.fxBounds = a.anim == "atk1"
-                        ? new Vector4(-32f / 220, 343f / 220, 5f / 220, 240f / 220)
-                        : new Vector4(-28f / 220, 355f / 220, 5f / 220, 336f / 220);
+                // The hand-drawn sheet carries its own slash art (Art/Characters/swordsman/fx), drawn on the
+                // same cells as the body: shown as painted, not stretched to the blade box (fxBounds left at 0).
             }
             if (d.kind == EnemyKind.Monk) d.Find("smash").rec = 1.05f;
             if (d.kind == EnemyKind.Leaper)
