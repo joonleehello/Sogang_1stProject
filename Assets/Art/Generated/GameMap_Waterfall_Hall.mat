@@ -25,7 +25,7 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Bottom: -54.2
+    - _Bottom: -54.5
     - _Distort: 0.022
     - _Glow: 1.25
     - _Opacity: 0.9

@@ -39,7 +39,7 @@ namespace Game.EditorTools
             // shots wait for play mode to be running
             var line = pending[0].Trim();
             var a = line.Split(' ');
-            if ((a[0] == "shot" || a[0] == "scenario") && !EditorApplication.isPlaying) return;
+            if ((a[0] == "shot" || a[0] == "scenario" || a[0] == "qarun" || a[0] == "qajump") && !EditorApplication.isPlaying) return;
             pending.RemoveAt(0);
             try
             {
@@ -50,6 +50,9 @@ namespace Game.EditorTools
                         try { Write("build " + EditorApplication.ExecuteMenuItem("Tools/Game/Build Game Map Scene")); }
                         finally { StageBuilder.SkipConfirm = false; }
                         break;
+                    case "qa": MapQA.Run(); Write("qa"); break;
+                    case "qarun": QARunner.Start(); Write("qarun"); break;
+                    case "qajump": QARunner.StartJumps(); Write("qajump"); break;
                     case "rebake":
                     {
                         var ml = Object.FindFirstObjectByType<Game.Stages.MapLook>();

@@ -16,6 +16,10 @@ namespace Game.Dev
         public struct Shot { public float tx, ty; public string file; public float face; }
 
         public static bool Done = true;
+        /// <summary>Ends a running Record early (the QA runner records until its route is done).</summary>
+        public static bool StopRec;
+        /// <summary>Record frames as JPEG (long QA runs) instead of PNG.</summary>
+        public static bool Jpeg;
         public static string Log = "";
 
         public static void Run(List<Shot> shots, float settle = 1.2f, int w = 1920, int h = 1080)
@@ -41,7 +45,8 @@ namespace Game.Dev
             var rt = RenderTexture.GetTemporary(w, h, 24, RenderTextureFormat.ARGB32);
             var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
             var csv = new System.Text.StringBuilder("frame,t,camX,camY,feetX,feetY,vx,vy,grounded\n");
-            while (Time.realtimeSinceStartup < end)
+            StopRec = false;
+            while (Time.realtimeSinceStartup < end && !StopRec)
             {
                 yield return new WaitForEndOfFrame();
                 if (Time.realtimeSinceStartup < next) continue;
@@ -56,7 +61,8 @@ namespace Game.Dev
                 var cp = cam.transform.position;
                 if (pl) csv.AppendFormat(System.Globalization.CultureInfo.InvariantCulture, "{0},{1:0.000},{2:0.000},{3:0.000},{4:0.000},{5:0.000},{6:0.00},{7:0.00},{8}\n",
                     n, Time.realtimeSinceStartup, cp.x, cp.y, pl.Feet.x, pl.Feet.y, pl.Motor.Vx, pl.Motor.Vy, pl.Motor.OnGround ? 1 : 0);
-                File.WriteAllBytes(Path.Combine(folder, $"frame_{n++:00000}.png"), tex.EncodeToPNG());
+                if (Jpeg) File.WriteAllBytes(Path.Combine(folder, $"frame_{n++:00000}.jpg"), tex.EncodeToJPG(82));
+                else File.WriteAllBytes(Path.Combine(folder, $"frame_{n++:00000}.png"), tex.EncodeToPNG());
             }
             File.WriteAllText(Path.Combine(folder, "track.csv"), csv.ToString());
             RenderTexture.ReleaseTemporary(rt);

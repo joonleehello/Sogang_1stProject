@@ -179,13 +179,14 @@ namespace Game.EditorTools
             // 아래 통로, the thicket, 숨은 골짜기
             d.Carve(66, 125, 64, 11);
             d.Block("thicket", 130, 125, 1, 11);
+            d.Carve(130, 125, 1, 11);   // the thicket stands in the open: cut it and the way into the valley is clear
             d.Carve(131, 125, 62, 11); d.Carve(145, 118, 48, 7); d.Carve(158, 110, 34, 8);
             d.Carve(140, 136, 30, 1); // pool basin in the valley
             d.Prop("비밀 NPC", 176, 136, 1.2f, 1.6f);
             // 도약병 굴, climbed through a gap in its floor and a one-way plank at the shrine level
             d.Carve(81, 107, 43, 17); d.Carve(118, 124, 6, 1);
             d.Plat(118, 132.8f, 6); d.Plat(118, 129.6f, 6); d.Plat(118, 126.4f, 6);
-            d.Plat(118, 123f, 6); d.Plat(110, 119.6f, 6); d.Plat(102, 116.2f, 6); d.Plat(94, 112.8f, 6); d.Plat(100, 109.4f, 6);
+            d.Plat(118, 123f, 6); d.Plat(110, 119.6f, 6); d.Plat(102, 116.2f, 6); d.Plat(96, 112.8f, 6); d.Plat(100, 109.4f, 6); // 113 plank reaches out under the shrine floor gap: under the slab the head hit it on the jump up
             d.Carve(100, 106, 10, 1); d.Plat(100, 106, 10);   // the gap sits right over the last plank
             // 중간 사당 + 중간보스, then the hatch up to the surface (planks appear after the mid boss)
             d.Carve(92, 90, 50, 16);
@@ -201,7 +202,7 @@ namespace Game.EditorTools
             d.Check(8, 42); d.Check(78, 136); d.ShrineAt(97, 106);
             d.Arena("A", B(30, 30, 3, 6), min: 24.5f, max: 61.5f, floor: 36, waves: "thrower thrower");
             d.Arena("B", B(76, 32, 3, 10), min: 70, max: 131.5f, floor: 42, waves: "monk leaper | thrower swordsman");
-            d.Arena("C", B(84, 126, 3, 10), min: 66.5f, max: 129.5f, floor: 136, waves: "monk thrower", reveal: "fire");
+            d.Arena("C", B(84, 126, 3, 10), min: 77.5f, max: 129.5f, floor: 136, waves: "monk thrower", reveal: "fire");
             d.Arena("D", B(84, 117, 3, 7), min: 81.5f, max: 123.5f, floor: 124, waves: "leaper thrower");
             d.Arena("M", B(108, 92, 2, 14), min: 107, max: 141.5f, floor: 106, waves: "", boss: true, endsRun: false, opensGate: true,
                 switchOn: new[] { "hatch0", "hatch1", "hatch2", "hatch3", "hatch4", "hatch5", "hatch6", "hatch7", "hatch8", "hatch9", "hatch10", "hatch11", "hatch12", "hatch13", "hatch14", "hatch15", "hatch16", "hatch17", "hatch18" });
@@ -367,9 +368,9 @@ namespace Game.EditorTools
                 if (d.scene == "GameMap")
                 {
                     // pools: the lip sits a little above the room floor, the basin (carved one tile deeper) holds the deep part
-                    var pool = GameMapLook.AddWater(zbt, "Training", 6 * T, 76 * T, -136 * T + 0.2f, -137 * T);
-                    GameMapLook.AddWaterfall(zbt, "Hall", 65.8f * T, 2.0f, -99 * T, -136 * T + 0.2f, pool);
-                    GameMapLook.AddWater(zbt, "Valley", 131 * T, 193 * T, -136 * T + 0.2f, -137 * T);
+                    var pool = GameMapLook.AddWater(zbt, "Training", 12 * T - 0.3f, 74 * T + 0.3f, -136 * T - 0.1f, -137 * T, 0.12f); // in the pool between its banks, its surface just under the bank tops: no water slab lying on dry floor
+                    GameMapLook.AddWaterfall(zbt, "Hall", 65.8f * T, 2.0f, -99 * T, -136 * T - 0.1f, pool);
+                    GameMapLook.AddWater(zbt, "Valley", 145 * T - 0.3f, 175 * T + 0.3f, -136 * T - 0.1f, -137 * T, 0.12f);
                     GameMapLook.AddWater(zbt, "Stream", 10 * T, 18 * T, -42 * T - 0.38f, -45 * T, 0.1f, 0.55f);
                     GameMapLook.AddShaftLight(zbt, "Lift", 66 * T, -42 * T - 4f, 2.4f, 9f, new Color(1f, 0.95f, 0.75f, 0.32f)); // reaches well down the long shaft
                     GameMapLook.AddShaftLight(zbt, "Hatch", 139 * T, -42 * T, 2.4f, 4f, new Color(1f, 0.95f, 0.75f, 0.26f));

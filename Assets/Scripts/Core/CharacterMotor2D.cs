@@ -24,6 +24,8 @@ namespace Game.Core
         public bool useGravity = true;
         [Tooltip("Stop at ledge edges instead of walking off (enemies keep to their floor).")]
         public bool edgeStop;
+        [Tooltip("Walk up a ledge this high (u) without jumping. 0 = off (enemies); the player steps one tile.")]
+        public float stepUp;
 
         public LayerMask groundMask;
         public LayerMask oneWayMask;
@@ -48,6 +50,7 @@ namespace Game.Core
         readonly System.Collections.Generic.List<Collider2D> dropIgnored = new();
         PreStep pre;
         readonly ContactPoint2D[] supportContacts = new ContactPoint2D[16];
+        readonly ContactPoint2D[] seamContacts = new ContactPoint2D[16];
 
         public int TickOrder => Core.TickOrder.Motors;
 
@@ -116,6 +119,44 @@ namespace Game.Core
 
         public bool Dropping => GameClock.Now < dropUntil;
 
+        /// <summary>
+        /// A ledge no higher than <see cref="stepUp"/> right ahead (rock only): lift the feet onto it so a one-tile
+        /// rise in the floor (out of a pool, a rough floor) is walked up instead of stopping the body dead.
+        /// </summary>
+        void StepUp(float dir)
+        {
+            var pos = Body.position;
+            float front = pos.x + dir * (width * 0.5f + 0.03f);
+            // blocked at shin height, open above the step for the whole body
+            // (probed from just above the feet: a plank set a hair below the rock beside it leaves a lip of a few
+            // hundredths that stopped the body dead)
+            // a seam where a plank meets rock at exactly the same height: no lip at all, yet the solver reports the
+            // edge of the next collider as a wall at the feet (stuck walking off the start footbridge). Ride over it.
+            // (only where the way ahead is open above the feet: against a real wall the contacts look the same)
+            bool open = !Physics2D.OverlapArea(new Vector2(front - 0.02f, pos.y + 0.07f), new Vector2(front + 0.06f * dir, pos.y + 0.5f), groundMask);
+            int nc = open ? Collider.GetContacts(seamContacts) : 0;
+            for (int i = 0; i < nc; i++)
+            {
+                var c = seamContacts[i];
+                if (Mathf.Abs(c.normal.x) > 0.9f && Mathf.Sign(c.normal.x) == -dir && c.point.y < pos.y + 0.06f)
+                {
+                    pos.y += 0.05f; pos.x += dir * 0.04f;
+                    Body.position = pos; transform.position = pos;
+                    return;
+                }
+            }
+            var shin = Physics2D.OverlapArea(new Vector2(front - 0.02f, pos.y + 0.012f), new Vector2(front + 0.02f, pos.y + Mathf.Min(0.16f, stepUp)), groundMask);
+            if (!shin) return;
+            var hit = Physics2D.Raycast(new Vector2(front + dir * 0.02f, pos.y + stepUp + 0.02f), Vector2.down, stepUp + 0.02f, groundMask);
+            if (!hit || hit.point.y <= pos.y + 0.004f) return;
+            float rise = hit.point.y - pos.y;
+            var room = Physics2D.OverlapBox(new Vector2(pos.x + dir * 0.06f, pos.y + rise + Skin + height * 0.5f + 0.02f), new Vector2(width * 0.96f, height - 0.04f), 0, groundMask);
+            if (room) return;
+            pos.y += rise + 0.01f;
+            pos.x += dir * 0.06f;
+            Body.position = pos; transform.position = pos;
+        }
+
         /// <summary>Is there floor (solid or platform) right under (x, feet y)?</summary>
         public bool HasSupportAt(float x) => LevelQuery.HasSupport(new Vector2(x, Body.position.y), Dropping);
 
@@ -135,6 +176,7 @@ namespace Game.Core
                 float ahead = Body.position.x + Mathf.Sign(v.x) * (width * 0.5f * 0.6f + Mathf.Abs(v.x) * dt);
                 if (!LevelQuery.HasSupport(new Vector2(ahead, Body.position.y), false)) v.x = 0;
             }
+            if (stepUp > 0 && OnGround && Mathf.Abs(v.x) > 0.05f && v.y <= 0.01f) StepUp(Mathf.Sign(v.x));
             Body.linearVelocity = v;
             fallSpeed = -v.y;
         }

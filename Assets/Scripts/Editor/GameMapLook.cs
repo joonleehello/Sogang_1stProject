@@ -247,6 +247,9 @@ namespace Game.EditorTools
             if (!liftProp || !plank) return;
             var ride = liftProp.gameObject.AddComponent<LiftRide>();
             ride.plank = plank; ride.topY = topY; ride.bottomY = bottomY;
+            // the lift deck is solid: down + jump on it used to drop you into the slot under it (bottom) or down
+            // the whole shaft (top)
+            plank.solid = true; plank.Configure();
             float x = plank.transform.position.x;
             ride.ropeX0 = x - plank.width * 0.42f; ride.ropeX1 = x + plank.width * 0.42f;
             ride.beamY = topY + 2.3f;
@@ -661,8 +664,10 @@ namespace Game.EditorTools
                     bool cave = wy < surfaceY - 0.6f;
                     if (floor && rnd.NextDouble() < 0.8)
                     {
-                        if (!cave) Put("gm_fg_ferns", new Vector2(tx * T, wy - 1.9f), R(3.6f, 5.0f), false, new Color(0.16f, 0.2f, 0.15f, 1f), 0.4f);
-                        else Put("gm_fg_boulders", new Vector2(tx * T, wy - 1.3f), R(3.0f, 4.2f), false, new Color(0.16f, 0.2f, 0.27f, 1f), 0.4f);
+                        // (no dark fern clumps hung in front of the forest soil: with parallax they read as black grass
+                        // dropping off the ledges)
+                        // (no boulder clumps on cave floors either: on thin ledges and bridges their parallax carried them
+                        // off the floor into open air below it, as a floating black rock)
                         // (no hanging leaf canopies: the picture's top is cut straight, and with parallax it drifted down
                         // into view on high ground as a floating dark clump with a hard blurred top edge)
                     }

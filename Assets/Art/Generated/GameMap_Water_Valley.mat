@@ -29,13 +29,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Band: 0.2
-    - _Depth: 0.5999985
+    - _Band: 0.12
+    - _Depth: 0.5
     - _Distort: 0.006
-    - _Top: -54.2
+    - _Top: -54.5
     - _Wave: 0.025
-    - _X0: 52.4
-    - _X1: 77.200005
+    - _X0: 57.7
+    - _X1: 70.3
     m_Colors:
     - _Deep: {r: 0.01, g: 0.06, b: 0.14, a: 0.93}
     - _Line: {r: 0.7, g: 1.3, b: 1.3, a: 1}

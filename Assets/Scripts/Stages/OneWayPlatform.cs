@@ -29,8 +29,11 @@ namespace Game.Stages
             var eff = GetComponent<PlatformEffector2D>();
             if (!eff) eff = gameObject.AddComponent<PlatformEffector2D>();
             eff.useOneWay = true; eff.surfaceArc = 140f; eff.useSideFriction = false; eff.useSideBounce = false; // 180 also caught the plank ends from the side: jumping past a plank snagged on it
-            col.usedByEffector = !solid;
-            eff.enabled = !solid;
+            // a solid deck keeps the one-way effector too: as a plain box its side caught the player walking onto
+            // it from floor flush with its top (stuck at the start footbridge). Being on layer Ground is what stops
+            // down + jump from dropping through it.
+            col.usedByEffector = true;
+            eff.enabled = true;
 
             art = StageArt.Child(transform, "Art", "prop_platform", "Terrain", 1);
             art.drawMode = SpriteDrawMode.Tiled;

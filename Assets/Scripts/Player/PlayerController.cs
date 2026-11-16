@@ -82,6 +82,7 @@ namespace Game.Player
         void Awake()
         {
             Motor = GetComponent<CharacterMotor2D>();
+            Motor.stepUp = 0.42f; // one tile: walking out of a pool or over a rough floor needs no jump
             var t = Tuning;
             Sprite = GetComponentInChildren<SilhouetteSprite>();
             if (!Sprite)

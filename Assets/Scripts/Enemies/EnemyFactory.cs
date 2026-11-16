@@ -38,7 +38,13 @@ namespace Game.Enemies
             float y = opts.y ?? LevelQuery.FloorBelow(new Vector2(x, py + 2f)) ?? py;
             var e = Build(def, new Vector2(x, y));
             e.Facing = pl ? (pl.Feet.x - x > 0 ? 1 : pl.Feet.x - x < 0 ? -1 : 1) : 1;
-            if (opts.drop) { e.Motor.Teleport(new Vector2(x, y + 7.2f)); e.Motor.Vy = -2f; e.Set("idle"); }
+            if (opts.drop)
+            {
+                e.Motor.Teleport(new Vector2(x, y + 7.2f)); e.Motor.Vy = -2f; e.Set("idle");
+                // fall through any bamboo plank on the way so it lands on the arena floor, not on a ledge above it
+                // (a leaper perched on the gate steps never came down and the arena never ended)
+                e.Motor.DropThrough(0.62f);
+            }
             else if (opts.idle) e.Set("idle");
             else e.Set("enter");
             return e;
