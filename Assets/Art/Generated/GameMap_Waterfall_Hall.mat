@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: GameMap_Waterfall_Hall
+  m_Shader: {fileID: 4800000, guid: 22a0e4b230d253b4098d72028788dc8f, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Bottom: -54.2
+    - _Distort: 0.022
+    - _Glow: 1.25
+    - _Opacity: 0.9
+    - _Soft: 0.14
+    - _Speed: 2.4
+    - _Top: -39.600002
+    - _X0: 25.320002
+    - _X1: 27.320002
+    m_Colors:
+    - _Color: {r: 0.22, g: 0.7, b: 0.8, a: 0.5}
+    - _Deep: {r: 0.05, g: 0.3, b: 0.42, a: 0.55}
+    - _Foam: {r: 0.93, g: 1, b: 1, a: 1}
+    - _FoamShade: {r: 0.55, g: 0.86, b: 0.92, a: 1}
+    - _FootCol: {r: 0.08, g: 0.34, b: 0.48, a: 1}
+    - _Hi: {r: 0.78, g: 1, b: 1, a: 1}
+    - _Line: {r: 0.7, g: 1.3, b: 1.3, a: 1}
+    - _Shadow: {r: 0.05, g: 0.2, b: 0.3, a: 1}
+    - _Shallow: {r: 0.2, g: 0.72, b: 0.78, a: 0.32}
+    - _Tint: {r: 0.12, g: 0.27, b: 0.32, a: 0.38}
+    - _TopCol: {r: 0.36, g: 0.78, b: 0.86, a: 1}
+    - _Wave: {r: 0.62, g: 0.95, b: 0.98, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

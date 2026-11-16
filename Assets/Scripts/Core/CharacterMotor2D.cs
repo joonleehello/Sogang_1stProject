@@ -45,6 +45,7 @@ namespace Game.Core
         public float Vy { get => Body.linearVelocity.y; set => Body.linearVelocity = new Vector2(Body.linearVelocity.x, value); }
 
         float dropUntil = -1, fallSpeed;
+        readonly System.Collections.Generic.List<Collider2D> dropIgnored = new();
         PreStep pre;
         readonly ContactPoint2D[] supportContacts = new ContactPoint2D[16];
 
@@ -94,6 +95,22 @@ namespace Game.Core
         {
             dropUntil = GameClock.Now + seconds;
             Collider.excludeLayers |= oneWayMask;
+            // excludeLayers alone left the standing contact with the plank in place (down + jump did nothing),
+            // so ignore the planks under the feet outright for the drop, and start the fall just below the
+            // plank's top so the one-way effector no longer treats the body as standing on it
+            var feet = Body.position;
+            var hits = Physics2D.OverlapBoxAll(feet + new Vector2(0, -0.07f), new Vector2(width * 0.9f, 0.16f), 0, oneWayMask);
+            foreach (var h in hits)
+            {
+                if (!h || h.isTrigger) continue;
+                Physics2D.IgnoreCollision(Collider, h, true);
+                dropIgnored.Add(h);
+            }
+            if (dropIgnored.Count > 0)
+            {
+                feet.y -= 0.16f;
+                Body.position = feet; transform.position = feet;
+            }
             OnGround = false;
         }
 
@@ -105,6 +122,11 @@ namespace Game.Core
         void Before(float dt)
         {
             if (!Dropping && (Collider.excludeLayers & oneWayMask) != 0) Collider.excludeLayers &= ~oneWayMask;
+            if (!Dropping && dropIgnored.Count > 0)
+            {
+                foreach (var c in dropIgnored) if (c) Physics2D.IgnoreCollision(Collider, c, false);
+                dropIgnored.Clear();
+            }
             Body.gravityScale = useGravity ? gravityMultiplier : 0f;
             var v = Body.linearVelocity;
             if (v.y < -maxFall) v.y = -maxFall;

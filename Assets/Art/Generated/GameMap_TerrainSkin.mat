@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: GameMap_TerrainSkin
+  m_Shader: {fileID: 4800000, guid: 0c10a005becbdcb4ebdcb89f8e22b44d, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _CeilC:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CeilS:
+        m_Texture: {fileID: 2800000, guid: 15aed73ba91a78f4490bb09fbbcbb546, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _LedgeC:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _LedgeS:
+        m_Texture: {fileID: 2800000, guid: 057a1da5afb2b6b4c8d5fd9f422524f6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RockTex:
+        m_Texture: {fileID: 2800000, guid: cbe89e23b006dfd4ebffd82c4d85e10c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SDF:
+        m_Texture: {fileID: 2800000, guid: 930399706fd3e6242b8ad947d8b669f1, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WallC:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WallS:
+        m_Texture: {fileID: 2800000, guid: 86a38f4077ebda947a905cb27f8c3750, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _CaveStrips: 0
+    - _EdgeNoise: 0.16
+    - _Fade: 1
+    - _InkDepth: 2.4
+    - _MossWidth: 0.13
+    - _RockScale: 0.22
+    - _ShadowAlpha: 0.45
+    - _ShadowWidth: 0.7
+    - _SolidOnly: 0
+    - _SurfaceY: -16.800001
+    m_Colors:
+    - _Bounce: {r: 0.25, g: 0.45, b: 0.55, a: 1}
+    - _CaveBase: {r: 0.075, g: 0.12, b: 0.17, a: 1}
+    - _CaveMoss: {r: 0.2, g: 0.7, b: 0.65, a: 1}
+    - _CaveRim: {r: 0.4, g: 0.9, b: 1, a: 1}
+    - _CeilCP: {r: 1.9, g: 0.43, b: 4.5037036, a: 0}
+    - _CeilSP: {r: 1.9, g: 0.43, b: 4.5037036, a: 0}
+    - _LedgeCP: {r: 1.25, g: 0.095, b: 4.4444447, a: 0}
+    - _LedgeSP: {r: 1.5, g: 0.135, b: 4.2548475, a: 0}
+    - _Mask: {r: 0, g: 0, b: 0, a: 0}
+    - _Rect: {r: -2.4, g: -58.4, b: 100.8, a: 60.8}
+    - _StripTintC: {r: 0.9, g: 0.95, b: 1, a: 1}
+    - _StripTintS: {r: 0.92, g: 0.95, b: 0.88, a: 1}
+    - _SurfBase: {r: 0.14, g: 0.15, b: 0.09, a: 1}
+    - _SurfMoss: {r: 0.45, g: 0.62, b: 0.2, a: 1}
+    - _SurfRim: {r: 1, g: 0.88, b: 0.58, a: 1}
+    - _WallCP: {r: 1.1, g: 0.0263, b: 3.204552, a: 0}
+    - _WallSP: {r: 1.1, g: 0.158, b: 4.2187266, a: 0}
+    - _Wet0: {r: 4.2, g: -18.25, b: 7, a: -17.380001}
+    - _Wet1: {r: 52.600002, g: -55.05, b: 77.00001, a: -54.4}
+    - _Wet2: {r: 2.6000001, g: -55.05, b: 30.2, a: -54.4}
+    - _Wet3: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

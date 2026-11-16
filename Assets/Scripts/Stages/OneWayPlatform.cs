@@ -13,21 +13,24 @@ namespace Game.Stages
         public float width = 2.4f;
         public const float Thickness = 0.12f;
         public SpriteRenderer art;
+        [Tooltip("Solid deck (layer Ground): no dropping through with down + jump. For bridges over water or pits.")]
+        public bool solid;
 
         public Box WorldBox { get { var p = (Vector2)transform.position; return new Box(p.x - width * 0.5f, p.y - Thickness, width, Thickness); } }
 
         /// <summary>Layer, collider, effector and the tiled picture (builder; safe to re-run).</summary>
         public void Configure()
         {
-            gameObject.layer = LayerMask.NameToLayer("OneWay");
+            gameObject.layer = LayerMask.NameToLayer(solid ? "Ground" : "OneWay");
             var col = GetComponent<BoxCollider2D>();
             if (!col) col = gameObject.AddComponent<BoxCollider2D>();
             col.size = new Vector2(width, Thickness);
             col.offset = new Vector2(0, -Thickness * 0.5f);
             var eff = GetComponent<PlatformEffector2D>();
             if (!eff) eff = gameObject.AddComponent<PlatformEffector2D>();
-            eff.useOneWay = true; eff.surfaceArc = 180f;
-            col.usedByEffector = true;
+            eff.useOneWay = true; eff.surfaceArc = 140f; eff.useSideFriction = false; eff.useSideBounce = false; // 180 also caught the plank ends from the side: jumping past a plank snagged on it
+            col.usedByEffector = !solid;
+            eff.enabled = !solid;
 
             art = StageArt.Child(transform, "Art", "prop_platform", "Terrain", 1);
             art.drawMode = SpriteDrawMode.Tiled;
