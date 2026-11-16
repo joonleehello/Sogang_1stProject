@@ -42,7 +42,7 @@ namespace Game.Stages
             if (oneWay)
             {
                 if (!eff) eff = gameObject.AddComponent<PlatformEffector2D>();
-                eff.useOneWay = true; eff.surfaceArc = 180f;
+                eff.useOneWay = true; eff.surfaceArc = 140f; eff.useSideFriction = false; eff.useSideBounce = false;
                 col.usedByEffector = true;
             }
             else if (eff)

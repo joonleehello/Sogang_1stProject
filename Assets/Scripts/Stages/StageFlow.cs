@@ -11,10 +11,11 @@ namespace Game.Stages
     /// </summary>
     public static class StageFlow
     {
-        public static readonly string[] Order = { "tutorial", "s1", "shrine1", "s2", "shrine2", "s3", "shrine3", "boss" };
+        /// <summary>The run: the training ground, then the one big map (mid boss and final boss inside). Stage 1-3, the shrine and the boss scenes stay in the project but are no longer on the way.</summary>
+        public static readonly string[] Order = { "tutorial", "map" };
         public const string TitleScene = "Title", DuelScene = "Duel";
         /// <summary>Build Settings order (Title first).</summary>
-        public static readonly string[] BuildScenes = { "Title", "Tutorial", "Stage1", "Shrine", "Stage2", "Stage3", "Boss", "Duel" };
+        public static readonly string[] BuildScenes = { "Title", "Tutorial", "GameMap", "Stage1", "Shrine", "Stage2", "Stage3", "Boss", "Duel" };
 
         /// <summary>Stage id the next loaded scene should run (set by <see cref="Go"/>).</summary>
         public static string Pending;
@@ -24,6 +25,7 @@ namespace Game.Stages
         public static string SceneFor(string id) => id switch
         {
             "tutorial" => "Tutorial",
+            "map" => "GameMap",
             "s1" => "Stage1",
             "s2" => "Stage2",
             "s3" => "Stage3",

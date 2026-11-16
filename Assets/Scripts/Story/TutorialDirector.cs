@@ -68,7 +68,7 @@ namespace Game.Story
                 // the last choice skips the training
                 var l = DialogueDb.Get("tut_intro")?.lines[line];
                 if (l != null && choice == l.choices.Count - 1 && DialogueBox.Instance)
-                    DialogueBox.Instance.Redirect("tut_skip", () => StageFlow.Go(nextStage));
+                    DialogueBox.Instance.Redirect("tut_skip", () => StageFlow.Go(StageFlow.NextOf("tutorial") ?? nextStage));
             });
         }
 

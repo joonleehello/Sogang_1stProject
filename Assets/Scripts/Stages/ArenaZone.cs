@@ -26,8 +26,12 @@ namespace Game.Stages
         public List<Wave> waves = new();
         [Tooltip("Spawns the boss (안개 장수 오보로) instead of waves; killing it ends the run.")]
         public bool boss;
+        [Tooltip("Boss arena only: killing the boss ends the run (the final boss). Off for a mid boss: the arena then finishes like any other.")]
+        public bool endsRun = true;
         [Tooltip("Finishing this arena opens the stage's exit gate.")]
         public bool opensGate;
+        [Tooltip("Blocks switched on once the arena is cleared (the platforms that appear after the mid boss).")]
+        public List<SwitchBlock> switchOnDone = new();
         [Tooltip("Hidden pickups that appear once the arena is cleared.")]
         public List<Pickup> revealOnDone = new();
 

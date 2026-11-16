@@ -128,7 +128,7 @@ namespace Game.Stages
             World.LevelBottom = info.Bottom;
             var th = Palette.At(theme);
             World.Rim = th.rim;
-            if (World.Camera) { World.Camera.levelTop = 0; World.Camera.levelBottom = info.Bottom; }
+            if (World.Camera) { World.Camera.levelTop = 0; World.Camera.levelBottom = info.Bottom - World.Camera.bottomMargin; }
             if (parallax) { parallax.theme = theme; parallax.light = true; parallax.levelTop = 0; }
             Sfx.StartAmbient(theme > 1.5f);
 

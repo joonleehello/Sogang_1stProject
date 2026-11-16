@@ -20,16 +20,26 @@ namespace Game.Stages
             var ar = cur;
             if (ar.boss)
             {
-                if (bossSpawned && Gone(boss) && Over == null) Ending();
+                if (!bossSpawned || !Gone(boss)) return;
+                if (ar.endsRun) { if (Over == null) Ending(); return; }
+                // a mid boss: the arena finishes like any other and the boss bar goes away
+                boss = null; bossSpawned = false;
+                FinishArena(ar);
                 return;
             }
             foreach (var e in arenaFoes) if (!Gone(e)) return;
             arenaFoes.Clear();
             waveIdx++;
             if (waveIdx < ar.waves.Count) { SpawnWave(ar); return; }
+            FinishArena(ar);
+        }
+
+        void FinishArena(ArenaZone ar)
+        {
             ar.done = true; fighting = false; cur = null; World.Bounds = World.LevelBounds;
             Sfx.Reward();
             foreach (var pk in ar.revealOnDone) if (pk) pk.hidden = false;
+            foreach (var b in ar.switchOnDone) if (b) b.On = true;
             if (ar.opensGate && gate) gate.OpenGate();
         }
 
