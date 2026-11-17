@@ -23,6 +23,8 @@ namespace Game.Stages
         public StageInfo info;
         [Tooltip("Background layers. Found in the scene if empty.")]
         public Parallax parallax;
+        [Tooltip("Testing: the ultimate is usable in this scene without being unlocked (on in GameMap until the planner decides where it is earned).")]
+        public bool ultimateForTesting;
 
         // ---- read by the HUD
         /// <summary>Mode name shown top right.</summary>
@@ -183,6 +185,7 @@ namespace Game.Stages
             World.Passives.Clear();
             foreach (var s in RunState.Equipped) World.Passives.Add(s);
             if (RunState.Bought.Contains("parryHeal")) World.Passives.Add("parryHeal");
+            if (RunState.UltimateUnlocked || ultimateForTesting) World.Passives.Add(RunState.UltimatePassive);
         }
 
         void SpawnOathFoe()

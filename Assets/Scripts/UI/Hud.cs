@@ -88,7 +88,7 @@ namespace Game.UI
         const string DefaultLegend =
             "이동 [이동]\n점프 [점프]   ([아래]+[점프] 발판 내려가기)\n베기 [베기]   (공중에서 [아래]+[베기] 내려찍기)\n" +
             "튕겨내기 [튕겨내기]   (방향키와 함께 누르면 그쪽으로, 누르고 있으면 막기)\n회피 [회피] / Shift\n" +
-            "부적 던지기 [부적], 특수 부적 [특수부적]\n처형, 사당, 결투 받기 [처형]\n환약 [환약]\n행낭 [행낭], 메뉴 [메뉴]";
+            "부적 던지기 [부적], 특수 부적 [특수부적]\n처형, 사당, 결투 받기 [처형]\n환약 [환약]\n궁극기 [궁극기] (해금 후)\n행낭 [행낭], 메뉴 [메뉴]";
 
         void Awake() => Init();
 
@@ -257,7 +257,14 @@ namespace Game.UI
             string s1, s2;
             if (stage) (s1, s2) = camp.SlotNames();
             else { s1 = Seals.ElementName(Element.Basic); s2 = p.Slot2.HasValue ? Seals.ElementName(p.Slot2.Value) : null; }
-            UiUtil.Text(slots, $"I {s1}" + (!string.IsNullOrEmpty(s2) ? $"    O {s2}" : ""));
+            string ult = "";
+            if (p.UltUnlocked)
+            {
+                // the ultimate once it is unlocked: its key, then ready or the seconds left
+                float cd = p.UltCooldownLeft;
+                ult = $"    {GameInput.KeyName(Act.Ultimate)} 궁극기" + (cd > 0 ? $" {Mathf.CeilToInt(cd)}s" : "");
+            }
+            UiUtil.Text(slots, $"I {s1}" + (!string.IsNullOrEmpty(s2) ? $"    O {s2}" : "") + ult);
 
             UiUtil.Show(souls, stage);
             if (stage) UiUtil.Text(souls, $"魂 {RunState.Souls}");

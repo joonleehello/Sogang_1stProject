@@ -17,7 +17,7 @@ namespace Game.Player
             // the cinematic stops game time, so hold the execution pose here too
             if (State == "execute") Sprite.Set("atk1", 5);
 
-            bool blink = State != "dead" && gameNow < IframesUntil && State != "dodge" && State != "execute" && Mathf.FloorToInt(gameNow * 20) % 2 == 0;
+            bool blink = State != "dead" && gameNow < IframesUntil && State != "dodge" && State != "execute" && State != "ultimate" && Mathf.FloorToInt(gameNow * 20) % 2 == 0;
             float a = State == "dodge" ? 0.6f : blink ? 0.45f : 1f;
             var p = Feet;
             int side = Sgn(World.CamCenterX - p.x); if (side == 0) side = 1;

@@ -48,6 +48,7 @@ namespace Game.Player
                 case "dodge": TickDodge(dt); break;
                 case "throw": TickThrow(dt); break;
                 case "heal": TickHeal(); break;
+                case "ultimate": TickUltimate(dt); break;
                 case "hurt":
                     Sprite.Set("hit", SilhouetteSprite.SpanF(0, 4, St, T.hurtStun));
                     Motor.Vx *= Mathf.Exp(-dt * 6);
@@ -77,7 +78,7 @@ namespace Game.Player
         void TickFree(float dt)
         {
             if (Dead) return;
-            if (TryExec() || TryParry() || TryDodge() || TryJump() || TryAttack() || TryThrow() || TryHeal()) return;
+            if (TryExec() || TryUltimate() || TryParry() || TryDodge() || TryJump() || TryAttack() || TryThrow() || TryHeal()) return;
             RunAccel(dt);
             if (ax != 0) Facing = ax;
             if (onGround) { airT = 0; fallT = 0; jumped = false; } else airT += dt;

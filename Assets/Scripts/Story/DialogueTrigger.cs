@@ -8,7 +8,8 @@ namespace Game.Story
     /// Starts a conversation when the player's feet walk into this box. Place it in a stage, set the
     /// dialogue id from <c>Resources/Dialogue/dialogue.csv</c> and size the box (drawn as a gizmo).
     /// With <see cref="once"/> the conversation plays once per session; otherwise it plays each time
-    /// the player walks in again.
+    /// the player walks in again. With <see cref="grantUltimate"/> the conversation unlocks the player's
+    /// ultimate when it closes (an NPC that teaches it).
     /// </summary>
     public class DialogueTrigger : MonoBehaviour
     {
@@ -16,6 +17,8 @@ namespace Game.Story
         [Tooltip("Box size and offset in world units, centred on this object.")]
         public Vector2 size = new(2f, 3f), offset;
         public bool once = true;
+        [Tooltip("Unlock the player's ultimate (RunState.UnlockUltimate) when this conversation closes.")]
+        public bool grantUltimate;
 
         bool inside;
 
@@ -29,9 +32,11 @@ namespace Game.Story
             bool entered = now && !inside;
             inside = now;
             if (!entered || DialogueBox.Active || GameClock.Paused) return;
-            if (once) DialogueBox.PlayOnce(dialogueId);
-            else DialogueBox.Play(dialogueId);
+            if (once) DialogueBox.PlayOnce(dialogueId, Done);
+            else DialogueBox.Play(dialogueId, Done);
         }
+
+        void Done() { if (grantUltimate) RunState.UnlockUltimate(); }
 
         void OnDrawGizmos()
         {

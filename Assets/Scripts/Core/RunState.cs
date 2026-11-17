@@ -23,6 +23,11 @@ namespace Game.Core
         /// <summary>Secret ids found per stage id.</summary>
         public static readonly Dictionary<string, List<string>> Secrets = new();
         public static readonly List<string> Oaths = new();
+        /// <summary>
+        /// The ultimate (player key Ultimate, every PlayerTuning.ultCooldown seconds) is unlocked. Set it with
+        /// <see cref="UnlockUltimate"/>: a Pickup of kind Ultimate, a DialogueTrigger with grantUltimate, or code.
+        /// </summary>
+        public static bool UltimateUnlocked;
         public static int TotalParries, TotalPerfect, TotalExecutions, TotalHitsTaken;
         public static float TotalTime;
         public static readonly List<(string id, string grade)> Results = new();
@@ -33,9 +38,20 @@ namespace Game.Core
             Specials.Clear(); Special = null;
             Potions = 2; Shards = 0; Ammo = 3; HealBonus = 0;
             Bought.Clear(); Scrolls.Clear(); Secrets.Clear(); Oaths.Clear();
+            UltimateUnlocked = false;
             TotalParries = TotalPerfect = TotalExecutions = TotalHitsTaken = 0; TotalTime = 0;
             Results.Clear();
         }
+
+        /// <summary>Unlock the ultimate for the rest of the run and in the current scene (the player passive "ultimate").</summary>
+        public static void UnlockUltimate()
+        {
+            UltimateUnlocked = true;
+            World.Passives.Add(UltimatePassive);
+        }
+
+        /// <summary>World passive that lets the player use the ultimate in this scene.</summary>
+        public const string UltimatePassive = "ultimate";
 
         public static List<string> SecretsOf(string stage)
         {

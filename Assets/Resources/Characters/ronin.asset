@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ronin
   m_EditorClassIdentifier: Assembly-CSharp::Game.Core.CharacterSheet
   painted: 1
+  facesLeft: 0
   anims:
   - name: idle
     body:
@@ -65,6 +66,7 @@ MonoBehaviour:
     - {fileID: -5438464607267775908, guid: 43e8a5566f3414341b54204f77d0e920, type: 3}
     - {fileID: -2162490490912676814, guid: 43e8a5566f3414341b54204f77d0e920, type: 3}
     fx: []
+    rate: 1
   - name: run
     body:
     - {fileID: -1882347247711912902, guid: 9db9391d8a7aba444a4012b804b428f1, type: 3}
@@ -78,6 +80,7 @@ MonoBehaviour:
     - {fileID: 7319402618797355783, guid: 9db9391d8a7aba444a4012b804b428f1, type: 3}
     - {fileID: -5877058464083753606, guid: 9db9391d8a7aba444a4012b804b428f1, type: 3}
     fx: []
+    rate: 1
   - name: jump
     body:
     - {fileID: 4281637774074219296, guid: 947fff2418c0a3b49a5e130086f0a7a8, type: 3}
@@ -87,6 +90,7 @@ MonoBehaviour:
     - {fileID: 4987614716155920338, guid: 947fff2418c0a3b49a5e130086f0a7a8, type: 3}
     - {fileID: -1184746109927277663, guid: 947fff2418c0a3b49a5e130086f0a7a8, type: 3}
     fx: []
+    rate: 1
   - name: fall
     body:
     - {fileID: -6732294965104032732, guid: b69cfdfd7101ffc4aaaacd262e46c248, type: 3}
@@ -94,6 +98,7 @@ MonoBehaviour:
     - {fileID: -2808048858112833009, guid: b69cfdfd7101ffc4aaaacd262e46c248, type: 3}
     - {fileID: -4388410108566013805, guid: b69cfdfd7101ffc4aaaacd262e46c248, type: 3}
     fx: []
+    rate: 1
   - name: atk1
     body:
     - {fileID: 7530555281797389559, guid: ef4dc1a7757b00941aea25f664a1bbb7, type: 3}
@@ -103,6 +108,7 @@ MonoBehaviour:
     - {fileID: 2947260399696917181, guid: ef4dc1a7757b00941aea25f664a1bbb7, type: 3}
     - {fileID: -7280696063291818267, guid: ef4dc1a7757b00941aea25f664a1bbb7, type: 3}
     fx: []
+    rate: 1
   - name: atk2
     body:
     - {fileID: 6697495368085710345, guid: ccefb8a6abe4c9a4fb205053f6f5f943, type: 3}
@@ -110,6 +116,7 @@ MonoBehaviour:
     - {fileID: 2383010308293386791, guid: ccefb8a6abe4c9a4fb205053f6f5f943, type: 3}
     - {fileID: -845004568885550927, guid: ccefb8a6abe4c9a4fb205053f6f5f943, type: 3}
     fx: []
+    rate: 1
   - name: atk3
     body:
     - {fileID: -2684345698607025799, guid: c960aa3b8f789e04d8d4e825b99076d8, type: 3}
@@ -118,6 +125,7 @@ MonoBehaviour:
     - {fileID: 4407083861248114144, guid: c960aa3b8f789e04d8d4e825b99076d8, type: 3}
     - {fileID: 9173620297166588005, guid: c960aa3b8f789e04d8d4e825b99076d8, type: 3}
     fx: []
+    rate: 1
   - name: hit
     body:
     - {fileID: -59066101396820148, guid: 81b3106e443150643bd578538798bf1d, type: 3}
@@ -126,6 +134,7 @@ MonoBehaviour:
     - {fileID: 7761068069398732630, guid: 81b3106e443150643bd578538798bf1d, type: 3}
     - {fileID: 1856308522752041849, guid: 81b3106e443150643bd578538798bf1d, type: 3}
     fx: []
+    rate: 1
   - name: death
     body:
     - {fileID: -9192638271177797499, guid: bc8e4c4e018f91445b0a1ed8c8b6754f, type: 3}
@@ -147,6 +156,7 @@ MonoBehaviour:
     - {fileID: -9015114149152096869, guid: bc8e4c4e018f91445b0a1ed8c8b6754f, type: 3}
     - {fileID: -133209616158212645, guid: bc8e4c4e018f91445b0a1ed8c8b6754f, type: 3}
     fx: []
+    rate: 1
   - name: dodge
     body:
     - {fileID: -5672869595778636664, guid: 8829bdd48193aca42a1291540cd57b87, type: 3}
@@ -155,6 +165,7 @@ MonoBehaviour:
     - {fileID: -4627716620307745415, guid: 8829bdd48193aca42a1291540cd57b87, type: 3}
     - {fileID: 4930688269445531599, guid: 8829bdd48193aca42a1291540cd57b87, type: 3}
     fx: []
+    rate: 1
   - name: heal
     body:
     - {fileID: -1049461823314036041, guid: f50d29d41b01c4947ac46478a77eeb8c, type: 3}
@@ -165,9 +176,21 @@ MonoBehaviour:
     - {fileID: 6503603955589506184, guid: f50d29d41b01c4947ac46478a77eeb8c, type: 3}
     - {fileID: -5501504206055355469, guid: f50d29d41b01c4947ac46478a77eeb8c, type: 3}
     fx: []
+    rate: 1
   - name: guard
     body:
     - {fileID: 8426817888908902439, guid: 026f3e8ce29f49b49ab12136fbd2d1cf, type: 3}
     - {fileID: -6557464283307180578, guid: 026f3e8ce29f49b49ab12136fbd2d1cf, type: 3}
     - {fileID: -9191970194228111346, guid: 026f3e8ce29f49b49ab12136fbd2d1cf, type: 3}
     fx: []
+    rate: 1
+  - name: ult
+    body:
+    - {fileID: 7933769059785055186, guid: 0e159f43523d5c5459aafdd28ff403d3, type: 3}
+    - {fileID: 4503344728888599704, guid: 0e159f43523d5c5459aafdd28ff403d3, type: 3}
+    - {fileID: -2148535763479893674, guid: 0e159f43523d5c5459aafdd28ff403d3, type: 3}
+    - {fileID: -7437997178306399350, guid: 0e159f43523d5c5459aafdd28ff403d3, type: 3}
+    - {fileID: -7758770789404182545, guid: 0e159f43523d5c5459aafdd28ff403d3, type: 3}
+    - {fileID: 193845865569303672, guid: 0e159f43523d5c5459aafdd28ff403d3, type: 3}
+    fx: []
+    rate: 1

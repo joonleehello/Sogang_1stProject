@@ -16,26 +16,26 @@ namespace Game.FinalBoss
     /// <see cref="CombatDirector.EnemyHitsPlayer"/>, so the house rules hold everywhere:
     /// white = parry (or guard), red = cannot be parried or guarded, dodge it.
     /// If anything else takes the Enemy out of "fb" (a parry stagger, a seal, a bind, a knot), the
-    /// pattern stops; hazards already released (echoes, falling ink) still play out.
+    /// pattern stops; hazards already released (falling ink, rings) still play out.
     ///
     /// Patterns (none of these exist on the stage enemies or the old boss):
-    ///  · 잔상 삼연격 Echo     – three slashes; each leaves an ink afterimage that repeats it a beat later.
-    ///                          The two rhythms interleave. Phase 2: the last echo is red.
+    ///  · 강격 Power          – (replaced the old 잔상 삼연격 Echo) a long charge, then five planted ground
+    ///                          sweeps alternating front / back / front / back / front, drawn with the
+    ///                          team's own arc art. The last one is red; phase 2 the 4th (behind) too.
     ///  · 묵우 Ink Rain        – red ink drops fall one after another on where the player stands, then a
     ///                          slam to one side and a slam to the other: one white, one red, side and
     ///                          order both random.
     ///  · 먹물 잠행 Ink Dive   – sinks into the floor, an ink ripple hunts the player, a red pillar erupts
     ///                          under them, then the boss rises there and cuts (white) at once.
     ///  · 흡묵 Vortex (ph. 2)  – drags the player in, then a red burst and a red outgoing ring.
-    ///  · 난도 Flurry (ph. 2)  – five cuts on a broken rhythm, the 4th red. Parries do not stagger
-    ///                          until the last one; every parry still builds the seal gauge.
+    ///  (난도 Flurry, phase 2's five atk1 cuts, was removed with Echo: Power covers the sword patterns.)
     /// </summary>
     [RequireComponent(typeof(Enemy))]
     public class FinalBossBrain : MonoBehaviour, IGameTick, IRealTick
     {
         public const string PatternState = "fb";
 
-        public enum Pattern { None, Intro, Echo, Rain, Dive, Vortex, Flurry }
+        public enum Pattern { None, Intro, Power, Rain, Dive, Vortex }
 
         [Header("Pacing")]
         [Tooltip("Seconds of plain walking/counter between patterns: random in [x, y], divided by the phase speed.")]
@@ -43,11 +43,10 @@ namespace Game.FinalBoss
 
         [Header("Damage")]
         public int slashDmg = 14;
-        public int echoDmg = 12;
+        public int powerDmg = 16;
         public int dropDmg = 16;
         public int pillarDmg = 20;
         public int burstDmg = 22;
-        public int flurryDmg = 12;
 
         /// <summary>Debug / training: the next pattern to run regardless of the bag (None = normal choice).</summary>
         [System.NonSerialized] public Pattern forceNext;
@@ -61,24 +60,20 @@ namespace Game.FinalBoss
         bool hidden;            // body sunk into the floor (Ink Dive): invisible
         bool untouchable;       // reads as "enter" to combat: blades and talismans pass through
         float floorY;
-        const float QuakeEnd = 1.6f; // intro: the body breaks the surface (appear frame 14)
+        const float QuakeEnd = 1.5f; // intro: the body breaks the surface (appear frame 17)
+        const float IntroEnd = 3.9f; // intro: the last appear frame
         float quakeGrit;             // intro: seconds until the next spray of ink grit
 
         // pattern scratch
         float targetX, rippleX;
 
         ShapeBatch g;
-        readonly List<Echo> echoes = new();
         readonly List<Drop> drops = new();
         readonly List<RingWave> rings = new();
         Vortex vortex;
         readonly LateStep late;
         SpriteRenderer[] bodyRenderers;
 
-        /// <summary>White echo afterimage (attack trails are only ever white = parry, or red = dodge).</summary>
-        static readonly Color EchoWhite = new(0.93f, 0.93f, 0.96f, 0.55f);
-
-        class Echo { public SpriteRenderer r, fx; public Vector2 feet; public int facing; public float delay, t; public bool red, warned, glinted, done; public Box box; }
         class Drop { public float x, gy, warn, t; public bool done; public bool big; }
         class RingWave { public Vector2 c; public float r0, r1, dur, t, band; public bool hitDone; }
         class Vortex { public float t, dur; public Vector2 c; }
@@ -111,12 +106,6 @@ namespace Game.FinalBoss
             if (World.Camera) World.Camera.ViewScaleTarget = 1f;
         }
 
-        void OnDestroy()
-        {
-            foreach (var ec in echoes) { if (ec.r) Destroy(ec.r.gameObject); if (ec.fx) Destroy(ec.fx.gameObject); }
-            echoes.Clear();
-        }
-
         /// <summary>Called by the spawner. Intro = rise out of an ink mound before fighting.</summary>
         public void Begin(bool withIntro)
         {
@@ -145,11 +134,10 @@ namespace Game.FinalBoss
                     switch (cur)
                     {
                         case Pattern.Intro: StepIntro(); break;
-                        case Pattern.Echo: StepEcho(); break;
+                        case Pattern.Power: StepPower(); break;
                         case Pattern.Rain: StepRain(); break;
                         case Pattern.Dive: StepDive(dt); break;
                         case Pattern.Vortex: StepVortex(dt); break;
-                        case Pattern.Flurry: StepFlurry(); break;
                     }
                 }
             }
@@ -184,13 +172,12 @@ namespace Game.FinalBoss
             float dist = Mathf.Abs(p.Feet.x - E.Feet.x);
             var opts = new List<(Pattern p, float w)>();
             bool p2 = Phase >= 1;
-            opts.Add((Pattern.Echo, dist < 4.5f ? 3f : 0.8f));
+            opts.Add((Pattern.Power, dist < 5f ? 3f : 0.8f));
             opts.Add((Pattern.Rain, dist > 3f ? 2.4f : 1.2f));
             opts.Add((Pattern.Dive, dist > 4f ? 2.6f : 1.2f));
             if (p2)
             {
                 opts.Add((Pattern.Vortex, dist > 2.5f ? 2.4f : 1.4f));
-                opts.Add((Pattern.Flurry, dist < 4f ? 3f : 0.8f));
             }
             float sum = 0;
             foreach (var o in opts) sum += o.p == last ? o.w * 0.15f : o.w;
@@ -266,12 +253,16 @@ namespace Game.FinalBoss
             {
                 float best = float.PositiveInfinity;
                 foreach (var d in drops) if (!d.done) best = Mathf.Min(best, d.warn - d.t);
-                foreach (var ec in echoes) if (ec.red && !ec.done) best = Mathf.Min(best, ec.delay - ec.t);
                 foreach (var r in rings) if (!r.hitDone && r.t < r.dur) best = Mathf.Min(best, 0f);
                 if (cur == Pattern.Rain && finRedAt > t) best = Mathf.Min(best, finRedAt - t);
                 if (cur == Pattern.Dive && step == 2) best = Mathf.Min(best, diveEruptAt - t);
                 if (cur == Pattern.Vortex) { float at = VortexRaise + VortexPull + VortexSlam; if (t < at) best = Mathf.Min(best, at - t); }
-                if (cur == Pattern.Flurry) { float at = FlurryCuts[FlurryRed] / Sm; if (t < at) best = Mathf.Min(best, at - t); }
+                if (cur == Pattern.Power)
+                    for (int i = 0; i < PowerCuts.Length; i++)
+                    {
+                        float at = PowerCuts[i] / Sm;
+                        if (PowerRed(i) && t < at) { best = Mathf.Min(best, at - t); break; }
+                    }
                 return best;
             }
         }
@@ -285,7 +276,7 @@ namespace Game.FinalBoss
         /// Resolve one strike against the player through the shared combat rules.
         /// <paramref name="chain"/> = a mid-combo hit: a parry builds the seal gauge but does not stagger.
         /// </summary>
-        string Strike(Box box, bool red, int dmg, float fromX, bool chain, bool echo = false)
+        string Strike(Box box, bool red, int dmg, float fromX, bool chain)
         {
             var p = World.Player;
             if (!p || p.Dead || !World.Combat || !box.Overlaps(p.HurtBox())) return null;
@@ -294,7 +285,6 @@ namespace Game.FinalBoss
             {
                 E.Flash = 1;
                 E.AddHit(1); // a third of a talisman: a whole chain parried is worth about one plain parry
-                _ = echo;
             }
             return r;
         }
@@ -317,9 +307,12 @@ namespace Game.FinalBoss
         // ------------------------------------------------------------------ Intro: rise out of an ink mound
         void StepIntro()
         {
-            // appear 0-8 the mound draws in, 9-14 the body climbs out, 15-23 stands up
-            Anim("appear", Curve(t, new Vector2(0, 0), new Vector2(0.9f, 8), new Vector2(1.6f, 14), new Vector2(2.4f, 23)));
-            if (untouchable && t >= 1.0f) untouchable = false; // touchable once it is out of the ink
+            // appear (47 f): 0-11 the folded body stands like a post with its rope, 12-13 the rope drops,
+            // 14-16 ink pools at its foot, 17 the first limb bursts out (= QuakeEnd), 17-31 it claws its
+            // way out, 32-45 stands hunched, 46 eases into the idle pose
+            Anim("appear", Curve(t, new Vector2(0, 0), new Vector2(0.9f, 11.99f), new Vector2(QuakeEnd - 0.01f, 16.99f),
+                new Vector2(QuakeEnd, 17), new Vector2(IntroEnd - 1.1f, 31.99f), new Vector2(IntroEnd - 0.2f, 45.99f), new Vector2(IntroEnd, 46.99f)));
+            if (untouchable && t >= QuakeEnd + 0.6f) untouchable = false; // touchable once it is out of the ink
             // earthquake: the ground trembles harder and harder while the mound draws in and the body
             // climbs out, kicking up ink grit on both sides, then one heavy jolt as it breaks the surface
             if (Cross(0.02f)) Sfx.Rumble(1.7f);
@@ -342,52 +335,81 @@ namespace Game.FinalBoss
                 if (Fx) Fx.Burst(E.Feet + new Vector2(0, 0.3f), 40, Palette.Ink, 4.5f, PartKind.Ink, new PartOpts(size: 0.09f, grav: -6f, max: 0.9f));
                 if (FxTop) FxTop.Ring(E.Feet + new Vector2(0, 0.2f), 0.4f, H * 1.4f, Palette.Ink, 0.6f, 0.08f, 0.35f);
             }
-            if (t >= 2.6f) EndPattern(true);
+            if (t >= IntroEnd) EndPattern(true);
         }
 
-        // ------------------------------------------------------------------ 잔상 삼연격 Echo
-        // atk1 is a three-cut sheet: cuts land on frames 7, 12 and 19.
-        static readonly float[] EchoCuts = { 0.75f, 1.2f, 1.85f };
-        static readonly int[] EchoFrames = { 7, 12, 19 };
-        /// <summary>Seconds from the third cut to its echo's strike (also the red warning's lead in phase 2).</summary>
-        const float EchoLastDelay = 0.4f;
+        // ------------------------------------------------------------------ 강격 Power
+        // "power" sheet (77 f, Art/Characters/finalboss): 9-13 breath, 14-21 the blade goes up, 22-29 a crouched
+        // charge, then five planted ground sweeps that alternate front / back. Strike frames 30 (front),
+        // 37 (behind), 43 (front), 50 (behind), 56 (front) carry the arc art (fx, frames 30-59): white, or dyed
+        // red on a red sweep; the frames after each strike are its ink splash. 62-76 stand back up (the opening).
+        static readonly int[] PowerFrames = { 30, 37, 43, 50, 56 };
+        static readonly bool[] PowerBehind = { false, true, false, true, false };
+        /// <summary>Strike times in seconds at phase speed 1.</summary>
+        static readonly float[] PowerCuts = { 1.3f, 1.8f, 2.25f, 2.75f, 3.2f };
+        const float PowerFollow = 0.45f;   // last strike 56 → 61 (the splash settles)
+        const float PowerRecover = 1.1f;   // 62 → 76, then idle
 
-        void StepEcho()
+        /// <summary>The last sweep is always red; in phase 2 the 4th (behind) is too: rolling through the boss gets caught.</summary>
+        bool PowerRed(int i) => i == PowerCuts.Length - 1 || (Phase >= 1 && i == 3);
+
+        void StepPower()
         {
-            float sm = Sm;
-            float tt = t * sm;
-            Anim("atk1", Curve(tt, new Vector2(0, 0), new Vector2(0.75f, 7), new Vector2(0.9f, 9), new Vector2(1.2f, 12), new Vector2(1.4f, 14), new Vector2(1.85f, 19), new Vector2(2.5f, 21)));
-            E.FxTintOverride = Color.white; // the boss's own three cuts are white
-            for (int i = 0; i < 3; i++)
+            float sm = Sm, tt = t * sm;
+            int n = PowerCuts.Length;
+            float lastCut = PowerCuts[n - 1];
+            var keys = new List<Vector2>
             {
-                float cut = EchoCuts[i] / sm;
-                if (Cross(cut - 0.22f)) { FacePlayer(); Glint(Front(0.7f)); }
-                if (Cross(cut))
+                new(0f, 9f), new(0.35f, 14f), new(0.8f, 21.99f), new(PowerCuts[0] - 0.01f, 29.99f),
+            };
+            for (int i = 0; i < n; i++)
+            {
+                keys.Add(new Vector2(PowerCuts[i], PowerFrames[i]));
+                if (i < n - 1) keys.Add(new Vector2(PowerCuts[i + 1] - 0.01f, PowerFrames[i + 1] - 0.01f));
+            }
+            keys.Add(new Vector2(lastCut + PowerFollow, 61.99f));
+            keys.Add(new Vector2(lastCut + PowerFollow + PowerRecover, 76.99f));
+            Anim("power", Curve(tt, keys.ToArray()));
+
+            // the arc on screen belongs to the latest strike: white, or red for a red sweep
+            int k = -1;
+            while (k < n - 1 && tt >= PowerCuts[k + 1]) k++;
+            E.FxTintOverride = k >= 0 && PowerRed(k) ? Palette.Red : Color.white;
+
+            for (int i = 0; i < n; i++)
+            {
+                float at = PowerCuts[i] / sm;
+                bool red = PowerRed(i);
+                int dir = PowerBehind[i] ? -E.Facing : E.Facing;
+                var warnAt = E.Feet + new Vector2(dir * H * 0.7f, H * 0.5f);
+                float lead = Mathf.Min(0.6f, i > 0 ? (PowerCuts[i] - PowerCuts[i - 1]) * 0.9f : 0.6f) / sm;
+                if (red && Cross(at - lead)) RedWarn(warnAt, lead);
+                if (!red && Cross(at - 0.22f)) Glint(warnAt);
+                if (Cross(at))
                 {
-                    Lunge(i == 2 ? 3.2f : 2.2f);
                     var feet = E.Feet;
-                    SlashFx(feet, E.Facing, false);
-                    Strike(SlashBox(feet, E.Facing), false, slashDmg, feet.x, chain: i < 2);
-                    bool redEcho = Phase >= 1 && i == 2;
-                    // the last echo follows its cut sooner, so it chains on instead of trailing after a pause
-                    // (phase 1: 0.7 s left a 0.65 s gap after the previous strike; now about 0.35 s)
-                    float delay = i == 2 ? EchoLastDelay : Phase >= 1 ? 0.55f : 0.7f;
-                    SpawnEcho(feet, E.Facing, delay, redEcho);
-                    if (E.State != PatternState) return; // the last cut was parried: staggered
+                    PowerImpact(feet, dir, red);
+                    // a sweep reaches well past the old slash, low and wide (the arc art lands about 1.3 H out)
+                    var box = Box.FromFeet(feet, dir, -0.1f * H, 1.3f * H, 0f, 0.9f * H);
+                    // white sweeps before the last chain on: a parry builds the seal gauge but does not stagger
+                    Strike(box, red, red ? powerDmg + 6 : powerDmg, feet.x, chain: i < n - 1 && !red);
+                    if (E.State != PatternState) return; // parried / sealed: the pattern stops
                 }
             }
-            if (tt >= 2.9f) EndPattern(true);
+            if (tt >= lastCut + PowerFollow + PowerRecover + 0.05f) EndPattern(true);
         }
 
-        void SpawnEcho(Vector2 feet, int facing, float delay, bool red)
+        /// <summary>A sweep lands: the painted arc carries the look, this adds ink thrown off the ground, sound and weight.</summary>
+        void PowerImpact(Vector2 feet, int dir, bool red)
         {
-            if (!E.Sprite) return;
-            var r = E.Sprite.Snapshot(red ? new Color(Palette.Red.r, Palette.Red.g, Palette.Red.b, 0.45f) : EchoWhite);
-            r.sortingOrder -= 4;
-            // the cut's slash art, hidden until the echo strikes (then white, or dyed red for a red echo)
-            var fx = E.Sprite.SnapshotFx(Color.clear);
-            if (fx) fx.sortingOrder = r.sortingOrder + 1;
-            echoes.Add(new Echo { r = r, fx = fx, feet = feet, facing = facing, delay = delay, red = red, box = SlashBox(feet, facing) });
+            var col = red ? Palette.Red : Color.white;
+            if (Fx)
+            {
+                Fx.Directional(feet + new Vector2(dir * H * 0.9f, 0.05f), 14, Palette.Ink, dir, 0.9f, 5f, PartKind.Ink, new PartOpts(size: 0.07f, grav: -9f, max: 0.6f));
+                Fx.Directional(feet + new Vector2(dir * H * 0.7f, 0.1f), 6, col, dir, 0.7f, 4f, PartKind.Ink, new PartOpts(size: 0.05f, grav: -8f, max: 0.45f));
+            }
+            Sfx.Swing(true, true);
+            World.Shake(red ? 0.09f : 0.06f, 0.16f);
         }
 
         // ------------------------------------------------------------------ 묵우 Ink Rain
@@ -529,7 +551,7 @@ namespace Game.FinalBoss
             float since = t - diveLockAt;
             if (step == 3)
             {
-                Anim("appear", Mathf.Lerp(9, 23, Mathf.Min(1, since / (DiveRise / Sm))));
+                Anim("rise", Mathf.Lerp(9, 23, Mathf.Min(1, since / (DiveRise / Sm))));
                 if (since > 0.3f && untouchable) untouchable = false;
                 if (since >= DiveRise / Sm) { step = 4; diveLockAt = t; }
                 return;
@@ -620,93 +642,11 @@ namespace Game.FinalBoss
             p.Motor.Teleport(p.Feet + new Vector2(step, 0), false);
         }
 
-        // ------------------------------------------------------------------ 난도 Flurry (phase 2)
-        // strike times (seconds at phase speed 1) and which atk1 cut pose each one uses
-        static readonly float[] FlurryCuts = { 0.55f, 0.95f, 1.2f, 1.95f, 2.3f };
-        static readonly int[] FlurryPose = { 7, 12, 7, 19, 12 };
-        const int FlurryRed = 3;
-
-        void StepFlurry()
-        {
-            float sm = Sm, tt = t * sm;
-            // pose: raised before each cut, the cut frame on it, the follow-through just after
-            int k = 0;
-            while (k < FlurryCuts.Length - 1 && tt > FlurryCuts[k] + 0.1f) k++;
-            float cut = FlurryCuts[k], prev = k > 0 ? FlurryCuts[k - 1] + 0.1f : 0f;
-            int pose = FlurryPose[k];
-            if (tt < cut) Anim("atk1", Mathf.Lerp(pose == 7 ? 3 : pose - 2, pose - 0.01f, Mathf.InverseLerp(prev, cut, tt)));
-            else if (tt < cut + 0.1f) Anim("atk1", tt < cut + 0.05f ? pose : pose + 1); // the cut frame (with its slash art), then follow-through
-            else
-            {
-                // last follow-through: hold it, then the landing splash and recovery (20-21); the frames in
-                // between belong to the other cuts, whose arcs are painted in black ink on the body
-                float ft = Mathf.Min(1, (tt - cut - 0.1f) / 0.7f);
-                Anim("atk1", ft < 0.4f ? pose + 1 : Mathf.Lerp(20, 21.99f, (ft - 0.4f) / 0.6f));
-            }
-            // the slash art (and the trail ink) is white, or dyed red on the red cut
-            E.FxTintOverride = k == FlurryRed ? Palette.Red : Color.white;
-
-            for (int i = 0; i < FlurryCuts.Length; i++)
-            {
-                float at = FlurryCuts[i] / sm;
-                bool red = i == FlurryRed;
-                if (red && Cross(at - 0.6f / sm)) { FacePlayer(); RedWarn(Front(0.7f), 0.6f / sm); }
-                if (!red && Cross(at - 0.22f)) { FacePlayer(); Glint(Front(0.7f)); }
-                if (Cross(at))
-                {
-                    Lunge(red ? 4.2f : 2.4f);
-                    var feet = E.Feet;
-                    SlashFx(feet, E.Facing, red);
-                    bool lastCut = i == FlurryCuts.Length - 1;
-                    Strike(SlashBox(feet, E.Facing, red ? 1.15f : 1f), red, red ? flurryDmg + 6 : flurryDmg, feet.x, chain: !lastCut && !red);
-                    if (E.State != PatternState) return;
-                }
-            }
-            if (tt >= FlurryCuts[FlurryCuts.Length - 1] + 0.9f) EndPattern(true);
-        }
-
         // ------------------------------------------------------------------ hazards (keep running between patterns)
         void UpdateHazards(float dt)
         {
             var p = World.Player;
             if (pillarT >= 0) { pillarT += dt; if (pillarT > PillarLife) pillarT = -1; }
-            for (int i = echoes.Count - 1; i >= 0; i--)
-            {
-                var ec = echoes[i];
-                ec.t += dt;
-                if (!ec.done)
-                {
-                    if (ec.red && !ec.warned) { ec.warned = true; RedWarn(ec.feet + new Vector2(ec.facing * H * 0.6f, H * 0.6f), ec.delay); }
-                    if (!ec.red && !ec.glinted && ec.t >= ec.delay - 0.22f) { ec.glinted = true; Glint(ec.feet + new Vector2(ec.facing * H * 0.7f, H * 0.55f)); }
-                    if (ec.t >= ec.delay)
-                    {
-                        ec.done = true;
-                        SlashFx(ec.feet, ec.facing, ec.red);
-                        Strike(ec.box, ec.red, echoDmg, ec.feet.x, chain: true, echo: true);
-                    }
-                }
-                if (ec.r)
-                {
-                    // fade in, flash just before the strike, dissolve after it
-                    var c = ec.red ? Palette.Red : EchoWhite;
-                    float a = ec.done ? Mathf.Max(0, 0.6f - (ec.t - ec.delay) * 2.5f)
-                        : Mathf.Lerp(0.15f, ec.red ? 0.75f : 0.65f, ec.t / ec.delay);
-                    if (!ec.done && ec.delay - ec.t < 0.12f) c = ec.red ? new Color(1f, 0.55f, 0.55f) : Color.white;
-                    ec.r.color = new Color(c.r, c.g, c.b, a);
-                }
-                if (ec.fx)
-                {
-                    var c = ec.red ? Palette.Red : Color.white;
-                    ec.fx.color = new Color(c.r, c.g, c.b, ec.done ? Mathf.Max(0, 1f - (ec.t - ec.delay) * 3.3f) : 0f);
-                }
-                if (ec.done && ec.t > ec.delay + 0.3f)
-                {
-                    if (ec.r) Destroy(ec.r.gameObject);
-                    if (ec.fx) Destroy(ec.fx.gameObject);
-                    echoes.RemoveAt(i);
-                }
-            }
-
             for (int i = drops.Count - 1; i >= 0; i--)
             {
                 var d = drops[i];

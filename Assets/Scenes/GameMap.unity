@@ -542,6 +542,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Stages.CampaignDirector
   info: {fileID: 20564310}
   parallax: {fileID: 747498141}
+  ultimateForTesting: 1
 --- !u!114 &20564310
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21812,7 +21813,7 @@ MonoBehaviour:
   max: 49.4
   floor: -49.600002
   waves:
-  - kinds: 0200000001000000
+  - kinds: 0000000001000000
   boss: 0
   endsRun: 1
   opensGate: 0
@@ -34012,7 +34013,7 @@ MonoBehaviour:
   max: 52.600002
   floor: -16.800001
   waves:
-  - kinds: 0300000002000000
+  - kinds: 0300000000000000
   - kinds: 0100000000000000
   boss: 0
   endsRun: 1
@@ -258352,6 +258353,8 @@ MonoBehaviour:
   levelTop: 0
   levelBottom: -58
   Zoom: 1
+  ViewScaleTarget: 1
+  viewEase: 1.6
 --- !u!114 &1236964607
 MonoBehaviour:
   m_ObjectHideFlags: 0

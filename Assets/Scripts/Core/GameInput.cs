@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 namespace Game.Core
 {
     /// <summary>Game actions. Bindings live in Resources/GameControls.inputactions (spec 3-11).</summary>
-    public enum Act { Left, Right, Up, Down, Jump, Attack, Parry, Dodge, Throw1, Throw2, Execute, Heal, Confirm, Back, Bag, PrevTab, NextTab }
+    public enum Act { Left, Right, Up, Down, Jump, Attack, Parry, Dodge, Throw1, Throw2, Execute, Heal, Confirm, Back, Bag, PrevTab, NextTab, Ultimate }
 
     /// <summary>
     /// Reads the Input System once per frame and keeps the time each action was last pressed,

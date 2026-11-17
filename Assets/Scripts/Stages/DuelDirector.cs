@@ -66,6 +66,7 @@ namespace Game.Stages
             SetTheme(0);
             var p = World.Player;
             if (p) { p.Motor.Teleport(new Vector2(playerX, floorY)); p.SafePos = p.Feet; p.Slot2 = Element.Fire; }
+            World.Passives.Add(RunState.UltimatePassive); // practice: the ultimate is always on here
             EnemyFactory.Spawn(EnemyKind.Swordsman, firstFoeX);
             if (World.Camera) World.Camera.Snap();
         }

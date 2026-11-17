@@ -27,6 +27,7 @@ namespace Game.Core
             ("점프", Act.Jump), ("베기", Act.Attack), ("튕겨내기", Act.Parry), ("회피", Act.Dodge),
             ("부적", Act.Throw1), ("특수부적", Act.Throw2), ("처형", Act.Execute), ("환약", Act.Heal),
             ("확인", Act.Confirm), ("메뉴", Act.Back), ("행낭", Act.Bag), ("이전탭", Act.PrevTab), ("다음탭", Act.NextTab),
+            ("궁극기", Act.Ultimate),
         };
 
         static Dictionary<string, string> table;

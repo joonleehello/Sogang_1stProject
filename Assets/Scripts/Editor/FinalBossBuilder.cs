@@ -15,7 +15,7 @@ namespace Game.EditorTools
     /// <summary>
     /// Tools/Game/Final Boss: builds everything the final boss needs from new files only.
     ///  · Build Assets: slices Art/Characters/finalboss (cropped, downscaled copies of the team's
-    ///    2000 px sheets in Art/Characters/boss, laid out by finalboss.json) into
+    ///    2000 px sheets, laid out by finalboss.json; RawSheetPrep makes them) into
     ///    Resources/Characters/finalboss.asset, and writes Resources/FinalBoss/FinalBoss.asset.
     ///  · Build Training Scene: copies Scenes/Duel.unity to Scenes/FinalBossTraining.unity and swaps
     ///    the copy's DuelDirector for a FinalBossArena (the Duel scene itself is untouched).
@@ -127,12 +127,13 @@ namespace Game.EditorTools
             imp.mipmapEnabled = false;
             imp.alphaIsTransparency = true;
             imp.wrapMode = TextureWrapMode.Clamp;
-            imp.maxTextureSize = 4096;
+            imp.GetSourceTextureWidthAndHeight(out int texW, out int texH);
+            // never downscaled on import: the power sheet is 7630 px wide
+            imp.maxTextureSize = Mathf.Max(texW, texH) > 4096 ? 8192 : 4096;
             imp.textureCompression = TextureImporterCompression.CompressedHQ;
             var s = new TextureImporterSettings(); imp.ReadTextureSettings(s);
             s.spriteMeshType = SpriteMeshType.FullRect;
             imp.SetTextureSettings(s);
-            imp.GetSourceTextureWidthAndHeight(out _, out int texH);
             string baseName = Path.GetFileNameWithoutExtension(path);
             var metas = new SpriteMetaData[a.frames];
             for (int i = 0; i < a.frames; i++)

@@ -93,8 +93,8 @@ namespace Game.Enemies
                     g.Line(hand, hand + direction * 0.8f, 0.02f, warning);
                 }
             }
-            // knight stand-in carries a drawn shield until it burns
-            if (Def.shield && ShieldUp && State != "sealed")
+            // the old knight stand-in carries a drawn shield until it burns; painted sheets (the shield soldier's own art) do not
+            if (Def.shield && ShieldUp && State != "sealed" && !(Sprite.sheet && Sprite.sheet.painted))
             {
                 var c = Chest();
                 float x = c.x + Facing * 0.26f * s, y = c.y - 0.08f * s;

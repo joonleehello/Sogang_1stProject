@@ -166,6 +166,28 @@ namespace Game.Player
         [Tooltip("Both probes (centre ± this) must stand on floor to save the spot.")]
         public float safeProbe = 0.16f;
 
+        [Header("Ultimate (unlocked by RunState.UnlockUltimate)")]
+        [Tooltip("Seconds between uses (counted from the press).")]
+        public float ultCooldown = 15f;
+        [Tooltip("Boss: damage as a share of its health bar (one knot). 0.5 = half a bar.")]
+        [Range(0, 1)] public float ultBossDamage = 0.5f;
+        [Tooltip("Reach each side of the player (units); an arena's walls (World.Bounds) also limit it.")]
+        public float ultRange = 12f;
+        [Tooltip("Height difference from the player's feet still caught (units).")]
+        public float ultHeight = 6f;
+        [Tooltip("Draw and raise the sword (ult frames 0-3) before it is planted and the hand comes down.")]
+        public float ultRaise = 0.45f;
+        [Tooltip("Frame rate of the effect (25 frames: the portal opens, the hand slams on frame 8, sweeps, withdraws).")]
+        public float ultFxFps = 18f;
+        [Tooltip("Effect frame on which everything in reach is struck.")]
+        public int ultHitFrame = 8;
+        [Tooltip("Effect frame on which the player can move again (invulnerable until then).")]
+        public int ultFreeFrame = 14;
+        [Tooltip("Where the hand lands, ahead of the player (units).")]
+        public float ultFxAhead = 0.6f;
+        [Tooltip("Size of the effect. 1 = the art's own scale next to the hero (the portal ~9 u up, above the view); 0.7 keeps it on screen.")]
+        public float ultFxScale = 0.7f;
+
         [Header("Look")]
         [Tooltip("Tint of the white slash layer on the player's frames.")]
         public Color slashLayerTint = new(1f, 0xe6 / 255f, 0xee / 255f);

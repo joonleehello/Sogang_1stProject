@@ -50,6 +50,9 @@ namespace Game.Stages
                     RunState.Special = el; p.Slot2 = el;
                     break;
                 }
+                case PickupKind.Ultimate:
+                    RunState.UnlockUltimate();
+                    break;
                 case PickupKind.Potion:
                     // not in the prototype: one gourd refilled
                     p.Potions = Mathf.Min(p.MaxPotions, p.Potions + 1);

@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f4b1651028de5d4383a7f13ad6a5552, type: 3}
+  m_Name: ultimate_fx
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Core.CharacterSheet
+  painted: 1
+  facesLeft: 0
+  anims:
+  - name: fx
+    body:
+    - {fileID: 5962560962341510806, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: 1414541255087570714, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: 2589022479703816214, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: -7194778600854019439, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: -3054791168609973972, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: -8595141146884113684, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: 6628643499042192351, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: 8254641578160101648, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: -8349472376111542558, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: 2797982602661244224, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: 530378505822085017, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: 7049490665210687926, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: 4417568966742221955, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: 1110843474793152930, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: 6655900460473936207, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: -743867793457234108, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: 5944518602244588261, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: -3983633766813625082, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: -600831407648605144, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: -5877954315498908012, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: -5300082762451011578, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: 1909196800395760111, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: -7387216403273013045, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: -3545319877660163165, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    - {fileID: 4250608088702694424, guid: 0d4449849c7bd2d4298e74d8a4b010ff, type: 3}
+    fx: []
+    rate: 1

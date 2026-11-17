@@ -17,7 +17,7 @@ namespace Game.Player
     /// machine and sets the motor's velocity and gravity; physics moves the body afterwards.
     /// <see cref="RealTick"/> picks nothing but draws: silhouette, headband and guard ring.
     /// Combat code reads and writes the public fields below (parry state, hp, iframes).
-    /// States: idle, free, attack, parry, guard, dodge, throw, heal, hurt, execute, dead.
+    /// States: idle, free, attack, parry, guard, dodge, throw, heal, ultimate, hurt, execute, dead.
     /// </summary>
     [RequireComponent(typeof(CharacterMotor2D))]
     public partial class PlayerController : MonoBehaviour, IGameTick, IRealTick

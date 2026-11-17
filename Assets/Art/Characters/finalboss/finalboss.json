@@ -44,7 +44,27 @@
             "pivotY": 0.0383
         },
         {
+            "name": "power",
+            "file": "FinalBoss_power_77f_763x552.png",
+            "frames": 77,
+            "cellW": 763,
+            "cellH": 552,
+            "cols": 10,
+            "pivotX": 0.5056,
+            "pivotY": 0.106
+        },
+        {
             "name": "appear",
+            "file": "FinalBoss_appear2_47f_499x328.png",
+            "frames": 47,
+            "cellW": 499,
+            "cellH": 328,
+            "cols": 8,
+            "pivotX": 0.5293,
+            "pivotY": 0.0557
+        },
+        {
+            "name": "rise",
             "file": "FinalBoss_appear_24f_482x356.png",
             "frames": 24,
             "cellW": 482,
@@ -85,6 +105,17 @@
             "cols": 2,
             "pivotX": 0.4829,
             "pivotY": 0.0383
+        },
+        {
+            "name": "power",
+            "file": "FinalBoss_powerfx_30f_763x552.png",
+            "frames": 30,
+            "firstFrame": 30,
+            "cellW": 763,
+            "cellH": 552,
+            "cols": 10,
+            "pivotX": 0.5056,
+            "pivotY": 0.106
         }
     ]
 }

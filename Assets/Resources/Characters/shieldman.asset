@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f4b1651028de5d4383a7f13ad6a5552, type: 3}
+  m_Name: shieldman
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Core.CharacterSheet
+  painted: 1
+  facesLeft: 0
+  anims:
+  - name: atk1
+    body:
+    - {fileID: -9018262837447107064, guid: 4fc65e34c23ad334c90b2553d2dc10d5, type: 3}
+    - {fileID: -196221941195616818, guid: 4fc65e34c23ad334c90b2553d2dc10d5, type: 3}
+    - {fileID: 8147928422570020677, guid: 4fc65e34c23ad334c90b2553d2dc10d5, type: 3}
+    - {fileID: -4881329197043843485, guid: 4fc65e34c23ad334c90b2553d2dc10d5, type: 3}
+    - {fileID: 1205235685119893981, guid: 4fc65e34c23ad334c90b2553d2dc10d5, type: 3}
+    - {fileID: -4390034953436289359, guid: 4fc65e34c23ad334c90b2553d2dc10d5, type: 3}
+    - {fileID: 2314588663329911776, guid: 4fc65e34c23ad334c90b2553d2dc10d5, type: 3}
+    fx: []
+    rate: 1
+  - name: death
+    body:
+    - {fileID: 8331784769251965679, guid: 8a01190a3374d754eba380627cc70326, type: 3}
+    - {fileID: -5063725481545236911, guid: 8a01190a3374d754eba380627cc70326, type: 3}
+    - {fileID: -5750790186763264889, guid: 8a01190a3374d754eba380627cc70326, type: 3}
+    - {fileID: -6469568802733825639, guid: 8a01190a3374d754eba380627cc70326, type: 3}
+    - {fileID: -920976109469392685, guid: 8a01190a3374d754eba380627cc70326, type: 3}
+    - {fileID: 8671812087478244133, guid: 8a01190a3374d754eba380627cc70326, type: 3}
+    - {fileID: 6649242022894843610, guid: 8a01190a3374d754eba380627cc70326, type: 3}
+    - {fileID: -2920374108263311174, guid: 8a01190a3374d754eba380627cc70326, type: 3}
+    - {fileID: 7261926445539983546, guid: 8a01190a3374d754eba380627cc70326, type: 3}
+    fx: []
+    rate: 1
+  - name: fall
+    body:
+    - {fileID: 4366773537017295157, guid: bade2a1d2b22ad04a902e269c3e65f0a, type: 3}
+    - {fileID: 2692954029333328115, guid: bade2a1d2b22ad04a902e269c3e65f0a, type: 3}
+    fx: []
+    rate: 1
+  - name: hit
+    body:
+    - {fileID: 1808334339020709327, guid: 7d03e34c712b94e43bdbce8619a96052, type: 3}
+    - {fileID: 421842583835691227, guid: 7d03e34c712b94e43bdbce8619a96052, type: 3}
+    - {fileID: -9030994784786619798, guid: 7d03e34c712b94e43bdbce8619a96052, type: 3}
+    - {fileID: 4457067721379432335, guid: 7d03e34c712b94e43bdbce8619a96052, type: 3}
+    fx: []
+    rate: 1
+  - name: idle
+    body:
+    - {fileID: 4013815094807291118, guid: 891516c07c51b2940955c10f37ae3a80, type: 3}
+    - {fileID: 8533494793272395384, guid: 891516c07c51b2940955c10f37ae3a80, type: 3}
+    - {fileID: 3497108704417326548, guid: 891516c07c51b2940955c10f37ae3a80, type: 3}
+    - {fileID: -208565884853960688, guid: 891516c07c51b2940955c10f37ae3a80, type: 3}
+    - {fileID: -6236679012064667157, guid: 891516c07c51b2940955c10f37ae3a80, type: 3}
+    - {fileID: 2039842812116659327, guid: 891516c07c51b2940955c10f37ae3a80, type: 3}
+    fx: []
+    rate: 1
+  - name: jump
+    body:
+    - {fileID: -3800841963980243821, guid: 6e8475ab39f99a640a9942e408ce7707, type: 3}
+    - {fileID: 1360195725033185750, guid: 6e8475ab39f99a640a9942e408ce7707, type: 3}
+    - {fileID: -350290617398252267, guid: 6e8475ab39f99a640a9942e408ce7707, type: 3}
+    fx: []
+    rate: 1
+  - name: run
+    body:
+    - {fileID: -9072182456662632768, guid: f447ea32a99517d4ead7aa9f13dd0383, type: 3}
+    - {fileID: 3754383015092808307, guid: f447ea32a99517d4ead7aa9f13dd0383, type: 3}
+    - {fileID: 5684238373392259506, guid: f447ea32a99517d4ead7aa9f13dd0383, type: 3}
+    - {fileID: 1289571402315350721, guid: f447ea32a99517d4ead7aa9f13dd0383, type: 3}
+    - {fileID: 5070041302844005721, guid: f447ea32a99517d4ead7aa9f13dd0383, type: 3}
+    - {fileID: 5444015447859975657, guid: f447ea32a99517d4ead7aa9f13dd0383, type: 3}
+    - {fileID: -3176091903704416137, guid: f447ea32a99517d4ead7aa9f13dd0383, type: 3}
+    - {fileID: 8212454628142420946, guid: f447ea32a99517d4ead7aa9f13dd0383, type: 3}
+    fx: []
+    rate: 1

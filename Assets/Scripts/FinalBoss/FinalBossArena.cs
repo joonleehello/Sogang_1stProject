@@ -10,7 +10,7 @@ namespace Game.FinalBoss
     /// <summary>
     /// Final boss practice ground (Scenes/FinalBossTraining): a flat floor, the player and the final
     /// boss. Dying revives the player and resets the boss; a killed boss comes back after a pause.
-    /// Training keys: 1 Echo · 2 Rain · 3 Dive · 4 Vortex · 5 Flurry (forces the next pattern),
+    /// Training keys: 1 Power · 2 Rain · 3 Dive · 4 Vortex (forces the next pattern),
     /// 9 toggles phase 2, R resets the boss, 0 cycles the time of day, F1 shows hit boxes.
     /// </summary>
     public class FinalBossArena : MonoBehaviour, IGameTick, IRealTick
@@ -35,9 +35,8 @@ namespace Game.FinalBoss
 
         static readonly (Key key, FinalBossBrain.Pattern p)[] Keys =
         {
-            (Key.Digit1, FinalBossBrain.Pattern.Echo), (Key.Digit2, FinalBossBrain.Pattern.Rain),
+            (Key.Digit1, FinalBossBrain.Pattern.Power), (Key.Digit2, FinalBossBrain.Pattern.Rain),
             (Key.Digit3, FinalBossBrain.Pattern.Dive), (Key.Digit4, FinalBossBrain.Pattern.Vortex),
-            (Key.Digit5, FinalBossBrain.Pattern.Flurry),
         };
 
         void Awake() { if (!parallax) parallax = FindAnyObjectByType<Parallax>(); }
@@ -53,6 +52,7 @@ namespace Game.FinalBoss
             SetTheme(theme);
             var p = World.Player;
             if (p) { p.Motor.Teleport(new Vector2(playerX, floorY)); p.SafePos = p.Feet; p.Slot2 = Element.Fire; }
+            World.Passives.Add(RunState.UltimatePassive); // practice: the ultimate is always on here
             var hud = FindAnyObjectByType<Hud>();
             if (hud && hud.bossBar) hud.bossBar.bossName = FinalBossSpawner.DisplayName;
             SpawnBoss(true);

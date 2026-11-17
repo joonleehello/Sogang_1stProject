@@ -2,11 +2,12 @@ using UnityEngine;
 
 namespace Game.Stages
 {
-    public enum PickupKind { Seal, Shard, Bundle, Scroll, Special, Potion }
+    public enum PickupKind { Seal, Shard, Bundle, Scroll, Special, Potion, Ultimate }
 
     /// <summary>
     /// A floating item (prototype Pickup). Seal: <see cref="refId"/> is the seal id; Special: the
-    /// element ("fire", "bind"); Scroll: <see cref="id"/> is the scroll id (scroll1, scroll3).
+    /// element ("fire", "bind"); Scroll: <see cref="id"/> is the scroll id (scroll1, scroll3); Ultimate: unlocks
+    /// the player's ultimate (RunState.UnlockUltimate), <see cref="refId"/> unused.
     /// Hidden pickups appear when an arena listing them in revealOnDone is cleared.
     /// This object sits at the item's feet point; the icon bobs 0.46u above it.
     /// </summary>
