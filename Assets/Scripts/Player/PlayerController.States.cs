@@ -17,11 +17,23 @@ namespace Game.Player
         int ax;
         PlayerTuning T;
 
+        /// <summary>
+        /// A scripted moment (the ferry ride) holds the player: no input is read, the body stands still in
+        /// the idle pose and whoever set this moves it (<see cref="CharacterMotor2D.Teleport"/>).
+        /// </summary>
+        [System.NonSerialized] public bool Held;
+
         public void GameTick(float dt)
         {
             T = Tuning;
             now = World.Now;
             St += dt;
+            if (Held)
+            {
+                Motor.Vx = 0; Motor.Vy = 0; ax = 0;
+                if (State != "idle") Set("idle");
+                return;
+            }
             ax = GameInput.Axis();
             // the motor's ground flag is from after last physics; a hit or bounce since then that sent us up counts as airborne
             onGround = Motor.OnGround && Motor.Vy <= 0.05f;
@@ -326,6 +338,7 @@ namespace Game.Player
 
         bool TryDodge()
         {
+            if (World.DashLocked) return false; // not earned yet (GameMap: the giant tree)
             if (DashCharges > 0 && now >= DodgeCdUntil && !(airDash && !onGround) && GameInput.Take(Act.Dodge, now, 0.12f))
             {
                 if (!onGround) airDash = true; // one dash per jump

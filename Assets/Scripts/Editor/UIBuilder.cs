@@ -550,6 +550,9 @@ namespace Game.EditorTools
             box.speakers.Add(new DialogueBox.SpeakerArt { id = "kkachi", displayName = "까치", left = false, portrait = bird, scale = 0.78f, voice = 1.35f });
             box.portraitLeft = PortraitImage("Portrait Left", panel, hero, 0.82f, -120, H + 53, new Vector2(0, 0));
             box.portraitRight = PortraitImage("Portrait Right", panel, bird, 0.78f, W + 53, H + 53, new Vector2(1, 0));
+            // both stand on the screen's bottom corners, so a screen narrower or wider than 16:9 keeps them in view
+            AnchorCorner(box.portraitLeft.rectTransform, new Vector2(0, 0), new Vector2(-120, -53));
+            AnchorCorner(box.portraitRight.rectTransform, new Vector2(1, 0), new Vector2(53, -53));
 
             // bubble: the rect is the paper body; the picture also holds the tail on its right, so it is
             // centred on the body and mirrored around it when the speaker stands on the left
@@ -613,6 +616,12 @@ namespace Game.EditorTools
             var s = AssetDatabase.LoadAssetAtPath<Sprite>($"{PortraitFolder}/{id}.png");
             if (!s) Debug.LogWarning("[Game] portrait not found: " + id);
             return s;
+        }
+
+        static void AnchorCorner(RectTransform rt, Vector2 corner, Vector2 offset)
+        {
+            rt.anchorMin = rt.anchorMax = corner;
+            rt.anchoredPosition = offset;
         }
 
         static Image PortraitImage(string name, Transform parent, Sprite s, float scale, float x, float y, Vector2 pivot)

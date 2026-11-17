@@ -32,6 +32,12 @@ namespace Game.Stages
         public bool opensGate;
         [Tooltip("Blocks switched on once the arena is cleared (the platforms that appear after the mid boss).")]
         public List<SwitchBlock> switchOnDone = new();
+        [Tooltip("Blocks switched off when the arena is cleared (a wall that opens).")]
+        public List<SwitchBlock> switchOffDone = new();
+        [Tooltip("Boss arena: spawn the final boss 묵령 (FinalBossSpawner) instead of the old boss.")]
+        public bool finalBoss;
+        [Tooltip("Mid boss (a boss arena that does not end the run): knots to cut, i.e. executions to beat it.")]
+        public int midBossKnots = 2;
         [Tooltip("Hidden pickups that appear once the arena is cleared.")]
         public List<Pickup> revealOnDone = new();
 

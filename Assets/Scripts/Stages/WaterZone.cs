@@ -62,7 +62,14 @@ namespace Game.Stages
             lastRipple = Time.time;
             if (rings)
             {
-                var ep = new ParticleSystem.EmitParams { position = new Vector3(x, top + 0.02f, 0), applyShapeToPosition = false };
+                // a ring lies flat on the surface just under the bright waterline: its far edge touches the line
+                // at full size (it grows 3.2x over its life), so no part of it floats in the air above the water
+                float full = Mathf.Max(0.06f, band), h = full / 3.2f;
+                var ep = new ParticleSystem.EmitParams
+                {
+                    position = new Vector3(x, top - full * 0.5f, 0), applyShapeToPosition = false,
+                    startSize3D = new Vector3(big ? 0.6f : 0.5f, h, 1f),
+                };
                 rings.Emit(ep, 1);
             }
         }

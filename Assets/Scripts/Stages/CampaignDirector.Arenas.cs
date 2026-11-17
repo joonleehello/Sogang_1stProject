@@ -40,6 +40,7 @@ namespace Game.Stages
             Sfx.Reward();
             foreach (var pk in ar.revealOnDone) if (pk) pk.hidden = false;
             foreach (var b in ar.switchOnDone) if (b) b.On = true;
+            foreach (var b in ar.switchOffDone) if (b) b.On = false;
             if (ar.opensGate && gate) gate.OpenGate();
         }
 
@@ -47,10 +48,19 @@ namespace Game.Stages
         {
             cur = a; fighting = true; waveIdx = 0;
             World.Bounds = new Range1(a.min, a.max);
+            if (a.boss && a.finalBoss)
+            {
+                var brain = Game.FinalBoss.FinalBossSpawner.Spawn(a.max - 3.2f, a.floor, true);
+                if (brain) { boss = brain.E ? brain.E : brain.GetComponent<Enemy>(); bossSpawned = boss; }
+                bossName = GameText.Get("boss.final", Game.FinalBoss.FinalBossSpawner.DisplayName);
+                Sfx.Knot();
+                if (bossSpawned) return;
+            }
             if (a.boss)
             {
                 boss = EnemyFactory.Spawn(EnemyKind.Boss, a.max - 2.6f, new SpawnOpts(y: a.floor, idle: true));
                 boss.Cd = 2.2f; boss.Facing = -1; bossSpawned = true;
+                if (!a.endsRun && a.midBossKnots > 0) boss.Knots = a.midBossKnots; // the mid boss goes down in two
                 bossName = GameText.Get("boss.name", "안개 장수 오보로");
                 Sfx.Knot();
                 return;

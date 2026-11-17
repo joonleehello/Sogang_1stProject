@@ -25,6 +25,12 @@ namespace Game.Stages
         public Parallax parallax;
         [Tooltip("Testing: the ultimate is usable in this scene without being unlocked (on in GameMap until the planner decides where it is earned).")]
         public bool ultimateForTesting;
+        [Tooltip("The dash is locked until RunState.UnlockDash (GameMap: earned at the giant tree).")]
+        public bool lockDash;
+
+        /// <summary>A side fight outside the arenas (the wraith) shown on the boss bar while it stands.</summary>
+        public static Enemy SideBoss;
+        public static string SideBossName = "";
 
         // ---- read by the HUD
         /// <summary>Mode name shown top right.</summary>
@@ -42,10 +48,11 @@ namespace Game.Stages
             {
                 if (boss && boss.Alive()) return boss;
                 if (oath && oath.state == OathState.Fight && oath.enemy && oath.enemy.Alive()) return oath.enemy;
+                if (SideBoss && SideBoss.Alive()) return SideBoss;
                 return null;
             }
         }
-        public string BossName => boss && boss.Alive() ? bossName : oath && oath.state == OathState.Fight ? GameText.Get("oath.name", oath.foeName) : "";
+        public string BossName => boss && boss.Alive() ? bossName : oath && oath.state == OathState.Fight ? GameText.Get("oath.name", oath.foeName) : SideBoss && SideBoss.Alive() ? SideBossName : "";
 
         // ---- state
         string id;
@@ -123,6 +130,8 @@ namespace Game.Stages
             if (!info) { Debug.LogError("[Game] CampaignDirector: no StageInfo in the scene"); enabled = false; return; }
             id = StageFlow.Claim(info.id, out bool fresh);
             if (fresh) RunState.Reset();
+            World.DashLocked = lockDash && !RunState.DashUnlocked;
+            SideBoss = null;
             theme = info.theme;
             if (info.kind == StageKind.Shrine) theme = StageFlow.ShrineTheme(id);
 
@@ -215,7 +224,7 @@ namespace Game.Stages
         static bool Gone(Enemy e) => !e || e.State == "dead" || (e.Removed && e.State != "dying");
 
         // F belongs to the execution first: shrines and duels only take it when no sealed enemy is in reach
-        static bool TakeInteract()
+        public static bool TakeInteract()
         {
             var p = World.Player;
             if (p)
@@ -232,6 +241,10 @@ namespace Game.Stages
             if (GameClock.Paused) Step(dtR);
             // dev shortcut for testers: F4 skips to the next level
             if (GameInput.DebugKeyDown(Key.F4) && Over == null) GoNext();
+            // F7 for testers: the fight going on now (arena waves, a boss, the oath duel, the wraith) is won at once
+            if (GameInput.DebugKeyDown(Key.F7) && Over == null && !GameClock.Paused) SkipFight();
+            // F8 for testers: straight to the ferry on the river bank (the boss's wall opened)
+            if (GameInput.DebugKeyDown(Key.F8) && Over == null && !GameClock.Paused) WarpToEnding();
             DrawProps();
         }
 
@@ -260,6 +273,43 @@ namespace Game.Stages
             UpdateCovers(dt);
             UpdateBamboo(dt);
             if (p.Feet.x > info.exitX && !fighting && (!gate || gate.Open)) Finish();
+        }
+
+        /// <summary>Dev: put the player on the river bank by the ferryman, every arena on the way done.</summary>
+        void WarpToEnding()
+        {
+            var ferry = FindAnyObjectByType<FerryEnding>();
+            var p = World.Player;
+            if (!ferry || !p) return;
+            SkipFight();
+            foreach (var a in arenas)
+            {
+                if (a.done) continue;
+                a.done = true;
+                foreach (var b in a.switchOnDone) if (b) b.On = true;
+                foreach (var b in a.switchOffDone) if (b) b.On = false;
+                if (a.opensGate && gate) gate.OpenGate();
+            }
+            fighting = false; cur = null; boss = null; bossSpawned = false;
+            World.Bounds = World.LevelBounds;
+            var at = (Vector2)ferry.transform.position + new Vector2(-1.6f, 0.05f);
+            p.Motor.Teleport(at); p.SafePos = at; respawn = at;
+            if (World.Camera) World.Camera.Snap();
+            World.Telemetry("warpEnding");
+        }
+
+        /// <summary>Dev: end the current fight as if every foe in it were beaten.</summary>
+        void SkipFight()
+        {
+            if (fighting && cur)
+            {
+                waveIdx = Mathf.Max(waveIdx, cur.waves.Count - 1); // no further waves come
+                foreach (var e in arenaFoes) Despawn(e);
+                if (bossSpawned && boss) Despawn(boss);
+            }
+            if (oath && oath.state == OathState.Fight && oath.enemy) Despawn(oath.enemy);
+            if (SideBoss) Despawn(SideBoss);
+            World.Telemetry("skipFight");
         }
 
         /// <summary>Enter on the result screen.</summary>
@@ -386,8 +436,10 @@ namespace Game.Stages
             else StageFlow.Go(next);
         }
 
-        void Ending()
+        /// <summary>The run's end screen (the ferry calls it when the boat has gone).</summary>
+        public void Ending()
         {
+            if (Over != null) return;
             Bank();
             int sec = 0, secT = 0;
             foreach (var st in CampaignData.Stages) { sec += RunState.Secrets.TryGetValue(st.id, out var l) ? l.Count : 0; secT += st.secrets; }
