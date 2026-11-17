@@ -61,7 +61,9 @@ namespace Game.Story
         {
             // CampaignDirector.Start places the player first
             yield return null;
-            dummy = Spawn(GameText.Get("tut.dummy", "짚인형"), dummyX, Dummy(), 1);
+            var dummyDef = Dummy();
+            // with its own straw picture the dummy needs no name over it
+            dummy = Spawn(dummyDef.sheetName == "dummy" ? null : GameText.Get("tut.dummy", "짚인형"), dummyX, dummyDef, 1);
             yield return new WaitForSecondsRealtime(0.6f);
             Say("tut_intro", Step.Move, (line, choice) =>
             {
@@ -281,6 +283,9 @@ namespace Game.Story
             d.attacks = new List<EnemyAttack>();
             d.hp = 9999; d.speed = 0; d.req = new List<int> { 99 };
             d.evades = false; d.knockResist = 0f; d.engageRange = 0f; d.souls = 0;
+            // the straw dummy picture (Resources/Characters/dummy: one painted frame for every pose)
+            var straw = Resources.Load<CharacterSheet>("Characters/dummy");
+            if (straw) { d.sheet = straw; d.sheetName = "dummy"; d.height = 1.55f; }
             return d;
         }
 
@@ -303,7 +308,7 @@ namespace Game.Story
             e.Facing = facing;
             e.Engaged = false; e.Dormant = true;
             e.Set("idle");
-            Label(e.transform, label, def.height + 0.25f);
+            if (!string.IsNullOrEmpty(label)) Label(e.transform, label, def.height + 0.25f);
             return e;
         }
 

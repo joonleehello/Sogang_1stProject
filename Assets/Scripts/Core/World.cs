@@ -120,6 +120,10 @@ namespace Game.Core
             Fx = FxTop = null; Projectiles = null; Combat = null; Camera = null; WorldUi = null;
             Bounds = LevelBounds = new Range1(-1000, 1000);
             LevelBottom = -50f;
+            DashLocked = false;
         }
+
+        /// <summary>The player cannot dash yet (GameMap before the giant tree). Off in every other scene.</summary>
+        public static bool DashLocked;
     }
 }

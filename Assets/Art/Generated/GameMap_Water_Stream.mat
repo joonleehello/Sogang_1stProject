@@ -39,7 +39,7 @@ Material:
     - _Deep: {r: 0.01, g: 0.06, b: 0.14, a: 0.55}
     - _Line: {r: 0.75, g: 1.4, b: 1.4, a: 1}
     - _Refl: {r: 0.6, g: 0.9, b: 1, a: 0.8}
-    - _SDFRect: {r: -2.4, g: -58.4, b: 100.8, a: 60.8}
+    - _SDFRect: {r: -2.4, g: -58.4, b: 156.8, a: 60.8}
     - _Shallow: {r: 0.2, g: 0.72, b: 0.78, a: 0.3}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

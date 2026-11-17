@@ -28,6 +28,8 @@ namespace Game.Core
         /// <see cref="UnlockUltimate"/>: a Pickup of kind Ultimate, a DialogueTrigger with grantUltimate, or code.
         /// </summary>
         public static bool UltimateUnlocked;
+        /// <summary>The dash (Act.Dodge) is earned in GameMap at the giant tree. Scenes that do not lock it ignore this.</summary>
+        public static bool DashUnlocked;
         public static int TotalParries, TotalPerfect, TotalExecutions, TotalHitsTaken;
         public static float TotalTime;
         public static readonly List<(string id, string grade)> Results = new();
@@ -38,7 +40,7 @@ namespace Game.Core
             Specials.Clear(); Special = null;
             Potions = 2; Shards = 0; Ammo = 3; HealBonus = 0;
             Bought.Clear(); Scrolls.Clear(); Secrets.Clear(); Oaths.Clear();
-            UltimateUnlocked = false;
+            UltimateUnlocked = false; DashUnlocked = false;
             TotalParries = TotalPerfect = TotalExecutions = TotalHitsTaken = 0; TotalTime = 0;
             Results.Clear();
         }
@@ -48,6 +50,13 @@ namespace Game.Core
         {
             UltimateUnlocked = true;
             World.Passives.Add(UltimatePassive);
+        }
+
+        /// <summary>Unlock the dash for the rest of the run and in the current scene.</summary>
+        public static void UnlockDash()
+        {
+            DashUnlocked = true;
+            World.DashLocked = false;
         }
 
         /// <summary>World passive that lets the player use the ultimate in this scene.</summary>

@@ -33,6 +33,10 @@ namespace Game.Core
         public Rigidbody2D Body { get; private set; }
         public BoxCollider2D Collider { get; private set; }
         public bool OnGround { get; private set; }
+        /// <summary>Normal of the ground under the feet (up on flat ground; tilted on a slope collider).</summary>
+        public Vector2 GroundNormal { get; private set; } = Vector2.up;
+        float slopeT = -10f; // last time the feet stood on a slope
+        bool onSlopeLine;     // held on a SlopeWalk line this tick
         public bool OnOneWay { get; private set; }
 
         /// <summary>Raised the frame the body lands, with the downward speed it hit at (u/s, positive).</summary>
@@ -43,7 +47,10 @@ namespace Game.Core
 
         public Vector2 Position => Body.position;
         public Vector2 Velocity { get => Body.linearVelocity; set => Body.linearVelocity = value; }
-        public float Vx { get => Body.linearVelocity.x; set => Body.linearVelocity = new Vector2(value, Body.linearVelocity.y); }
+        // on a SlopeWalk line the body moves along the incline at the walker's speed, so its horizontal part is
+        // smaller; Vx reads back the walker's own (flat) speed so acceleration code does not see it shrink
+        public float Vx { get => Body.linearVelocity.x / (onSlopeLine ? slopeScale : 1f); set => Body.linearVelocity = new Vector2(value, Body.linearVelocity.y); }
+        float slopeScale = 1f;
         public float Vy { get => Body.linearVelocity.y; set => Body.linearVelocity = new Vector2(Body.linearVelocity.x, value); }
 
         float dropUntil = -1, fallSpeed;
@@ -176,7 +183,27 @@ namespace Game.Core
                 float ahead = Body.position.x + Mathf.Sign(v.x) * (width * 0.5f * 0.6f + Mathf.Abs(v.x) * dt);
                 if (!LevelQuery.HasSupport(new Vector2(ahead, Body.position.y), false)) v.x = 0;
             }
-            if (stepUp > 0 && OnGround && Mathf.Abs(v.x) > 0.05f && v.y <= 0.01f) StepUp(Mathf.Sign(v.x));
+            if (stepUp > 0 && OnGround && !onSlopeLine && Mathf.Abs(v.x) > 0.05f && v.y <= 0.01f) StepUp(Mathf.Sign(v.x));
+            // on a slope: move along it (no hops off it going down, no pushing into it going up), and stand
+            // still on it without gravity pulling the body down the incline
+            // (walking up it the body rises too, so anything up to the slope's own rise is still walking, not a jump)
+            if (onSlopeLine && OnGround && v.y <= Mathf.Abs(v.x) + 0.3f)
+            {
+                // on a SlopeWalk line: walk along it at the same speed as on flat ground (the run speed turned
+                // along the incline); GameTick puts the feet back on the line after physics
+                Body.gravityScale = 0f;
+                float s = v.x; // set this tick by the walker (Vx), still flat speed
+                slopeScale = Mathf.Max(0.3f, GroundNormal.y);
+                v = Mathf.Abs(s) < 0.05f ? Vector2.zero : new Vector2(s * GroundNormal.y, -s * GroundNormal.x);
+            }
+            else if (stepUp > 0 && OnGround && GroundNormal.y < 0.985f && GroundNormal.y > 0.5f
+                && v.y <= Mathf.Abs(v.x) * Mathf.Abs(GroundNormal.x / GroundNormal.y) + 0.15f)
+            {
+                Body.gravityScale = 0f;
+                v.y = Mathf.Abs(v.x) < 0.05f ? 0f : -v.x * GroundNormal.x / GroundNormal.y;
+            }
+            // over the top of a slope onto flat ground: drop what is left of the climb instead of hopping
+            else if (stepUp > 0 && OnGround && GroundNormal.y >= 0.985f && v.y > 0.05f && v.y <= Mathf.Abs(v.x) + 0.3f && Time.time - slopeT < 0.4f) v.y = 0f;
             Body.linearVelocity = v;
             fallSpeed = -v.y;
         }
@@ -192,7 +219,15 @@ namespace Game.Core
             bool was = OnGround;
             var feet = Body.position;
             OnGround = false; OnOneWay = false;
-            if (Body.linearVelocity.y <= 0.05f)
+            // walking up a slope moves the body upward too: it still stands on the ground then
+            // (a slope right under the feet, and rising no faster than walking up it: not a jump)
+            var under = stepUp > 0 ? Physics2D.Raycast(feet + new Vector2(0, 0.06f), Vector2.down, 0.4f, groundMask) : default;
+            // the ground is right under the feet and the body rises no faster than it walks: walking up (onto or off
+            // a slope), not a jump (a jump starts at jumpVel, well above any walking speed)
+            bool climbing = under && under.normal.y > 0.5f && under.distance < 0.3f && Body.linearVelocity.y > 0.05f
+                && Body.linearVelocity.y <= Mathf.Abs(Body.linearVelocity.x) + 0.3f
+                && (under.normal.y < 0.985f || Time.time - slopeT < 0.4f || was);
+            if (Body.linearVelocity.y <= 0.05f || climbing)
             {
                 // a thin box just below the feet, slightly narrower than the body
                 var size = new Vector2(width * 0.9f, 0.02f);
@@ -222,6 +257,41 @@ namespace Game.Core
                         break;
                     }
                 }
+            }
+            // walking down a stair of one-tile steps: stay on the ground instead of dropping off each step
+            // (the slope down to the river read as a run of tiny falls). Only for walkers that step up too.
+            if (!OnGround && was && stepUp > 0 && !Dropping && Body.linearVelocity.y <= 0.05f)
+            {
+                var down = Physics2D.BoxCast(feet + new Vector2(0, 0.05f), new Vector2(width * 0.8f, 0.02f), 0, Vector2.down, stepUp + 0.05f, groundMask | oneWayMask.value);
+                if (down && down.normal.y > 0.7f && down.distance > 0.02f)
+                {
+                    float drop = down.distance - 0.05f;
+                    Body.position = new Vector2(feet.x, feet.y - drop);
+                    Body.linearVelocity = new Vector2(Body.linearVelocity.x, 0);
+                    OnGround = true; OnOneWay = (oneWayMask.value & (1 << down.collider.gameObject.layer)) != 0;
+                }
+            }
+            // a painted incline (SlopeWalk): the feet stay exactly on its line while walking, no hops, no slides
+            onSlopeLine = false;
+            if (stepUp > 0 && !Dropping && Game.Stages.SlopeWalk.At(feet.x, out float sy, out var sn))
+            {
+                var vel = Body.linearVelocity;
+                float gap = feet.y - sy;
+                bool walking = vel.y <= Mathf.Abs(vel.x) + 0.3f;
+                if (walking && gap > -0.3f && gap < 0.3f && (was || OnGround || gap < 0.12f))
+                {
+                    Body.position = new Vector2(feet.x, sy);
+                    Body.linearVelocity = new Vector2(vel.x, 0f);
+                    OnGround = true; OnOneWay = false; onSlopeLine = true;
+                }
+            }
+            GroundNormal = Vector2.up;
+            if (onSlopeLine && Game.Stages.SlopeWalk.At(Body.position.x, out _, out var sn2)) { GroundNormal = sn2; slopeT = Time.time; }
+            else if (OnGround)
+            {
+                var g = Physics2D.Raycast(Body.position + new Vector2(0, 0.06f), Vector2.down, 0.3f, groundMask);
+                if (g && g.normal.y > 0.5f) GroundNormal = g.normal;
+                if (GroundNormal.y < 0.985f) slopeT = Time.time;
             }
             if (OnGround && !was && fallSpeed > 2f) Landed?.Invoke(fallSpeed);
         }

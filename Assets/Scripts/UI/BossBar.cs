@@ -52,14 +52,24 @@ namespace Game.UI
         public void Hide() => UiUtil.Show(panel, false);
 
         /// <summary>Show the bar for <paramref name="e"/>, or hide it when null, dead or in its knot.</summary>
+        Enemy shown;
+        int knotsAtStart;
+
         public void Tick(Enemy e)
         {
             Init();
             bool on = e && !e.Removed && e.Alive() && e.State != "knot";
             UiUtil.Show(panel, on);
             if (!on) return;
+            // knot pips: as many as this boss started with (the mid boss and 묵령 have two, the old boss three)
+            if (e != shown) { shown = e; knotsAtStart = e.Knots; }
+            knotsAtStart = Mathf.Max(knotsAtStart, e.Knots);
 
-            UiUtil.Text(nameText, e.IsBoss ? Game.Core.GameText.Get("boss.name", bossName) : Game.Core.GameText.Get("oath.name", oathName));
+            // the stage knows who is standing there (the final boss, the wraith, the oath foe); the table names are the fallback
+            var cd = Game.Stages.CampaignDirector.Instance;
+            string stageName = cd ? cd.BossName : null;
+            UiUtil.Text(nameText, !string.IsNullOrEmpty(stageName) ? stageName
+                : e.IsBoss ? Game.Core.GameText.Get("boss.name", bossName) : Game.Core.GameText.Get("oath.name", oathName));
             if (hpFill) hpFill.fillAmount = Mathf.Clamp01(e.Hp / (float)Mathf.Max(1, e.MaxHp));
 
             int n = Mathf.Max(1, e.Req);
@@ -89,7 +99,7 @@ namespace Game.UI
             for (int i = 0; i < knots.Length; i++)
             {
                 if (!knots[i]) continue;
-                UiUtil.Show(knots[i], e.IsBoss);
+                UiUtil.Show(knots[i], e.IsBoss && i < knotsAtStart);
                 knots[i].color = i < e.Knots ? knotOn : knotOff;
             }
         }
