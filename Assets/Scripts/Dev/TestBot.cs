@@ -160,11 +160,14 @@ namespace Game.Dev
             if (shot != null && p.Motor.OnGround) { if (Mathf.Sign(shot.pos.x - feet.x) != p.Facing) Inj(shot.pos.x > feet.x ? Act.Right : Act.Left, true); Inj(Act.Parry, tick % 3 == 0); return; }
             var t = pts[wp];
             float dx = t.x - feet.x, dy = t.y - feet.y; // +dy = target above (Unity y up)
-            if (Mathf.Abs(dx) < 0.3f && Mathf.Abs(dy) < 0.4f) { if (t.z == 1) Inj(Act.Execute, true); trace.Add($"{wp}@{GameClock.Now:0}"); wp++; stuck = 0; best = 1e9f; since = 0; return; }
+            if (Mathf.Abs(dx) < 0.3f && Mathf.Abs(dy) < 0.4f && p.Motor.OnGround) { // on the ground: a landing passed mid-jump is not reached (and letting go of jump there cut the jump short)
+                if (t.z == 1) Inj(Act.Execute, true); trace.Add($"{wp}@{GameClock.Now:0}"); wp++; stuck = 0; best = 1e9f; since = 0; return; }
             // no progress toward this point for ~4 s: give up on it (knocked off the intended path)
             float dist = Mathf.Sqrt(dx * dx + dy * dy);
             if (dist < best - 0.2f) { best = dist; since = 0; } else if (++since > 240) { trace.Add($"skip{wp}({feet.x:0.0},{feet.y:0.0})"); wp++; best = 1e9f; since = 0; return; }
-            if (Mathf.Abs(dx) > 0.18f) Inj(dx > 0 ? Act.Right : Act.Left, true);
+            // in the air close over the landing: let go instead of steering back and forth (it pulled the body
+            // back off the end of a short plank)
+            if (Mathf.Abs(dx) > (p.Motor.OnGround || dy > 0.2f ? 0.18f : 0.45f)) Inj(dx > 0 ? Act.Right : Act.Left, true);
             if (dy > 0.3f)
             {
                 float dir = Mathf.Sign(dx == 0 ? 1 : dx);

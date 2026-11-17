@@ -117,6 +117,8 @@ namespace Game.Core
         public static void Shatter() { if (!Play("plate", 0.75f, 1f, 0, 0.1f)) Noise(0.2f, 0.5f, HP, 2000); Play("wood", 0.3f, 1.3f); }
         public static void Timber() { Play("wood", 0.8f, 0.6f); Play("chop", 0.6f, 0.7f, 0.05f); Noise(0.5f, 0.25f, LP, 900, 200, 1, 0.1f); }
         public static void Ui() { Tone(880, Sine, 0.06f, 0.1f); }
+        // dialogue: a soft blip every couple of letters while a line types out, pitched per speaker
+        public static void Talk(float pitch = 1f) { Tone(540f * pitch * Random.Range(0.94f, 1.06f), Sine, 0.035f, 0.035f); }
         // pause menu: the sword flies in (whoosh), sticks (thunk), each option's brush stroke (swish)
         public static void MenuWhoosh() { if (!Play("swingH", 0.55f, 1.25f, 0.03f, 0)) Noise(0.14f, 0.3f, BP, 900, 2600, 0.8f); }
         public static void MenuThunk()

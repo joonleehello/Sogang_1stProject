@@ -1,0 +1,5 @@
+gm_kit_ledge_s 0.1346
+gm_kit_ledge_c 0.0950
+gm_kit_wall_s 0.1575
+gm_kit_ceil_c 0.4298
+gm_kit_wall_c 0.0263

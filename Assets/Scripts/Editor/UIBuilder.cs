@@ -103,6 +103,8 @@ namespace Game.EditorTools
             hud.result = BuildResult<ResultScreen>("Result", rt);
             hud.ending = BuildResult<EndingScreen>("Ending", rt);
             hud.bag = BuildBag(rt);
+            BuildTutorialHint(rt);
+            hud.dialogue = BuildDialogue(rt);
             hud.pause = BuildPause(rt);
 
             int ui = LayerMask.NameToLayer("UI");
@@ -189,6 +191,17 @@ namespace Game.EditorTools
             var tip = new Vector2(0.5f, 0f);
             var sword = Img("Sword", shake, "pause_sword", tipX, tipY, swordW, swordH, tip, Color.white);
             pm.sword = sword.rectTransform;
+            sword.material = MetalMaterial(); // faint glow on the lower blade
+            // and a soft white haze around it, reaching a little past the blade (the picture has a
+            // 160 px margin at the sword's 440 px width, so it overhangs the sword by the same ratio)
+            var glow = Img("Glow", sword.rectTransform, "pause_sword_glow", 0, 0, 0, 0, MC, new Color(1, 1, 1, 0));
+            var grt = glow.rectTransform;
+            grt.anchorMin = Vector2.zero; grt.anchorMax = Vector2.one;
+            float pad = swordW * 160f / 440f;
+            grt.offsetMin = new Vector2(-pad, -pad * swordH / swordW * 440f / 3600f);
+            grt.offsetMax = new Vector2(pad, pad * swordH / swordW * 440f / 3600f);
+            glow.raycastTarget = false;
+            pm.swordGlow = glow;
             // the painted cord and tassel, cut off the sword picture: hangs from where the cord leaves
             // the hilt (72% across, 97% up the sword) and swings around that point
             var tgo = new GameObject("Tassel", typeof(RectTransform));
@@ -223,6 +236,18 @@ namespace Game.EditorTools
         }
 
         /// <summary>Shared material asset for the pause menu's ink frame (Game/UIInkReveal).</summary>
+        static Material MetalMaterial()
+        {
+            const string path = Root + "/Art/UI/pause_metal.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m) return m;
+            var sh = Shader.Find("Game/UIMetal");
+            if (!sh) { Debug.LogWarning("[Game] shader Game/UIMetal not found"); return null; }
+            m = new Material(sh) { name = "pause_metal" };
+            AssetDatabase.CreateAsset(m, path);
+            return m;
+        }
+
         static Material InkRevealMaterial()
         {
             const string path = Root + "/Art/UI/pause_ink.mat";
@@ -273,15 +298,17 @@ namespace Game.EditorTools
             var det = Node("Detail", c, 0, 0, W, H, TL);
             bag.detail = det.gameObject;
             bag.detailGroup = det.gameObject.AddComponent<CanvasGroup>();
-            Img("Sun", det, "bag_disc", 2050, 860, 1000, 1000, MC, new Color(0.54f, 0.11f, 0.15f, 0.2f));
-            var enso = Img("Enso", det, "bag_enso", 2040, 880, 760, 677, MC, new Color(0.93f, 0.89f, 0.82f, 0.5f));
+            // the picture sits high and smaller, leaving room for the description under it
+            const float discY = 740f;
+            Img("Sun", det, "bag_disc", 2050, discY - 10, 700, 700, MC, new Color(0.54f, 0.11f, 0.15f, 0.2f));
+            var enso = Img("Enso", det, "bag_enso", 2040, discY, 540, 481, MC, new Color(0.93f, 0.89f, 0.82f, 0.5f));
             enso.rectTransform.localRotation = Quaternion.Euler(0, 0, 12);
             // a disc of the same hanji colour as the sheet, so the red seal pictures read on it
-            var big = Img("BigDisc", det, "bag_disc", 2040, 880, 480, 480, MC, Hex(0xe8dfcc));
+            var big = Img("BigDisc", det, "bag_disc", 2040, discY, 340, 340, MC, Hex(0xe8dfcc));
             bag.bigDisc = big.rectTransform;
             bag.bigIcon = Img("Icon", big.rectTransform, "seal", 0, 0, 0, 0, TL, Color.white);
             StretchFill(bag.bigIcon.rectTransform);
-            bag.bigIcon.rectTransform.offsetMin = new Vector2(70, 70); bag.bigIcon.rectTransform.offsetMax = new Vector2(-70, -70);
+            bag.bigIcon.rectTransform.offsetMin = new Vector2(50, 50); bag.bigIcon.rectTransform.offsetMax = new Vector2(-50, -50);
             bag.bigIcon.preserveAspect = true;
             bag.burnMaterial = BurnMaterial();
             // the name on a black stroke that runs off the right edge of the screen
@@ -291,16 +318,17 @@ namespace Game.EditorTools
             StretchFill(banner.rectTransform);
             bag.descName = Txt("Label", nameRow, "정확한 튕겨내기", 130, 100, 76, 0xfbf6ee, true, ML);
             bag.descSub = Txt("DescSub", det, "칸 2", 1620, 570, 38, 0xc9bca8, false, TL);
-            bag.descText = Txt("DescText", det, "", 2040, 1150, 32, 0xc9bca8, false, TC, width: 820, lineSpacingPx: 10);
+            // description under the picture (game_text.csv rows desc.<item id>)
+            bag.descText = Txt("DescText", det, "", 2040, discY + 205, 36, 0xe2d8c8, true, TC, width: 860, lineSpacingPx: 14, height: 200);
 
-            var act = Node("Action", det, 2040, 1268, 720, 150, MC);
+            var act = Node("Action", det, 2040, 1235, 720, 150, MC);
             act.localRotation = Quaternion.Euler(0, 0, -1.5f);
             bag.actionButton = act;
             var actStroke = Img("Stroke", act, "bag_stroke", 0, 0, 0, 0, TL, ink);
             StretchFill(actStroke.rectTransform);
             KeyBadge(act, "Enter", 150, 75, 118, Hex(0x8a1c26), 28, 0xfbf6ee);
             bag.actionLabel = Txt("Label", act, "끼우기", 420, 75, 58, 0xfbf6ee, true, MC);
-            bag.actionNote = Txt("ActionNote", det, "사당에서만 바꿀 수 있습니다", 2040, 1380, 28, 0xa89e90, false, MC);
+            bag.actionNote = Txt("ActionNote", det, "사당에서만 바꿀 수 있습니다", 2040, 1330, 28, 0xa89e90, false, MC);
 
             // ---- the hanji sheet, tilted: a folded letter. Shadow under it, then a RectMask2D that
             // uncovers it panel by panel; the paper and everything on it sit at full size inside
@@ -488,6 +516,305 @@ namespace Game.EditorTools
         /// Swap the Bag in Assets/Prefabs/HUD.prefab for a fresh <see cref="BuildBag"/> without touching
         /// the rest of the HUD (the Build UI Prefabs menu rebuilds everything, the Title scene too).
         /// </summary>
+        // ================================================================ Dialogue
+        const string PortraitFolder = Root + "/Art/Portraits";
+        static readonly string[] DialogueArt = { "UI/dlg_bubble", "UI/dlg_choice", "UI/dlg_name", "Portraits/portrait_hero", "Portraits/portrait_kkachi", "Portraits/title_hero" };
+
+        /// <summary>
+        /// Conversation screen (<see cref="DialogueBox"/>) in the ink-wash style of the pause menu:
+        /// dim and a darker floor, half-body portraits at the bottom corners (hero left), a torn hanji
+        /// bubble whose tail points at the speaker, the name on a red brush stroke, and up to three hanji
+        /// slips for choices. Public so an existing HUD prefab can get it without a rebuild (<see cref="PatchDialogue"/>).
+        /// </summary>
+        public static DialogueBox BuildDialogue(RectTransform parent)
+        {
+            if (!serif || !sans) LoadFonts();
+            SetupDialogueArt();
+            var old = parent.Find("Dialogue");
+            if (old) Object.DestroyImmediate(old.gameObject);
+            var root = Group("Dialogue", parent, TL);
+            var box = root.gameObject.AddComponent<DialogueBox>();
+            var panel = Group("Panel", root, TL);
+            box.panel = panel.gameObject;
+            box.dim = Img("Dim", panel, "white", 0, 0, 0, 0, TL, new Color(0.02f, 0.02f, 0.03f, 0f));
+            StretchFill(box.dim.rectTransform);
+            box.dim.raycastTarget = true; // swallow clicks meant for the game behind
+            box.shade = Img("Shade", panel, "white", 0, 560, W, H - 560, TL, new Color(1, 1, 1, 0));
+            var grad = box.shade.gameObject.AddComponent<UiGradient>();
+            grad.top = new Color(0, 0, 0, 0); grad.bottom = new Color(0, 0.0f, 0, 0.75f);
+
+            // portraits stand on the bottom edge, a little past it, in the corners
+            var hero = Portrait("portrait_hero");
+            var bird = Portrait("portrait_kkachi");
+            box.speakers.Add(new DialogueBox.SpeakerArt { id = "hero", displayName = "무사", left = true, portrait = hero, scale = 0.82f, voice = 0.85f });
+            box.speakers.Add(new DialogueBox.SpeakerArt { id = "kkachi", displayName = "까치", left = false, portrait = bird, scale = 0.78f, voice = 1.35f });
+            box.portraitLeft = PortraitImage("Portrait Left", panel, hero, 0.82f, -120, H + 53, new Vector2(0, 0));
+            box.portraitRight = PortraitImage("Portrait Right", panel, bird, 0.78f, W + 53, H + 53, new Vector2(1, 0));
+
+            // bubble: the rect is the paper body; the picture also holds the tail on its right, so it is
+            // centred on the body and mirrored around it when the speaker stands on the left
+            const float bw = 1227f, bh = 320f, picW = 1346f;
+            box.bubble = Node("Bubble", panel, 667, 853, bw, bh, TL);
+            box.bubblePaper = Img("Paper", box.bubble, "dlg_bubble", bw * 0.5f, bh * 0.5f, picW, bh, new Vector2(bw * 0.5f / picW, 0.5f), Color.white);
+            var plate = Img("Name", box.bubble, "dlg_name", 67, -45, 333, 88, TL, Color.white);
+            plate.rectTransform.localRotation = Quaternion.Euler(0, 0, -2f);
+            box.namePlate = plate.rectTransform;
+            box.nameText = Txt("Label", plate.rectTransform, "까치", 44, 46, 40, 0xfaeede, true, ML);
+            box.text = Txt("Text", box.bubble, "", 139, 84, 53, 0x1e1a18, true, TL, width: 980, height: 220, lineSpacingPx: 20);
+            var nxt = Img("Next", box.bubble, "white", bw - 104, bh - 70, 20, 20, MC, Hex(0xc20d17));
+            nxt.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+            box.next = nxt;
+
+            // choices: hanji slips stacked down and a little to the right, under the hero's hat brim
+            for (int i = 0; i < 3; i++)
+            {
+                var row = new DialogueBox.Row();
+                row.root = Node("Choice " + i, panel, 627 + i * 29, 780 + i * 187, 1040, 155, TL);
+                row.paper = Img("Paper", row.root, "dlg_choice", 0, 0, 1040, 155, TL, Color.white);
+                var mark = Img("Marker", row.root, "white", 93, 77, 18, 18, MC, Hex(0xc20d17));
+                mark.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+                row.marker = mark;
+                row.label = Txt("Label", row.root, "", 139, 77, 48, 0x1e1a18, true, ML, width: 860);
+                box.rows.Add(row);
+            }
+            panel.gameObject.SetActive(false);
+            return box;
+        }
+
+        /// <summary>Training ground key hint (<see cref="TutorialHint"/>): ink text on a hanji slip (the dialogue choice paper) at the top centre, under the screens.</summary>
+        public static TutorialHint BuildTutorialHint(RectTransform parent)
+        {
+            if (!serif || !sans) LoadFonts();
+            var old = parent.Find("TutorialHint");
+            if (old) Object.DestroyImmediate(old.gameObject);
+            var g = Group("TutorialHint", parent, TC);
+            var hint = g.gameObject.AddComponent<TutorialHint>();
+            var root = Node("Root", g, W * 0.5f, 140, 1100, 140, MC);
+            hint.root = root;
+            // centred children: the slip is resized to the text at runtime
+            hint.paper = Img("Paper", root, "dlg_choice", 550, 70, 1100, 140, MC, new Color(1, 1, 1, 0));
+            Centre(hint.paper.rectTransform);
+            hint.text = Txt("Text", root, "", 550, 72, 44, 0x1e1a18, true, MC);
+            Centre(hint.text.rectTransform);
+            return hint;
+        }
+
+        /// <summary>Anchor and pivot at the parent's centre, so resizing the parent keeps the child centred.</summary>
+        static void Centre(RectTransform rt)
+        {
+            var size = rt.sizeDelta;
+            rt.anchorMin = rt.anchorMax = rt.pivot = MC;
+            rt.sizeDelta = size;
+            rt.anchoredPosition = Vector2.zero;
+        }
+
+        static Sprite Portrait(string id)
+        {
+            var s = AssetDatabase.LoadAssetAtPath<Sprite>($"{PortraitFolder}/{id}.png");
+            if (!s) Debug.LogWarning("[Game] portrait not found: " + id);
+            return s;
+        }
+
+        static Image PortraitImage(string name, Transform parent, Sprite s, float scale, float x, float y, Vector2 pivot)
+        {
+            var size = s ? s.rect.size * scale : new Vector2(800, 1100);
+            var rt = Node(name, parent, x, y, size.x, size.y, pivot);
+            var img = rt.gameObject.AddComponent<Image>();
+            img.sprite = s;
+            img.raycastTarget = false;
+            return img;
+        }
+
+        /// <summary>Import the dialogue pictures as plain sprites (no mipmaps, transparent edges).</summary>
+        static void SetupDialogueArt()
+        {
+            foreach (var id in DialogueArt)
+            {
+                string path = $"{Root}/Art/{id}.png";
+                if (AssetImporter.GetAtPath(path) is not TextureImporter ti) { Debug.LogWarning("[Game] dialogue art missing: " + path); continue; }
+                bool dirty = false;
+                if (ti.textureType != TextureImporterType.Sprite) { ti.textureType = TextureImporterType.Sprite; dirty = true; }
+                if (ti.spriteImportMode != SpriteImportMode.Single) { ti.spriteImportMode = SpriteImportMode.Single; dirty = true; }
+                if (ti.mipmapEnabled) { ti.mipmapEnabled = false; dirty = true; }
+                if (!ti.alphaIsTransparency) { ti.alphaIsTransparency = true; dirty = true; }
+                if (dirty) ti.SaveAndReimport();
+            }
+        }
+
+        /// <summary>Add or replace the Dialogue screen in Assets/Prefabs/HUD.prefab without touching the rest (drawn under the pause menu).</summary>
+        [MenuItem("Tools/Game/Patch Dialogue Into HUD", priority = 23)]
+        public static void PatchDialogue()
+        {
+            LoadFonts();
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                var hud = root.GetComponent<Hud>();
+                var rt = (RectTransform)root.transform;
+                hud.dialogue = BuildDialogue(rt);
+                if (hud.pause) hud.dialogue.transform.SetSiblingIndex(hud.pause.transform.GetSiblingIndex());
+                // the training hint sits under the dialogue (it hides while a conversation pauses the game anyway)
+                var hint = BuildTutorialHint(rt);
+                hint.transform.SetSiblingIndex(hud.dialogue.transform.GetSiblingIndex());
+                int ui = LayerMask.NameToLayer("UI");
+                foreach (var t in hud.dialogue.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = ui;
+                foreach (var t in hint.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = ui;
+                PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+                Debug.Log("[Game] Dialogue patched into " + PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
+        /// <summary>
+        /// Keyboard layout picker on the title (<see cref="ControlsPicker"/>): dim, a heading, two hanji
+        /// cards (WASD + HJKL, arrows + ZXCV) listing their keys, and a key hint line at the bottom.
+        /// </summary>
+        public static ControlsPicker BuildControlsPicker(RectTransform parent)
+        {
+            if (!serif || !sans) LoadFonts();
+            SetupBagArt();
+            var old = parent.Find("Controls");
+            if (old) Object.DestroyImmediate(old.gameObject);
+            var root = Group("Controls", parent, TL);
+            var cp = root.gameObject.AddComponent<ControlsPicker>();
+            var panel = Group("Panel", root, TL);
+            cp.panel = panel.gameObject;
+            cp.dim = Img("Dim", panel, "white", 0, 0, 0, 0, TL, new Color(0.02f, 0.02f, 0.03f, 0f));
+            StretchFill(cp.dim.rectTransform);
+            cp.dim.raycastTarget = true;
+            cp.heading = Txt("Heading", panel, "조작 방식을 고르세요", W * 0.5f, 290, 64, 0xfff8ec, true, MC, stroke: 8, strokeColor: 0x1a1208);
+            cp.footer = Txt("Footer", panel, "", W * 0.5f, 1215, 34, 0xe9dfd0, true, MC, stroke: 6, strokeColor: 0x1a1208);
+            var schemes = new[] { ControlScheme.Wasd, ControlScheme.Arrows };
+            for (int i = 0; i < 2; i++)
+            {
+                var o = new ControlsPicker.Option { scheme = schemes[i] };
+                o.root = Node("Card " + schemes[i], panel, i == 0 ? 820 : 1740, 770, 860, 720, MC);
+                o.paper = Img("Paper", o.root, "bag_paper", 0, 0, 860, 720, TL, Color.white);
+                o.paper.type = Image.Type.Sliced;
+                var mark = Img("Marker", o.root, "white", 80, 110, 22, 22, MC, Hex(0xc20d17));
+                mark.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+                o.marker = mark;
+                o.title = Txt("Title", o.root, "", 120, 110, 60, 0x1e1a18, true, ML);
+                o.keys = Txt("Keys", o.root, "", 120, 190, 38, 0x1e1a18, true, TL, width: 660, lineSpacingPx: 10);
+                cp.options.Add(o);
+            }
+            panel.gameObject.SetActive(false);
+            return cp;
+        }
+
+        /// <summary>Add or replace the layout picker in the Title scene and hook it to the title menu.</summary>
+        [MenuItem("Tools/Game/Patch Controls Picker Into Title", priority = 25)]
+        public static void PatchControlsPicker()
+        {
+            LoadFonts();
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                foreach (var go in scene.GetRootGameObjects())
+                {
+                    var menu = go.GetComponent<TitleMenu>();
+                    if (!menu) continue;
+                    menu.picker = BuildControlsPicker((RectTransform)go.transform);
+                    int ui = LayerMask.NameToLayer("UI");
+                    foreach (var t in menu.picker.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = ui;
+                    EditorUtility.SetDirty(menu);
+                }
+                EditorSceneManager.SaveScene(scene);
+            }
+            finally { if (SceneManager.sceneCount > 1) EditorSceneManager.CloseScene(scene, true); }
+        }
+
+        /// <summary>Fixed screen texts that read their words from the game text table, by the text they were built with.</summary>
+        static readonly Dictionary<string, string> StaticTextKeys = new()
+        {
+            { "인장 칸", "ui.bag.slots" },
+            { "혼을 바쳐 강해집니다. 바친 것은 되돌릴 수 없습니다.", "ui.bag.shopNote" },
+            { "닫기", "ui.bag.close" },
+            { "방향키, 마우스 고르기   ·   Backspace 타이틀로", "ui.bag.footer" },
+            { "흰 점 나   노란 점 사당   붉은 원 맹세 결투", "ui.bag.mapLegend" },
+            { "프로토타입 (제목 미정)", "ui.title.name" },
+            { "↑↓ 고르기 · Enter 시작 · M 소리 켜기/끄기", "ui.title.keys" },
+        };
+
+        /// <summary>
+        /// Tools/Game/Link Static Texts To Table: put a <see cref="GameTextLabel"/> on every fixed text of the
+        /// HUD prefab and the Title scene listed in <see cref="StaticTextKeys"/>, so editing
+        /// Resources/Text/game_text.csv changes them too.
+        /// </summary>
+        [MenuItem("Tools/Game/Link Static Texts To Table", priority = 26)]
+        public static void LinkStaticTexts()
+        {
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            int n;
+            try { n = TagTexts(root); PrefabUtility.SaveAsPrefabAsset(root, PrefabPath); }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            int m = 0;
+            foreach (var go in scene.GetRootGameObjects()) m += TagTexts(go);
+            EditorSceneManager.SaveScene(scene);
+            if (SceneManager.sceneCount > 1) EditorSceneManager.CloseScene(scene, true);
+            Debug.Log($"[Game] static texts linked: HUD {n}, Title {m}");
+        }
+
+        static int TagTexts(GameObject root)
+        {
+            int n = 0;
+            foreach (var t in root.GetComponentsInChildren<TMP_Text>(true))
+            {
+                if (!StaticTextKeys.TryGetValue(t.text, out var key)) continue;
+                var l = t.GetComponent<GameTextLabel>() ?? t.gameObject.AddComponent<GameTextLabel>();
+                l.key = key;
+                EditorUtility.SetDirty(l);
+                n++;
+            }
+            return n;
+        }
+
+        /// <summary>
+        /// One font for all game text: every TextMeshPro text saved with the sans font in the HUD prefab,
+        /// the Title scene and the Tutorial scene gets the dialogue's serif, keeping its outline width and
+        /// colour (as a serif outline preset). The stage scenes are left alone (other people edit them);
+        /// <see cref="FontUnifier"/> switches their text at runtime.
+        /// </summary>
+        [MenuItem("Tools/Game/Use Serif Font In UI", priority = 24)]
+        public static void UseSerifFont()
+        {
+            LoadFonts();
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            int n;
+            try { n = SwapToSerif(root); PrefabUtility.SaveAsPrefabAsset(root, PrefabPath); }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            Debug.Log($"[Game] HUD: {n} texts to serif");
+            foreach (var path in new[] { ScenePath, Root + "/Scenes/Tutorial.unity" })
+            {
+                if (!File.Exists(path)) continue;
+                var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+                int m = 0;
+                foreach (var go in scene.GetRootGameObjects()) m += SwapToSerif(go);
+                EditorSceneManager.SaveScene(scene);
+                if (SceneManager.sceneCount > 1) EditorSceneManager.CloseScene(scene, true);
+                Debug.Log($"[Game] {path}: {m} texts to serif");
+            }
+        }
+
+        static int SwapToSerif(GameObject root)
+        {
+            int n = 0;
+            foreach (var t in root.GetComponentsInChildren<TMP_Text>(true))
+            {
+                if (!t.font || t.font == serif || !t.font.name.Contains("Sans")) continue;
+                var old = t.fontSharedMaterial;
+                bool outline = old && old != t.font.material && old.IsKeywordEnabled(ShaderUtilities.Keyword_Outline);
+                float w = outline && old.HasProperty("_OutlineWidth") ? old.GetFloat("_OutlineWidth") : 0;
+                var c = outline && old.HasProperty("_OutlineColor") ? old.GetColor("_OutlineColor") : Color.black;
+                t.font = serif;
+                t.fontSharedMaterial = outline ? OutlineMaterial(serif, w, c) : serif.material;
+                EditorUtility.SetDirty(t);
+                n++;
+            }
+            return n;
+        }
+
         [MenuItem("Tools/Game/Patch Bag Into HUD", priority = 22)]
         public static void PatchBag()
         {
@@ -556,28 +883,53 @@ namespace Game.EditorTools
             var bd = camGo.AddComponent<TitleBackdrop>();
             bd.parallax = par;
 
-            // dark veil, lighter at the top
-            var veil = Img("Veil", rt, "white", 0, 0, 0, 0, TL, Color.white);
+            // near-black over the moving forest, so the art and the red read like a poster
+            var veil = Img("Veil", rt, "white", 0, 0, 0, 0, TL, new Color(0.02f, 0.018f, 0.02f, 0.93f));
             StretchFill(veil.rectTransform);
-            var grad = veil.gameObject.AddComponent<UiGradient>();
-            grad.top = new Color(0, 0, 0, 0.05f); grad.bottom = new Color(0, 0, 0, 0.7f);
+            var fade = Img("Floor", rt, "white", 0, 980, W, H - 980, TL, Color.white);
+            var fg = fade.gameObject.AddComponent<UiGradient>();
+            fg.top = new Color(0.35f, 0.02f, 0.04f, 0f); fg.bottom = new Color(0.35f, 0.02f, 0.04f, 0.45f);
+
+            var menu = root.AddComponent<TitleMenu>();
+            // key art on the right: the hero portrait over a red ink burst, cut by the bottom edge
+            var art = Node("Art", rt, 0, 0, W, H, TL);
+            menu.artGroup = art.gameObject.AddComponent<CanvasGroup>();
+            menu.artGroup.blocksRaycasts = false;
+            var splash = Img("Splash", art, "pause_splash", 2150, 1010, 1100, 790, MC, new Color(0.55f, 0.05f, 0.08f, 0.9f));
+            splash.rectTransform.localRotation = Quaternion.Euler(0, 0, -8f);
+            var heroSpr = Portrait("title_hero");
+            var heroImg = PortraitImage("Hero", art, heroSpr, 1.0f, 1940, 1480, new Vector2(0.5f, 0f));
+            heroImg.preserveAspect = true;
 
             var l = Group("Left", rt, TL);
-            Txt("GameTitle", l, "부적 봉인 검술", 220, 300, 192, 0xfff8ec, true, TL, stroke: 12, strokeColor: 0x1a1208);
-            Txt("Subtitle", l, "프로토타입 (제목 미정)", 232, 536, 48, 0xfff3e2, true, TL, stroke: 8, strokeColor: 0x1a1208);
-            var menu = root.AddComponent<TitleMenu>();
-            menu.itemTexts = new TMP_Text[menu.items.Count];
-            for (int i = 0; i < menu.items.Count; i++)
+            // the name in blood red with a thin underline, like a logo
+            var head = Node("Title", l, 0, 0, 1400, 520, TL);
+            menu.titleGroup = head.gameObject.AddComponent<CanvasGroup>();
+            Txt("GameTitle", head, "프로토타입 (제목 미정)", 150, 250, 140, 0xd3283a, true, ML, stroke: 6, strokeColor: 0x120406);
+            Img("Underline", head, "white", 158, 345, 1180, 6, ML, new Color(0.83f, 0.16f, 0.23f, 0.9f));
+
+            // plain menu: the chosen row is white with a red diamond and steps right
+            int n = menu.items.Count;
+            menu.itemTexts = new TMP_Text[n]; menu.itemRows = new RectTransform[n]; menu.itemMarkers = new Graphic[n];
+            for (int i = 0; i < n; i++)
             {
-                var t = Txt("Item" + i, l, menu.items[i].name, 240, 720 + i * 104, 60, 0xffffff, true, TL, stroke: 8, width: 640);
-                t.raycastTarget = true;
-                var item = t.gameObject.AddComponent<TitleMenuItem>();
+                var row = Node("Item" + i, l, 200, 640 + i * 118, 700, 110, TL);
+                var hit = Img("Hit", row, "white", 0, 0, 700, 110, TL, new Color(0, 0, 0, 0));
+                hit.raycastTarget = true;
+                var mark = Img("Marker", row, "white", 22, 55, 26, 26, MC, Hex(0xd3283a));
+                mark.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+                var label = Txt("Label", row, menu.items[i].name, 70, 55, 62, 0xffffff, true, ML);
+                var item = row.gameObject.AddComponent<TitleMenuItem>();
                 item.menu = menu; item.index = i;
-                menu.itemTexts[i] = t;
+                menu.itemTexts[i] = label; menu.itemRows[i] = row; menu.itemMarkers[i] = mark;
             }
-            menu.itemX = 240; menu.itemXSelected = 272;
-            var br = Group("BottomRight", rt, BR);
-            Txt("Keys", br, "↑↓ 고르기 · Enter 시작 · M 소리 켜기/끄기", 2500, 1380, 28, 0xe9dfd0, false, BR, stroke: 6);
+            menu.itemX = 0; menu.itemXSelected = 22;
+            menu.itemColor = Hex(0x8e8a9a); menu.itemColorSelected = Hex(0xfff6ea);
+            menu.rowsStart = 0.3f; menu.rowStagger = 0.08f;
+            Txt("Keys", l, "↑↓ 고르기 · Enter 시작 · M 소리 켜기/끄기", 150, 1380, 30, 0xb8ad9f, true, ML);
+
+            // the layout picker last, so it covers everything when it opens
+            menu.picker = BuildControlsPicker(rt);
 
             int uiLayer = LayerMask.NameToLayer("UI");
             foreach (var t in root.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = uiLayer;
@@ -591,6 +943,17 @@ namespace Game.EditorTools
             Debug.Log("[Game] Title scene written: " + ScenePath);
         }
 
+        /// <summary>Rebuild only Assets/Scenes/Title.unity (the HUD prefab is left alone), then link its fixed texts to the text table.</summary>
+        [MenuItem("Tools/Game/Build Title Scene", priority = 21)]
+        public static void BuildTitleScene()
+        {
+            LoadFonts();
+            AssetDatabase.Refresh();
+            SetupDialogueArt(); // the title's key art is a portrait sprite too
+            BuildTitle();
+            LinkStaticTexts();
+        }
+
         static void AddTitleToBuildSettings()
         {
             var list = EditorBuildSettings.scenes.Where(s => s.path != ScenePath).ToList();
@@ -602,7 +965,8 @@ namespace Game.EditorTools
         static void LoadFonts()
         {
             serif = Resources.Load<TMP_FontAsset>(UiFonts.SerifPath);
-            sans = Resources.Load<TMP_FontAsset>(UiFonts.SansPath);
+            // one font for all game text (the dialogue's serif): the sans slot points at it too
+            sans = serif;
             if (!serif || !sans) Debug.LogWarning("[Game] Korean TMP fonts missing (Resources/Fonts/Serif SDF, Sans SDF): run Tools/Game/Build Fonts. Using the TMP default.");
             if (!serif) serif = TMP_Settings.defaultFontAsset;
             if (!sans) sans = TMP_Settings.defaultFontAsset;

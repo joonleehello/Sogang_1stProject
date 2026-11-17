@@ -18,12 +18,20 @@ namespace Game.Core
         public float fallLook = 1.2f;
         public float followX = 5.5f, followY = 4f, followYFalling = 7f;
 
+        [Tooltip("Platformer framing: while airborne the camera keeps the last ground height, so ordinary jumps do not bob the view; it follows once the player rises above that by jumpBand or drops below it.")]
+        public bool holdJumpHeight;
+        public float jumpBand = 1.7f;
+        [Tooltip("Extra room below the level bottom the camera may show (painted maps draw rock past the edge).")]
+        public float bottomMargin;
+
         [Tooltip("Level vertical extent (units). Camera never shows above top or below bottom.")]
         public float levelTop = 0f, levelBottom = -7.2f;
 
         /// <summary>Set by the execution cinematic: frame the midpoint and zoom in.</summary>
         public Vector2? FocusOverride;
         public float Zoom = 1f;
+        /// <summary>Extra vertical look (u), set by scripted moments: the lift leads the view the way it travels.</summary>
+        [System.NonSerialized] public float LookY;
 
         /// <summary>
         /// How much more of the world the view shows (1 = the normal 12.8 × 7.2). Big fights (the final
@@ -36,7 +44,7 @@ namespace Game.Core
         public float viewEase = 1.6f;
 
         Camera cam;
-        Vector2 pos; float look; float shakeAmp, shakeT;
+        Vector2 pos; float look; float shakeAmp, shakeT; float groundY = float.NaN; float velY, fallBlend;
         float ViewH => orthoSize * ViewScale;
         public float HalfW => ViewH / Zoom * cam.aspect;
         public float HalfH => ViewH / Zoom;
@@ -61,16 +69,18 @@ namespace Game.Core
             var p = World.Player;
             if (!p) return;
             ViewScale = ViewScaleTarget;
-            pos = Target(p.Feet, p.Facing, 0, false);
+            pos = Target(p.Feet, p.Facing, 0, false, 0f);
             look = p.Facing * lookAhead;
+            velY = 0; fallBlend = 0; groundY = float.NaN;
             Apply(0);
         }
 
-        Vector2 Target(Vector2 feet, int facing, float vy, bool clampOnly)
+        Vector2 Target(Vector2 feet, int facing, float vy, bool clampOnly, float fallK = -1f)
         {
             float tx = feet.x + look;
             if (FocusOverride.HasValue) tx = FocusOverride.Value.x;
-            float ty = feet.y + heightOffset - (vy < -5f ? fallLook : 0f);
+            if (fallK < 0) fallK = vy < -5f ? 1f : 0f;
+            float ty = feet.y + heightOffset - fallLook * fallK + LookY;
             var b = World.Bounds;
             float hw = ViewH * cam.aspect, hh = ViewH;
             tx = b.max - b.min > hw * 2 ? Mathf.Clamp(tx, b.min + hw, b.max - hw) : (b.min + b.max) * 0.5f;
@@ -96,9 +106,31 @@ namespace Game.Core
                 {
                     look += (p.Facing * lookAhead - look) * Mathf.Min(1, dtR * 2.2f);
                     float vy = p.Motor ? p.Motor.Vy : 0f;
-                    var t = Target(p.Feet, p.Facing, vy, false);
+                    var feet = p.Feet;
+                    float fallK = vy < -5f ? 1f : 0f;
+                    if (holdJumpHeight && p.Motor)
+                    {
+                        if (p.Motor.OnGround || float.IsNaN(groundY)) groundY = feet.y;
+                        else
+                        {
+                            // keep the last ground height through an ordinary jump, and follow only what goes past
+                            // the band above it or below it, so the target never jumps when a band edge is crossed
+                            float above = feet.y - groundY;
+                            if (above > jumpBand) feet.y = groundY + (above - jumpBand);
+                            else if (above < -0.5f) feet.y = groundY + (above + 0.5f);
+                            else feet.y = groundY;
+                            // look down (and follow faster) only on a real drop below the last ground, easing in
+                            fallK = vy < -5f ? Mathf.Clamp01((-0.5f - above) / 1.5f) : 0f;
+                        }
+                    }
+                    // the fall look eases in and out instead of switching off on the landing frame
+                    fallBlend = Mathf.MoveTowards(fallBlend, fallK, dtR * (fallK > fallBlend ? 3f : 1.4f));
+                    var t = Target(feet, p.Facing, vy, false, fallBlend);
                     pos.x += (t.x - pos.x) * (1 - Mathf.Exp(-dtR * followX));
-                    pos.y += (t.y - pos.y) * (1 - Mathf.Exp(-dtR * (vy < -5f ? followYFalling : followY)));
+                    // critically damped follow: the camera's vertical speed stays continuous when the target
+                    // jumps (landing, a band edge), so a drop ends in a soft settle rather than a jolt
+                    float smooth = 1f / Mathf.Lerp(followY, followYFalling, fallBlend);
+                    pos.y = Mathf.SmoothDamp(pos.y, t.y, ref velY, smooth * 1.1f, Mathf.Infinity, Mathf.Max(dtR, 1e-5f));
                 }
             }
             Apply(dtR);

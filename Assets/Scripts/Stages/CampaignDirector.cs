@@ -26,7 +26,7 @@ namespace Game.Stages
 
         // ---- read by the HUD
         /// <summary>Mode name shown top right.</summary>
-        public string Label => "스테이지식";
+        public string Label => GameText.Get("mode.stage", "스테이지식");
         public BagState Bag { get; private set; }
         public ResultData Over { get; private set; }
         public bool Fighting => fighting;
@@ -43,7 +43,7 @@ namespace Game.Stages
                 return null;
             }
         }
-        public string BossName => boss && boss.Alive() ? bossName : oath && oath.state == OathState.Fight ? oath.foeName : "";
+        public string BossName => boss && boss.Alive() ? bossName : oath && oath.state == OathState.Fight ? GameText.Get("oath.name", oath.foeName) : "";
 
         // ---- state
         string id;
@@ -128,7 +128,7 @@ namespace Game.Stages
             World.LevelBottom = info.Bottom;
             var th = Palette.At(theme);
             World.Rim = th.rim;
-            if (World.Camera) { World.Camera.levelTop = 0; World.Camera.levelBottom = info.Bottom; }
+            if (World.Camera) { World.Camera.levelTop = 0; World.Camera.levelBottom = info.Bottom - World.Camera.bottomMargin; }
             if (parallax) { parallax.theme = theme; parallax.light = true; parallax.levelTop = 0; }
             Sfx.StartAmbient(theme > 1.5f);
 
@@ -198,7 +198,7 @@ namespace Game.Stages
         {
             var p = World.Player;
             if (!p) return (Seals.ElementName(Element.Basic), null);
-            return (Seals.ElementName(Element.Basic), p.Slot2.HasValue ? Seals.ElementName(p.Slot2.Value) + (RunState.Specials.Count > 1 ? " (O마다 바뀜)" : "") : null);
+            return (Seals.ElementName(Element.Basic), p.Slot2.HasValue ? Seals.ElementName(p.Slot2.Value) + (RunState.Specials.Count > 1 ? GameText.Get("hud.specialCycle", " ([특수부적]마다 바뀜)") : "") : null);
         }
 
         /// <summary>Is a point (default: 0.4u above the player's feet) inside the box?</summary>
@@ -234,7 +234,8 @@ namespace Game.Stages
 
         void Step(float dt)
         {
-            if (Bag != null) return;
+            // a conversation pauses the game; nothing in the stage should move on under it
+            if (Bag != null || Game.UI.DialogueBox.Active) return;
             if (Over != null)
             {
                 if (Over.hasNext && (GameInput.Take(Act.Confirm, Now, 0.5f) || GameInput.Take(Act.Attack, Now, 0.5f))) Continue();
@@ -339,26 +340,27 @@ namespace Game.Stages
         void Finish()
         {
             if (Over != null) return;
-            if (info.kind == StageKind.Shrine) { GoNext(); return; }
+            // shrines and the training ground have no result screen
+            if (info.kind == StageKind.Shrine || StageFlow.IsTutorial(id)) { GoNext(); return; }
             var p = World.Player; var s = p.Stats;
             int found = RunState.SecretsOf(id).Count;
-            string grade = found >= info.secrets && s.hitsTaken <= 4 ? "상" : found >= 1 || s.hitsTaken <= 8 ? "중" : "하";
+            string grade = found >= info.secrets && s.hitsTaken <= 4 ? GameText.Get("result.gradeHigh", "상") : found >= 1 || s.hitsTaken <= 8 ? GameText.Get("result.gradeMid", "중") : GameText.Get("result.gradeLow", "하");
             float time = Now;
             Bank();
             RunState.Results.Add((id, grade));
-            string oathTxt = oath ? (oath.state == OathState.Won ? "이김" : "받지 않음") : null;
+            string oathTxt = oath ? (oath.state == OathState.Won ? GameText.Get("result.oathWon", "이김") : GameText.Get("result.oathSkipped", "받지 않음")) : null;
             GameClock.Paused = true;
             Over = new ResultData
             {
-                title = info.title + " 통과",
+                title = GameText.Format("result.title", "{0} 통과", GameText.Get("stage." + id, info.title)),
                 grade = grade,
                 lines =
                 {
-                    $"걸린 시간 {CampaignData.FmtTime(time)}",
-                    $"피격 {s.hitsTaken}회    정확한 튕겨내기 {s.perfect}회    처형 {s.executions}회",
-                    $"숨은 길 {found} / {info.secrets}" + (oathTxt != null ? $"    맹세 결투 {oathTxt}" : ""),
+                    GameText.Format("result.time", "걸린 시간 {0}", CampaignData.FmtTime(time)),
+                    GameText.Format("result.counts", "피격 {0}회    정확한 튕겨내기 {1}회    처형 {2}회", s.hitsTaken, s.perfect, s.executions),
+                    GameText.Format("result.secrets", "숨은 길 {0} / {1}", found, info.secrets) + (oathTxt != null ? GameText.Format("result.oath", "    맹세 결투 {0}", oathTxt) : ""),
                     $"魂 {RunState.Souls}",
-                    $"등급  {grade}",
+                    GameText.Format("result.grade", "등급  {0}", grade),
                 },
             };
             overNext = GoNext;
@@ -389,15 +391,15 @@ namespace Game.Stages
             GameClock.Paused = true;
             Over = new ResultData
             {
-                title = "봉인 완료",
+                title = GameText.Get("ending.title", "봉인 완료"),
                 ending = true,
                 lines =
                 {
-                    $"전체 시간 {CampaignData.FmtTime(RunState.TotalTime)}",
-                    $"튕겨내기 {RunState.TotalParries}회 (정확 {RunState.TotalPerfect})    처형 {RunState.TotalExecutions}회    피격 {RunState.TotalHitsTaken}회",
-                    $"숨은 길 {sec} / {secT}    맹세 결투 {RunState.Oaths.Count} / 1    두루마리 {RunState.Scrolls.Count} / 2",
-                    $"모은 인장 {RunState.Owned.Count}개    남은 魂 {RunState.Souls}",
-                    RunState.Scrolls.Count >= 2 ? "두루마리를 모두 모아 안개 너머의 이야기를 읽었습니다." : "못 찾은 두루마리가 남아 있습니다.",
+                    GameText.Format("ending.time", "전체 시간 {0}", CampaignData.FmtTime(RunState.TotalTime)),
+                    GameText.Format("ending.counts", "튕겨내기 {0}회 (정확 {1})    처형 {2}회    피격 {3}회", RunState.TotalParries, RunState.TotalPerfect, RunState.TotalExecutions, RunState.TotalHitsTaken),
+                    GameText.Format("ending.found", "숨은 길 {0} / {1}    맹세 결투 {2} / 1    두루마리 {3} / 2", sec, secT, RunState.Oaths.Count, RunState.Scrolls.Count),
+                    GameText.Format("ending.seals", "모은 인장 {0}개    남은 魂 {1}", RunState.Owned.Count, RunState.Souls),
+                    RunState.Scrolls.Count >= 2 ? GameText.Get("ending.scrollsAll", "두루마리를 모두 모아 안개 너머의 이야기를 읽었습니다.") : GameText.Get("ending.scrollsMissing", "못 찾은 두루마리가 남아 있습니다."),
                 },
             };
             overNext = StageFlow.QuitToTitle;

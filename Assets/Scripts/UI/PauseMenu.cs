@@ -37,6 +37,9 @@ namespace Game.UI
         public RectTransform shakeRoot;
         [Tooltip("The sword picture, pivot at the tip. It is longer than the screen, so the tip and the ground it sticks in sit below the bottom edge.")]
         public RectTransform sword;
+        [Tooltip("Faint glow around the lower blade, a child of the sword. Fades with it.")]
+        public Graphic swordGlow;
+        [Range(0, 1)] public float swordGlowAlpha = 0.22f;
         [Tooltip("The painted red cord and tassel, cut off the sword picture and drawn as a bending strip. Pivot where the cord leaves the hilt.")]
         public UiTassel tassel;
         public Image splash;
@@ -133,10 +136,10 @@ namespace Game.UI
 
         static string Label(Choice c) => c switch
         {
-            Choice.Resume => "계속하기",
-            Choice.Bag => "행낭",
-            Choice.Title => "타이틀로",
-            _ => "게임 종료",
+            Choice.Resume => GameText.Get("pause.resume", "계속하기"),
+            Choice.Bag => GameText.Get("pause.bag", "행낭"),
+            Choice.Title => GameText.Get("pause.title", "타이틀로"),
+            _ => GameText.Get("pause.quit", "게임 종료"),
         };
 
         /// <summary>Reads Up, Down, Enter and Esc. Returns the chosen option once, or null.</summary>
@@ -206,6 +209,7 @@ namespace Game.UI
             if (sword)
             {
                 var img = sword.GetComponent<Graphic>();
+                if (swordGlow) UiUtil.Alpha(swordGlow, st < 0 ? 0 : swordGlowAlpha * fade);
                 if (st < 0) UiUtil.Alpha(img, 0);
                 else if (st < 1)
                 {

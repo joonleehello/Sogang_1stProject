@@ -46,5 +46,35 @@ Shader "Game/SilhouetteFill"
             }
             ENDHLSL
         }
+
+        // Not drawn by URP itself: Game.Rendering.WaterFeature draws this to mark where actors are, so
+        // the far part of a water surface (which lies behind them) is not painted over their bodies.
+        Pass
+        {
+            Tags { "LightMode"="GameStencilMark" }
+            ColorMask 0
+            Stencil { Ref 8 WriteMask 8 Comp Always Pass Replace }
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
+            struct Attributes { float4 positionOS : POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
+            struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
+            Varyings vert(Attributes v)
+            {
+                Varyings o;
+                float3 pos = float3(v.positionOS.xy * unity_SpriteProps.xy, v.positionOS.z);
+                o.positionCS = TransformObjectToHClip(pos);
+                o.uv = v.uv;
+                return o;
+            }
+            half4 frag(Varyings i) : SV_Target
+            {
+                clip(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).a - 0.35);
+                return 0;
+            }
+            ENDHLSL
+        }
     }
 }

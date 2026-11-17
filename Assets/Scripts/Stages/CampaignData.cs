@@ -8,18 +8,24 @@ namespace Game.Stages
     /// <summary>One entry of the stage list on the map tab (prototype STAGES).</summary>
     public class StageEntry
     {
-        public readonly string id, name;
+        public readonly string id;
+        readonly string fallbackName;
+        /// <summary>From the game text table (map.&lt;id&gt;), else the name written here.</summary>
+        public string name => GameText.Get("map." + id, fallbackName);
         public readonly int secrets;
         public readonly bool oath;
-        public StageEntry(string id, string name, int secrets, bool oath) { this.id = id; this.name = name; this.secrets = secrets; this.oath = oath; }
+        public StageEntry(string id, string name, int secrets, bool oath) { this.id = id; fallbackName = name; this.secrets = secrets; this.oath = oath; }
     }
 
     /// <summary>One shrine offering (prototype SHOP). <see cref="max"/> = times it can be bought.</summary>
     public class ShopEntry
     {
-        public readonly string id, name, icon;
+        public readonly string id, icon;
+        readonly string fallbackName;
+        /// <summary>From the game text table (shop.&lt;id&gt;), else the name written here.</summary>
+        public string name => GameText.Get("shop." + id, fallbackName);
         public readonly int cost, max;
-        public ShopEntry(string id, string name, int cost, string icon, int max = 1) { this.id = id; this.name = name; this.cost = cost; this.icon = icon; this.max = max; }
+        public ShopEntry(string id, string name, int cost, string icon, int max = 1) { this.id = id; fallbackName = name; this.cost = cost; this.icon = icon; this.max = max; }
     }
 
     /// <summary>
@@ -79,7 +85,7 @@ namespace Game.Stages
         public static string FmtTime(float s)
         {
             int m = UnityEngine.Mathf.FloorToInt(s / 60f), r = UnityEngine.Mathf.FloorToInt(s % 60f);
-            return $"{m}분 {r:00}초";
+            return GameText.Format("time.minsec", "{0}분 {1:00}초", m, r);
         }
     }
 }

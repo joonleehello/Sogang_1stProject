@@ -18,6 +18,11 @@ namespace Game.Stages
         [Tooltip("Counts toward the stage's secret total.")]
         public bool secret = true;
         public SpriteRenderer art;
+        [Tooltip("Painted maps: the terrain rock look drawn over the room (replaces the flat box).")]
+        public Renderer skin;
+        [Tooltip("Painted maps: more pieces of fake rock (world rects) joined to the box, e.g. steps that make a sloped edge. Only the box reveals the secret.")]
+        public Rect[] extraBoxes = new Rect[0];
+        MaterialPropertyBlock mpb;
         [Tooltip("Small lights under an unfound leaf canopy.")]
         public SpriteRenderer[] fireflies = new SpriteRenderer[0];
 
@@ -56,7 +61,15 @@ namespace Game.Stages
         public void Draw(float now)
         {
             var b = WorldBox;
-            if (art)
+            if (skin)
+            {
+                mpb ??= new MaterialPropertyBlock();
+                skin.GetPropertyBlock(mpb);
+                mpb.SetFloat("_Fade", a >= 0.02f ? a : 0f);
+                skin.SetPropertyBlock(mpb);
+                if (art && art.enabled) art.enabled = false;
+            }
+            else if (art)
             {
                 var c = style == CoverStyle.Rock ? Palette.Ink : Color.white;
                 StageArt.Alpha(art, c, a >= 0.02f ? a : 0f);

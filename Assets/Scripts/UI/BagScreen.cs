@@ -160,7 +160,15 @@ namespace Game.UI
         bool burnSound;
         static readonly int BurnId = Shader.PropertyToID("_Progress");
 
-        static readonly Dictionary<string, string> TabName = new() { { "map", "지도" }, { "bag", "행낭" }, { "seal", "인장" }, { "shop", "공양" } };
+        // tab names come from the game text table when they are drawn (not in a static field: Unity forbids loading it that early)
+        static string TabName(string tab) => tab switch
+        {
+            "map" => GameText.Get("bag.tabMap", "지도"),
+            "bag" => GameText.Get("bag.tabBag", "행낭"),
+            "seal" => GameText.Get("bag.tabSeal", "인장"),
+            "shop" => GameText.Get("bag.tabShop", "공양"),
+            _ => tab,
+        };
 
         void Awake() => Init();
 
@@ -291,9 +299,9 @@ namespace Game.UI
             }
 
             // header and tabs
-            UiUtil.Text(title, TabName.TryGetValue(tab, out var tn) ? tn : tab);
+            UiUtil.Text(title, TabName(tab));
             UiUtil.Show(shrineLabel, shrine);
-            UiUtil.Text(shrineLabel, b.shrine == "big" ? "사당" : "작은 사당");
+            UiUtil.Text(shrineLabel, b.shrine == "big" ? GameText.Get("bag.shrineBig", "사당") : GameText.Get("bag.shrineSmall", "작은 사당"));
             UiUtil.Text(souls, $"魂 {RunState.Souls}");
             for (int i = 0; i < tabDiscs.Length; i++)
             {
@@ -315,7 +323,7 @@ namespace Game.UI
                 var g = i < tabGlyphs.Length ? tabGlyphs[i] : null;
                 if (g)
                 {
-                    g.text = TabName.TryGetValue(b.tabs[i], out var gl) ? gl : b.tabs[i];
+                    g.text = TabName(b.tabs[i]);
                     g.fontSize = on ? glyphSize : glyphSizeOff;
                     g.color = on ? glyphOn : glyphOff;
                 }
@@ -373,7 +381,7 @@ namespace Game.UI
                 dots.HideFrom(RunState.Slots);
                 if (slotHint)
                 {
-                    slotHint.text = shrine ? "Enter로 끼우고 뺍니다" : "사당에서만 바꿀 수 있습니다";
+                    slotHint.text = shrine ? GameText.Get("bag.slotHint", "[확인]로 끼우고 뺍니다") : GameText.Get("bag.onlyShrine", "사당에서만 바꿀 수 있습니다");
                     slotHint.color = shrine ? slotHintOn : slotHintOff;
                     var p = slotHint.rectTransform.anchoredPosition;
                     slotHint.rectTransform.anchoredPosition = new Vector2(slotHintX + RunState.Slots * slotStep, p.y);
@@ -405,7 +413,7 @@ namespace Game.UI
                     float sr = two ? strokeRight2 : isMap ? strokeRight1 : strokeRightWide;
                     float tr = two ? tagRight2 : isMap ? tagRight1 : tagRightWide;
                     row.Layout(ci == 0 ? strokeLeftFirst : strokeLeft, sr, tr);
-                    row.Set(items[ri], ci == b.col && ri == b.row, isSeal ? "끼움" : isMap ? "여기" : tab == "bag" ? "O" : null);
+                    row.Set(items[ri], ci == b.col && ri == b.row, isSeal ? GameText.Get("bag.equipped", "끼움") : isMap ? GameText.Get("bag.here", "여기") : tab == "bag" ? GameText.Get("bag.specialKey", "[특수부적]") : null);
                     shown.Add((ci, ri, row.Rect));
                 }
             }
@@ -553,20 +561,22 @@ namespace Game.UI
             string sub = null; Color subColor = sealSubColor;
             if (tab == "shop" && sel.cost > 0)
             {
-                sub = sel.state == "sold" ? "이미 바쳤습니다" : $"魂 {sel.cost}" + (RunState.Souls < sel.cost ? "  (모자람)" : "");
+                sub = sel.state == "sold" ? GameText.Get("bag.alreadyOffered", "이미 바쳤습니다") : GameText.Format("bag.price", "魂 {0}", sel.cost) + (RunState.Souls < sel.cost ? GameText.Get("bag.notEnough", "  (모자람)") : "");
                 subColor = sel.state == "locked" ? costShortColor : costColor;
             }
             else if (tab == "seal" && sel.state != "locked")
             {
-                sub = $"{sel.tag}{(sel.state == "equipped" ? "  ·  끼움" : "")}";
+                sub = sel.tag + (sel.state == "equipped" ? "  ·  " + GameText.Get("bag.equipped", "끼움") : "");
                 subColor = sel.state == "equipped" ? sealSubEquipped : sealSubColor;
             }
             else if (tab == "bag" && !string.IsNullOrEmpty(sel.tag)) sub = sel.tag;
             UiUtil.Show(descSub, sub != null);
             if (sub != null && descSub) { descSub.text = sub; descSub.color = subColor; }
 
-            UiUtil.Show(descText, !string.IsNullOrEmpty(sel.desc));
-            UiUtil.Text(descText, sel.desc);
+            // description: the item's own, else the game text table's desc.<id> row (locked items stay a mystery)
+            string desc = !string.IsNullOrEmpty(sel.desc) ? sel.desc : sel.state == "locked" ? GameText.Get("desc.locked", "") : GameText.Get("desc." + sel.id, "");
+            UiUtil.Show(descText, !string.IsNullOrEmpty(desc));
+            UiUtil.Text(descText, desc);
 
             // the Enter action as a button, or a note when there is nothing to do
             var (label, note) = Action(ctl, sel, tab, shrine);
@@ -604,23 +614,23 @@ namespace Game.UI
             bool locked = sel.state == "locked";
             if (tab == "seal")
             {
-                if (locked) return (null, "아직 얻지 못했습니다");
-                if (!shrine) return (null, "사당에서만 바꿀 수 있습니다");
-                if (sel.state == "equipped") return ("빼기", null);
+                if (locked) return (null, GameText.Get("bag.notYet", "아직 얻지 못했습니다"));
+                if (!shrine) return (null, GameText.Get("bag.onlyShrine", "사당에서만 바꿀 수 있습니다"));
+                if (sel.state == "equipped") return (GameText.Get("bag.unequip", "빼기"), null);
                 var s = Seals.ById(sel.id);
-                if (s != null && ctl.SlotUse() + s.cost > RunState.Slots) return ("끼우기", "칸이 모자랍니다");
-                return ("끼우기", null);
+                if (s != null && ctl.SlotUse() + s.cost > RunState.Slots) return (GameText.Get("bag.equip", "끼우기"), GameText.Get("bag.noSlots", "칸이 모자랍니다"));
+                return (GameText.Get("bag.equip", "끼우기"), null);
             }
             if (tab == "shop")
             {
                 if (sel.state == "sold") return (null, null);
-                return ("바치기", null);
+                return (GameText.Get("bag.offer", "바치기"), null);
             }
             if (tab == "bag" && (sel.id == "fire" || sel.id == "bind" || sel.id == "wind"))
             {
-                if (locked) return (null, "아직 얻지 못했습니다");
-                if (sel.state == "equipped") return (null, "O로 던지는 부적입니다");
-                return ("O에 걸기", null);
+                if (locked) return (null, GameText.Get("bag.notYet", "아직 얻지 못했습니다"));
+                if (sel.state == "equipped") return (null, GameText.Get("bag.specialSet", "[특수부적]로 던지는 부적입니다"));
+                return (GameText.Get("bag.setSpecial", "[특수부적]에 걸기"), null);
             }
             return (null, null);
         }
