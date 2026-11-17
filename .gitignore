@@ -107,3 +107,12 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Unity MCP (AI Game Developer) - local only, do not commit
+/[Aa]ssets/[Pp]lugins/NuGet/
+/[Aa]ssets/[Pp]lugins/NuGet.meta
+/.ai-game-dev/
+/.mcp.json
+/.codex/
+/.claude/skills/
+/.agents/
