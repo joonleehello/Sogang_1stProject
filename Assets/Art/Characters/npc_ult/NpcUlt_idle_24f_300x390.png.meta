@@ -1,0 +1,669 @@
+fileFormatVersion: 2
+guid: e88cbe2e4d9db9745b4c79ddb021ece5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 235
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 390
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec926c396f07bd30800000000000000
+      internalID: 4447040101710732527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 390
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b25fe264035c640800000000000000
+      internalID: 5099535231060618128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_2
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 390
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8242cb9245d0f1e70800000000000000
+      internalID: 9087997228185560104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_3
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 390
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c8b918d1691fc10800000000000000
+      internalID: 2085613155921923160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_4
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 390
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8da15207e5a89630800000000000000
+      internalID: 3934076686103063946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_5
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 390
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa5ccd43a85881dd0800000000000000
+      internalID: -2515113563247557206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_6
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 390
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c64121de445e46320800000000000000
+      internalID: 2550415373196465260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_7
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 390
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2435b35e41d47d00800000000000000
+      internalID: 969629954133537835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_8
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 390
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6891d46e0d29820c0800000000000000
+      internalID: -4600265593444296314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_9
+      rect:
+        serializedVersion: 2
+        x: 2700
+        y: 390
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d059e119d6c37bf0800000000000000
+      internalID: -327699712257208106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_10
+      rect:
+        serializedVersion: 2
+        x: 3000
+        y: 390
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dbac617c98e71f20800000000000000
+      internalID: 3393436602862447577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_11
+      rect:
+        serializedVersion: 2
+        x: 3300
+        y: 390
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6330c65bded5761c0800000000000000
+      internalID: -4510533226255875274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42507b26b736f1a80800000000000000
+      internalID: -8493960990609177308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_13
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 0
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cc39adbdf5e09f80800000000000000
+      internalID: -8101722851668050752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_14
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b0a19dafba655c40800000000000000
+      internalID: 5500419891386228915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_15
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 525cee84ce8ba5890800000000000000
+      internalID: -7468453707065146075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_16
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 0
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ad57dae332f8a8f0800000000000000
+      internalID: -528906651418796632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_17
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 0
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61c6ddf6cd030f270800000000000000
+      internalID: 8282173438062062614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_18
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 0
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2efd3323fa9242700800000000000000
+      internalID: 514582089865355234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_19
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 0
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e2ed10256c262b0800000000000000
+      internalID: -5592689731719778662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_20
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 0
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 823435db0c9ce5f80800000000000000
+      internalID: -8115827648827800792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_21
+      rect:
+        serializedVersion: 2
+        x: 2700
+        y: 0
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9214aa534deadde60800000000000000
+      internalID: 7988733540481777961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_22
+      rect:
+        serializedVersion: 2
+        x: 3000
+        y: 0
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bec463c2c5fb9350800000000000000
+      internalID: 6024679143388794551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NpcUlt_idle_24f_300x390_23
+      rect:
+        serializedVersion: 2
+        x: 3300
+        y: 0
+        width: 300
+        height: 390
+      alignment: 9
+      pivot: {x: 0.5, y: 0.041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bafe453f33ae0780800000000000000
+      internalID: -8714848737042695498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      NpcUlt_idle_24f_300x390_0: 4447040101710732527
+      NpcUlt_idle_24f_300x390_1: 5099535231060618128
+      NpcUlt_idle_24f_300x390_10: 3393436602862447577
+      NpcUlt_idle_24f_300x390_11: -4510533226255875274
+      NpcUlt_idle_24f_300x390_12: -8493960990609177308
+      NpcUlt_idle_24f_300x390_13: -8101722851668050752
+      NpcUlt_idle_24f_300x390_14: 5500419891386228915
+      NpcUlt_idle_24f_300x390_15: -7468453707065146075
+      NpcUlt_idle_24f_300x390_16: -528906651418796632
+      NpcUlt_idle_24f_300x390_17: 8282173438062062614
+      NpcUlt_idle_24f_300x390_18: 514582089865355234
+      NpcUlt_idle_24f_300x390_19: -5592689731719778662
+      NpcUlt_idle_24f_300x390_2: 9087997228185560104
+      NpcUlt_idle_24f_300x390_20: -8115827648827800792
+      NpcUlt_idle_24f_300x390_21: 7988733540481777961
+      NpcUlt_idle_24f_300x390_22: 6024679143388794551
+      NpcUlt_idle_24f_300x390_23: -8714848737042695498
+      NpcUlt_idle_24f_300x390_3: 2085613155921923160
+      NpcUlt_idle_24f_300x390_4: 3934076686103063946
+      NpcUlt_idle_24f_300x390_5: -2515113563247557206
+      NpcUlt_idle_24f_300x390_6: 2550415373196465260
+      NpcUlt_idle_24f_300x390_7: 969629954133537835
+      NpcUlt_idle_24f_300x390_8: -4600265593444296314
+      NpcUlt_idle_24f_300x390_9: -327699712257208106
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

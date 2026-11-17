@@ -59,17 +59,20 @@ namespace Game.Enemies
                     };
                     break;
                 case EnemyKind.Boss:
-                    Body(d, "brute", 210, 200, 150, new[] { 6, 7, 8 }, 200, 0.35f, 0.9f, 0.42f, 0.35f, "death", 3, 10, souls: 0, armorAll: true, evades: false);
+                    // hand-drawn ronin sheet (Tools/Game/Build Mid Boss Art): 7-frame attacks, wind-up 0-3, the painted
+                    // slash on 4-5 (the effect layer lies over it), clean recovery pose on 6; atk3 is the attack2 strip.
+                    // 160 px tall so the painted slash ends where the blade boxes do. Frames: MidBossArtBuilder.Remap.
+                    Body(d, "lonin", 160, 200, 150, new[] { 6, 7, 8 }, 200, 0.35f, 0.9f, 0.42f, 0.35f, "death", 3, 10, souls: 0, armorAll: true, evades: false);
                     d.attacks = new List<EnemyAttack>
                     {
-                        A("sweep", false, 0.5f, 0.14f, 0.5f, R(-20, 260, -170, 0), 16, "atk1", F(0, 3), F(4, 4), F(5, 6), G(0, 260), lunge: 260, weight: 3, chain: "sweep2", chainP: 0.5f),
-                        A("sweep2", false, 0.3f, 0.12f, 0.6f, R(-20, 260, -190, 0), 16, "atk2", F(0, 2), F(3, 4), F(5, 5), G(0, 0), lunge: 220, weight: 0, chain: "sweep3", chainP: 0f),
-                        A("sweep3", false, 0.22f, 0.12f, 0.7f, R(-20, 260, -170, 0), 16, "atk1", F(2, 3), F(4, 4), F(5, 6), G(0, 0), lunge: 260, weight: 0),
-                        A("thrust", true, 0.62f, 0.22f, 0.8f, R(0, 250, -150, -50), 26, "atk3", F(0, 5), F(6, 6), F(7, 8), G(150, 520), lunge: 980, weight: 2),
-                        A("slam", true, 0.5f, 0.6f, 0.9f, R(-60, 160, -210, 10), 22, "atk2", F(0, 1), F(2, 3), F(4, 5), G(200, 700), weight: 1.5f, leap: true, proj: EnemyProj.Wave),
-                        A("kunai", false, 0.45f, 0.05f, 0.6f, R(0, 0, 0, 0), 12, "atk3", F(0, 3), F(5, 5), F(5, 5), G(260, 800), weight: 1.2f, proj: EnemyProj.Kunai3, noFx: true),
-                        A("feint", false, 0.85f, 0.14f, 0.5f, R(-20, 270, -170, 0), 18, "atk1", F(0, 3), F(4, 4), F(5, 6), G(0, 280), lunge: 320, weight: 1.2f, minPhase: 1),
-                        A("spikes", true, 0.55f, 0.1f, 1.0f, R(0, 0, 0, 0), 20, "atk3", F(0, 5), F(6, 6), F(7, 8), G(0, 900), weight: 1.4f, minPhase: 2, proj: EnemyProj.Spikes, noFx: true),
+                        A("sweep", false, 0.5f, 0.14f, 0.5f, R(-20, 260, -170, 0), 16, "atk1", F(0, 3), F(4, 5), F(6, 6), G(0, 260), lunge: 260, weight: 3, chain: "sweep2", chainP: 0.5f),
+                        A("sweep2", false, 0.3f, 0.12f, 0.6f, R(-20, 260, -190, 0), 16, "atk2", F(0, 3), F(4, 5), F(6, 6), G(0, 0), lunge: 220, weight: 0, chain: "sweep3", chainP: 0f),
+                        A("sweep3", false, 0.22f, 0.12f, 0.7f, R(-20, 260, -170, 0), 16, "atk1", F(2, 3), F(4, 5), F(6, 6), G(0, 0), lunge: 260, weight: 0),
+                        A("thrust", true, 0.62f, 0.22f, 0.8f, R(0, 250, -150, -50), 26, "atk3", F(0, 3), F(4, 5), F(6, 6), G(150, 520), lunge: 980, weight: 2),
+                        A("slam", true, 0.5f, 0.6f, 0.9f, R(-60, 160, -210, 10), 22, "atk2", F(0, 3), F(4, 5), F(6, 6), G(200, 700), weight: 1.5f, leap: true, proj: EnemyProj.Wave),
+                        A("kunai", false, 0.45f, 0.05f, 0.6f, R(0, 0, 0, 0), 12, "atk3", F(0, 3), F(6, 6), F(6, 6), G(260, 800), weight: 1.2f, proj: EnemyProj.Kunai3, noFx: true),
+                        A("feint", false, 0.85f, 0.14f, 0.5f, R(-20, 270, -170, 0), 18, "atk1", F(0, 3), F(4, 5), F(6, 6), G(0, 280), lunge: 320, weight: 1.2f, minPhase: 1),
+                        A("spikes", true, 0.55f, 0.1f, 1.0f, R(0, 0, 0, 0), 20, "atk3", F(0, 3), F(6, 6), F(6, 6), G(0, 900), weight: 1.4f, minPhase: 2, proj: EnemyProj.Spikes, noFx: true),
                     };
                     break;
             }

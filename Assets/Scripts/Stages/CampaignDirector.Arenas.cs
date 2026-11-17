@@ -18,6 +18,7 @@ namespace Game.Stages
                 return;
             }
             var ar = cur;
+            HoldOnArenaFloor(ar);
             if (ar.boss)
             {
                 if (!bossSpawned || !Gone(boss)) return;
@@ -32,6 +33,29 @@ namespace Game.Stages
             waveIdx++;
             if (waveIdx < ar.waves.Count) { SpawnWave(ar); return; }
             FinishArena(ar);
+        }
+
+        /// <summary>
+        /// The floor of a locked arena holds its foes. Every arena floor is flat and nothing inside its walls is
+        /// lower (some, like Arena M's left end, are one-way planks the player climbs up through from below), so
+        /// a foe whose feet end up under it (slipped through a seam or a plank, knocked down) is put back on top
+        /// instead of falling out of the level and leaving the arena unwinnable. Only enemies: the player still
+        /// comes up through the planks from below.
+        /// </summary>
+        void HoldOnArenaFloor(ArenaZone ar)
+        {
+            void Hold(Enemy e)
+            {
+                if (!e || e.Removed || !e.Motor || !e.Motor.Body || !e.Motor.Body.simulated) return;
+                var f = e.Feet;
+                if (f.y >= ar.floor - 0.3f) return;
+                float x = Mathf.Clamp(f.x, ar.min + 0.6f, ar.max - 0.6f);
+                e.Motor.Teleport(new Vector2(x, ar.floor));
+                e.Motor.Velocity = Vector2.zero;
+                Debug.Log($"[Game] {e.name} fell under {ar.name}'s floor at ({f.x:F2}, {f.y:F2}); put back at ({x:F2}, {ar.floor:F2})");
+            }
+            foreach (var e in arenaFoes) Hold(e);
+            if (bossSpawned) Hold(boss);
         }
 
         void FinishArena(ArenaZone ar)
