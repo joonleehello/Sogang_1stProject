@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: bade2a1d2b22ad04a902e269c3e65f0a
+guid: 6d8b1527a14193144baa78285d9c2b33
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 285
+  spritePixelsToUnits: 210
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -69,7 +69,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -97,45 +97,67 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Enemy_Shieldman_fall_2f_1000x1000_261116_0
+      name: Enemy_Shieldman_fall_3f_640x460_261118_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1000
-        height: 1000
+        width: 640
+        height: 460
       alignment: 9
-      pivot: {x: 0.542, y: 0.31}
+      pivot: {x: 0.484375, y: 0.1826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 531fd705565e99c30800000000000000
-      internalID: 4366773537017295157
+      spriteID: c016e93a059c08900800000000000000
+      internalID: 684768491539947788
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Shieldman_fall_2f_1000x1000_261116_1
+      name: Enemy_Shieldman_fall_3f_640x460_261118_1
       rect:
         serializedVersion: 2
-        x: 1000
+        x: 640
         y: 0
-        width: 1000
-        height: 1000
+        width: 640
+        height: 460
       alignment: 9
-      pivot: {x: 0.542, y: 0.31}
+      pivot: {x: 0.484375, y: 0.1826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3f0bedafb6b4f5520800000000000000
-      internalID: 2692954029333328115
+      spriteID: d690304f5e9ff9780800000000000000
+      internalID: -8673939591255619219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Shieldman_fall_3f_640x460_261118_2
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 640
+        height: 460
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.1826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac55b9f137d17390800000000000000
+      internalID: -7822234468123059034
       vertices: []
       indices: 
       edges: []
@@ -154,8 +176,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Enemy_Shieldman_fall_2f_1000x1000_261116_0: 4366773537017295157
-      Enemy_Shieldman_fall_2f_1000x1000_261116_1: 2692954029333328115
+      Enemy_Shieldman_fall_3f_640x460_261118_0: 684768491539947788
+      Enemy_Shieldman_fall_3f_640x460_261118_1: -8673939591255619219
+      Enemy_Shieldman_fall_3f_640x460_261118_2: -7822234468123059034
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

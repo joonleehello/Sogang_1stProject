@@ -69,6 +69,29 @@ namespace Game.Enemies
                 (r.z + r.w) / (2 * H) - sy * (b.z + b.w) / 2, 0);
         }
 
+        /// <summary>
+        /// Where a locked leap lands: a soft ink pool on the ground with a bright streak across it, in the
+        /// painted style of the red warning flash. It spreads out once the aim locks, breathes while the enemy
+        /// is in the air and tightens and brightens as it comes down.
+        /// </summary>
+        void DrawLandingMark(SpriteBatch s, Color warning)
+        {
+            float grow = Mathf.SmoothStep(0, 1, Mathf.Clamp01((World.Now - aimLockedAt) / 0.18f));
+            bool falling = State == "act" && Motor.Vy < 0;
+            float pulse = 0.85f + Mathf.Sin(World.Now * 16f) * 0.15f;
+            float w = 1.7f * grow * (falling ? 0.85f : 1f), a = grow * pulse;
+            var c = leapLanding + new Vector2(0, 0.12f); // just above the ground line, clear of the foreground grass
+            Color dark = Atk.red ? Palette.RedDark : new Color(0.75f, 0.75f, 0.75f);
+            // a soft pool (dark under bright, stacked so the soft glow reads over the fog), then a wide band of light
+            s.Sprite(SpriteBatch.Glow, c, w * 1.5f, w * 0.5f, 0, A(dark, a));
+            s.Sprite(SpriteBatch.Glow, c, w * 1.2f, w * 0.36f, 0, A(dark, a));
+            s.Sprite(SpriteBatch.Glow, c, w * 0.9f, w * 0.26f, 0, A(warning, a));
+            s.Sprite(SpriteBatch.Glow, c, w * 0.6f, w * 0.16f, 0, A(warning, a));
+            s.Sprite(SpriteBatch.Streak, c, w * 1.4f, 0.22f * grow, 0, A(warning, 0.8f * a));
+        }
+
+        static Color A(Color c, float a) => new(c.r, c.g, c.b, c.a * Mathf.Clamp01(a));
+
         void DrawDeco(ShapeBatch g, int side, Color body)
         {
             float s = H / 1.4f, real = World.Real;
@@ -85,8 +108,8 @@ namespace Game.Enemies
                 Color warning = Atk.red ? Palette.Red : Color.white;
                 if (Atk.leap && leapLandingValid)
                 {
-                    g.Line(leapLanding + new Vector2(-0.45f, 0.06f), leapLanding + new Vector2(0.45f, 0.06f), 0.035f, warning);
-                    g.Arc(leapLanding + new Vector2(0, 0.08f), 0.18f, 0, Mathf.PI, 0.025f, warning);
+                    if (DecoSprites) DrawLandingMark(DecoSprites, warning);
+                    else g.Line(leapLanding + new Vector2(-0.45f, 0.06f), leapLanding + new Vector2(0.45f, 0.06f), 0.035f, warning);
                 }
                 else if (Atk.Thrown && State == "wind")
                 {

@@ -165,7 +165,8 @@ namespace Game.Player
         {
             if (Dead) return;
             var t = Tuning; float now = World.Now;
-            Hp -= dmg; Stats.hitsTaken++;
+            if (!Game.Dev.DevMode.Invincible) Hp -= dmg;
+            Stats.hitsTaken++;
             Flash = 0.5f; IframesUntil = now + t.hurtIframes;
             var p = Feet;
             int s = Sgn(fromX - p.x); Facing = s != 0 ? s : Facing;

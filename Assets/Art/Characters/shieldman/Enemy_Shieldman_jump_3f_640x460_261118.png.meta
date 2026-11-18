@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 393837c36f358594791f684c45c2a8ce
+guid: bc057923df910f44f9103b4876e87736
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 290
+  spritePixelsToUnits: 210
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -69,7 +69,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -97,45 +97,67 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: FinalBoss_atk2fx_2f_759x512_0
+      name: Enemy_Shieldman_jump_3f_640x460_261118_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 759
-        height: 512
+        width: 640
+        height: 460
       alignment: 9
-      pivot: {x: 0.4829, y: 0.0383}
+      pivot: {x: 0.484375, y: 0.1826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cf45f7713c99dd700800000000000000
-      internalID: 566778191310443772
+      spriteID: e688f216e925b1ae0800000000000000
+      internalID: -1577576404274411410
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: FinalBoss_atk2fx_2f_759x512_1
+      name: Enemy_Shieldman_jump_3f_640x460_261118_1
       rect:
         serializedVersion: 2
-        x: 759
+        x: 640
         y: 0
-        width: 759
-        height: 512
+        width: 640
+        height: 460
       alignment: 9
-      pivot: {x: 0.4829, y: 0.0383}
+      pivot: {x: 0.484375, y: 0.1826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5fd0a2073437aea10800000000000000
-      internalID: 1939489323018227189
+      spriteID: 10d92053333cdd580800000000000000
+      internalID: -8800663472111969023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Shieldman_jump_3f_640x460_261118_2
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 640
+        height: 460
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.1826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde22b35b98d85c00800000000000000
+      internalID: 889699088041389788
       vertices: []
       indices: 
       edges: []
@@ -154,8 +176,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      FinalBoss_atk2fx_2f_759x512_0: 566778191310443772
-      FinalBoss_atk2fx_2f_759x512_1: 1939489323018227189
+      Enemy_Shieldman_jump_3f_640x460_261118_0: -1577576404274411410
+      Enemy_Shieldman_jump_3f_640x460_261118_1: -8800663472111969023
+      Enemy_Shieldman_jump_3f_640x460_261118_2: 889699088041389788
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

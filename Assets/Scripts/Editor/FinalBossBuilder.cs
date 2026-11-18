@@ -30,7 +30,13 @@ namespace Game.EditorTools
         const string TrainingScene = "Assets/Scenes/FinalBossTraining.unity";
 
         /// <param name="fx">Effect overlays (white slash art) per animation, cut the same way as the body so they line up.</param>
-        [System.Serializable] class Layout { public float ppu; public bool facesLeft, painted; public List<AnimLayout> anims, fx; }
+        [System.Serializable] class Layout { public float ppu; public bool facesLeft, painted; public List<AnimLayout> anims, fx; public List<Derived> derived; }
+        /// <summary>
+        /// An animation cut from another one's frames (body and fx): frame i = source frame i * step. The brain's
+        /// "rise" (the new appear, every other frame) and "atk2" (the power attack, every other frame) are made this
+        /// way, so they always show the same art as their source sheet instead of an older cut of it.
+        /// </summary>
+        [System.Serializable] class Derived { public string name, source; public int step = 1; }
         /// <param name="firstFrame">fx only: the animation frame the sheet's first cell belongs to (a sheet may cover just a few frames).</param>
         [System.Serializable] class AnimLayout { public string name, file; public int frames, cellW, cellH, cols, firstFrame; public float pivotX, pivotY; }
 
@@ -69,6 +75,21 @@ namespace Game.EditorTools
                     anim.fx = new Sprite[Mathf.Max(anim.body.Length, f.firstFrame + cells.Length)];
                     for (int i = 0; i < cells.Length; i++) anim.fx[f.firstFrame + i] = cells[i];
                     log.AppendLine($"{f.name} fx: {cells.Length} cells from frame {f.firstFrame} ({f.file})");
+                }
+            if (layout.derived != null)
+                foreach (var dv in layout.derived)
+                {
+                    var src = sheet.anims.Find(x => x.name == dv.source);
+                    if (src == null) throw new System.Exception($"derived {dv.name}: no source animation {dv.source}");
+                    int step = Mathf.Max(1, dv.step), n = (src.body.Length + step - 1) / step;
+                    var body = new Sprite[n]; var fx = new Sprite[src.fx.Length > 0 ? n : 0];
+                    for (int i = 0; i < n; i++)
+                    {
+                        body[i] = src.body[i * step];
+                        if (fx.Length > 0 && i * step < src.fx.Length) fx[i] = src.fx[i * step];
+                    }
+                    sheet.anims.Add(new CharacterSheet.Anim { name = dv.name, body = body, fx = fx, rate = src.rate });
+                    log.AppendLine($"{dv.name}: {n} frames = {dv.source} every {step}");
                 }
             EditorUtility.SetDirty(sheet);
 

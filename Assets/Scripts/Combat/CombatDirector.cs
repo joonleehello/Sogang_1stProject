@@ -306,7 +306,8 @@ namespace Game.Combat
             if ((!red || barrier) && guard && facing)
             {
                 if (barrier) p.BarrierReadyAt = now + 6;
-                p.Hp -= RoundJs(dmg * PlayerTuning.I.guardChip); p.Motor.Vx = -f * 2.8f;
+                if (!Game.Dev.DevMode.Invincible) p.Hp -= RoundJs(dmg * PlayerTuning.I.guardChip);
+                p.Motor.Vx = -f * 2.8f;
                 Sfx.Block(); World.HitStop(T.hitstopBlock); World.Shake(0.03f, 0.08f);
                 if (fx) fx.Directional(p.Feet + new Vector2(f * 0.3f, 1f), 10, Palette.Hex(0xffe9c0), -f, 1.2f, 6f, PartKind.Spark);
                 if (p.Hp <= 0) p.Hurt(0, fromX);

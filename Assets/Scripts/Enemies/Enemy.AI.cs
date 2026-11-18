@@ -14,6 +14,7 @@ namespace Game.Enemies
         string previousAttack;
         Vector2 attackAim;
         bool aimLocked;
+        float aimLockedAt; // World.Now when the aim locked (the landing marker grows in from here)
         Vector2 leapLanding;
         float leapVelocity;
         bool leapLandingValid;
@@ -198,7 +199,7 @@ namespace Game.Enemies
                         if ((pf.x - feet.x) * Facing >= 0) attackAim = pf;
                         if (a.lockAim && wind - St <= a.aimLockLead)
                         {
-                            aimLocked = true;
+                            aimLocked = true; aimLockedAt = World.Now;
                             vx = 0;
                             if (a.leap) PlanLanding();
                         }
@@ -392,7 +393,7 @@ namespace Game.Enemies
             Vector2 pf = a.lockAim ? attackAim : pl ? pl.Feet : feet + new Vector2(Facing, 0);
             if (a.leap)
             {
-                if (a.lockAim && !aimLocked) { aimLocked = true; PlanLanding(); }
+                if (a.lockAim && !aimLocked) { aimLocked = true; aimLockedAt = World.Now; PlanLanding(); }
                 vx = a.lockAim ? leapVelocity : Mathf.Clamp((pf.x - feet.x) * 1.5f, -6.2f, 6.2f) * SpeedMul();
                 Motor.Vy = 10.2f; onGround = false;
             }

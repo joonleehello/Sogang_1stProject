@@ -50,12 +50,13 @@ namespace Game.Enemies
                     };
                     break;
                 case EnemyKind.Monk:
-                    // hand-drawn shield soldier sheet (Tools/Game/Build Shieldman Sheet): one attack, so the smash uses atk1 too
-                    Body(d, "shieldman", 150, 130, 105, new[] { 4 }, 140, 0.8f, 1.5f, 0.5f, 0.5f, "death", 3, 10, souls: 45, shield: true, evades: false);
+                    // hand-drawn shield soldier sheet (Tools/Game/Build Shieldman Sheet): the jab is attack1 (8 frames, white
+                    // slash on 2-4), the red smash attack2 (6 frames, wide slash on 2-4); reach ends where the slash art does
+                    Body(d, "shieldman", 150, 130, 105, new[] { 4 }, 140, 0.8f, 1.5f, 0.5f, 0.5f, "death", 2, 10, souls: 45, shield: true, evades: false);
                     d.attacks = new List<EnemyAttack>
                     {
-                        A("jab", false, 0.48f, 0.1f, 0.5f, R(0, 175, -140, -40), 15, "atk1", F(0, 2), F(3, 4), F(5, 6), G(0, 190), lunge: 160, weight: 2),
-                        A("smash", true, 0.75f, 0.14f, 0.8f, R(-20, 190, -170, 10), 26, "atk1", F(0, 2), F(3, 4), F(5, 6), G(0, 200), lunge: 120, weight: 1),
+                        A("jab", false, 0.48f, 0.1f, 0.5f, R(0, 160, -170, -20), 15, "atk1", F(0, 1), F(2, 4), F(5, 7), G(0, 180), lunge: 160, weight: 2),
+                        A("smash", true, 0.75f, 0.14f, 0.8f, R(-20, 205, -200, 10), 26, "atk2", F(0, 1), F(2, 4), F(5, 5), G(0, 210), lunge: 120, weight: 1),
                     };
                     break;
                 case EnemyKind.Boss:

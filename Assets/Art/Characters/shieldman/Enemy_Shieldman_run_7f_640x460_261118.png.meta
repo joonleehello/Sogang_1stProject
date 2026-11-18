@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 7d03e34c712b94e43bdbce8619a96052
+guid: 03c4e74effe05fd418047585fd87d59d
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 285
+  spritePixelsToUnits: 210
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -69,7 +69,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 2
@@ -97,89 +97,155 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Enemy_Shieldman_hit_4f_1000x1000_261116_0
+      name: Enemy_Shieldman_run_7f_640x460_261118_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1000
-        height: 1000
+        width: 640
+        height: 460
       alignment: 9
-      pivot: {x: 0.542, y: 0.31}
+      pivot: {x: 0.484375, y: 0.1826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fcd5878108e781910800000000000000
-      internalID: 1808334339020709327
+      spriteID: 6cf5fd6cfe539f2a0800000000000000
+      internalID: -6703267266414288954
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Shieldman_hit_4f_1000x1000_261116_1
+      name: Enemy_Shieldman_run_7f_640x460_261118_1
       rect:
         serializedVersion: 2
-        x: 1000
+        x: 640
         y: 0
-        width: 1000
-        height: 1000
+        width: 640
+        height: 460
       alignment: 9
-      pivot: {x: 0.542, y: 0.31}
+      pivot: {x: 0.484375, y: 0.1826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bd8c8a0589faad500800000000000000
-      internalID: 421842583835691227
+      spriteID: 83f1036c73d978c80800000000000000
+      internalID: -8320508923669897416
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Shieldman_hit_4f_1000x1000_261116_2
+      name: Enemy_Shieldman_run_7f_640x460_261118_2
       rect:
         serializedVersion: 2
-        x: 2000
+        x: 1280
         y: 0
-        width: 1000
-        height: 1000
+        width: 640
+        height: 460
       alignment: 9
-      pivot: {x: 0.542, y: 0.31}
+      pivot: {x: 0.484375, y: 0.1826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a62636c67167ba280800000000000000
-      internalID: -9030994784786619798
+      spriteID: d22f4e1cc41aefc30800000000000000
+      internalID: 4395127637402776109
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy_Shieldman_hit_4f_1000x1000_261116_3
+      name: Enemy_Shieldman_run_7f_640x460_261118_3
       rect:
         serializedVersion: 2
-        x: 3000
+        x: 1920
         y: 0
-        width: 1000
-        height: 1000
+        width: 640
+        height: 460
       alignment: 9
-      pivot: {x: 0.542, y: 0.31}
+      pivot: {x: 0.484375, y: 0.1826087}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f874ea06a7faadd30800000000000000
-      internalID: 4457067721379432335
+      spriteID: 380841b943359a050800000000000000
+      internalID: 5812268279503552643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Shieldman_run_7f_640x460_261118_4
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 0
+        width: 640
+        height: 460
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.1826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ceba954c2bbf9e0800000000000000
+      internalID: -1586477887330194411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Shieldman_run_7f_640x460_261118_5
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 0
+        width: 640
+        height: 460
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.1826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20f2fb039cc5eabf0800000000000000
+      internalID: -311209305065967870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Shieldman_run_7f_640x460_261118_6
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 0
+        width: 640
+        height: 460
+      alignment: 9
+      pivot: {x: 0.484375, y: 0.1826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e29b188b7c5a51d0800000000000000
+      internalID: -3361272486244412702
       vertices: []
       indices: 
       edges: []
@@ -198,10 +264,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Enemy_Shieldman_hit_4f_1000x1000_261116_0: 1808334339020709327
-      Enemy_Shieldman_hit_4f_1000x1000_261116_1: 421842583835691227
-      Enemy_Shieldman_hit_4f_1000x1000_261116_2: -9030994784786619798
-      Enemy_Shieldman_hit_4f_1000x1000_261116_3: 4457067721379432335
+      Enemy_Shieldman_run_7f_640x460_261118_0: -6703267266414288954
+      Enemy_Shieldman_run_7f_640x460_261118_1: -8320508923669897416
+      Enemy_Shieldman_run_7f_640x460_261118_2: 4395127637402776109
+      Enemy_Shieldman_run_7f_640x460_261118_3: 5812268279503552643
+      Enemy_Shieldman_run_7f_640x460_261118_4: -1586477887330194411
+      Enemy_Shieldman_run_7f_640x460_261118_5: -311209305065967870
+      Enemy_Shieldman_run_7f_640x460_261118_6: -3361272486244412702
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

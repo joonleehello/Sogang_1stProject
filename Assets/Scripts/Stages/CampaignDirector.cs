@@ -270,7 +270,8 @@ namespace Game.Stages
             if (p.Feet.y < World.LevelBottom - 0.6f)
             {
                 // fell off the map: lose a little health, back to the last safe footing
-                p.Hp -= 15; p.Motor.Teleport(p.SafePos, true); p.IframesUntil = Now + 1; Sfx.Hurt();
+                if (!Game.Dev.DevMode.Invincible) p.Hp -= 15;
+                p.Motor.Teleport(p.SafePos, true); p.IframesUntil = Now + 1; Sfx.Hurt();
                 if (p.Hp <= 0) { p.Hp = 0; p.Dead = true; p.Set("dead"); }
             }
             UpdateChecks();
