@@ -48,15 +48,22 @@ namespace Game.Core
         /// <summary>Unlock the ultimate for the rest of the run and in the current scene (the player passive "ultimate").</summary>
         public static void UnlockUltimate()
         {
+            bool fresh = !UltimateUnlocked;
             UltimateUnlocked = true;
             World.Passives.Add(UltimatePassive);
+            if (fresh) Unlocked?.Invoke("ultimate");
         }
+
+        /// <summary>Raised the first time an ability is earned ("dash", "ultimate"): the HUD plays its 능력 획득 card.</summary>
+        public static event System.Action<string> Unlocked;
 
         /// <summary>Unlock the dash for the rest of the run and in the current scene.</summary>
         public static void UnlockDash()
         {
+            bool fresh = !DashUnlocked;
             DashUnlocked = true;
             World.DashLocked = false;
+            if (fresh) Unlocked?.Invoke("dash");
         }
 
         /// <summary>World passive that lets the player use the ultimate in this scene.</summary>

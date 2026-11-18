@@ -6,3 +6,18 @@ slice_*, chop, cloth_*, draw   "RPG Audio" by Kenney (kenney.nl), CC0  https://k
 thud*, metal*, step_*, stepW_*, plate_*, wood_*   "Impact Sounds" by Kenney (kenney.nl), CC0  https://kenney.nl/assets/impact-sounds
 amb_day   "Birds and Wind - Ambient" by Spring Spring, CC0  https://opengameart.org/content/birds-and-wind-ambient-birds-wind-and-synth
 amb_wind  "wind whoosh loop" by SketchMan3, CC0  https://opengameart.org/node/98839
+
+Added 2026-11-18 (all CC0 / public domain):
+ui_*, confirm_*, deny_*              "Interface Sounds" by Kenney (kenney.nl), CC0  https://kenney.nl/assets/interface-sounds
+rope_*, coin_4, paper_4              "RPG Audio" by Kenney (kenney.nl), CC0  https://kenney.nl/assets/rpg-audio
+bell_*, gong_*, paper_1-3, pot_*, death_1 (gong, pitched down)   "100 CC0 SFX" by rubberduck, CC0  https://opengameart.org/content/100-cc0-sfx
+coin_1-3, fire_*, roarS_*            "80 CC0 RPG SFX" by rubberduck, CC0  https://opengameart.org/content/80-cc0-rpg-sfx
+roar_1                               "CC0 Deep Monster Roar", CC0  https://opengameart.org/content/cc0-deep-monster-roar
+chime_*                              "Bell Dings/Chimes" by PWL, CC0  https://opengameart.org/content/bell-dingschimes
+magic_1, soul_1, ring_1              "RPG Sound Pack" by artisticdude, CC0  https://opengameart.org/content/rpg-sound-pack
+revive_1                             "Magic Words / Healing Sound Effect", CC0  https://opengameart.org/content/magic-words-healing-sound-effect
+drink_*                              "202 More Sound Effects", CC0  https://opengameart.org/content/202-more-sound-effects
+splash_*, ambFall_1                  "40 CC0 water / splash / slime SFX" by rubberduck, CC0  https://opengameart.org/content/40-cc0-water-splash-slime-sfx
+ambCave_1                            "Loopable Dungeon Ambience", CC0  https://opengameart.org/content/loopable-dungeon-ambience
+ambRiver_1                           "Sea and River Wave Sounds" (Vistula), CC0  https://opengameart.org/content/sea-and-river-wave-sounds
+wade_*                               "Water Step Splashes (Yo Frankie!)", Blender Foundation / Yo Frankie! team (uploaded by lamoot), CC-BY 3.0  https://opengameart.org/content/water-step-splashes-yo-frankie  (pitch variants made from the two originals)

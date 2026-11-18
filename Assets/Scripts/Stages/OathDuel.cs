@@ -48,7 +48,7 @@ namespace Game.Stages
                 label = go.AddComponent<TextMeshPro>();
                 label.font = UiFonts.Serif; label.fontSize = 2.4f; label.alignment = TextAlignmentOptions.Center;
                 label.color = new Color(1f, 0.9f, 0.86f, 0f);
-                label.outlineWidth = 0.18f; label.outlineColor = new Color32(30, 4, 6, 220);
+                // no outline: game text carries a soft drop shadow from its material instead
                 label.textWrappingMode = TextWrappingModes.NoWrap;
                 label.rectTransform.sizeDelta = new Vector2(4f, 0.5f);
                 var mr = go.GetComponent<MeshRenderer>(); mr.sortingLayerName = "Foreground"; mr.sortingOrder = 60;
@@ -60,7 +60,8 @@ namespace Game.Stages
             label.transform.position = (Vector3)(FoePos + new Vector2(0, 2.1f));
             label.text = GameText.Get(labelKey, labelText);
             var c = label.color; c.a = labelA; label.color = c;
-            label.enabled = labelA > 0.01f;
+            label.enabled = false; // the HUD's InteractPrompt shows the key and the verb now
+            if (show) InteractPrompt.Offer(this, FoePos + new Vector2(0, 2.3f), GameText.Get(labelKey, labelText));
         }
 
         protected override Color GizmoColor => new(0.85f, 0.14f, 0.23f, 0.8f);

@@ -31,6 +31,25 @@ namespace Game.Stages
         public float fadeAt = 5.5f, fadeTime = 3f;
         [Tooltip("Ferryman figure (bobs with the boat, poles at the stern).")]
         public SpriteRenderer ferryman;
+        [Tooltip("The art team's boatman sheet (boat, boatman and pole in one picture): idle while waiting.")]
+        public Sprite[] idleFrames;
+        [Tooltip("The same, poling the boat away (played during the ride).")]
+        public Sprite[] rowFrames;
+        public float fps = 24f;
+        [Tooltip("Where the F prompt sits, from the ferryman sprite's origin.")]
+        public Vector2 promptOffset = new(0, 1.9f);
+        [Tooltip("An additive copy of the boatman frame: only the white figure and pole light up, the black boat adds nothing.")]
+        public SpriteRenderer glowCopy;
+        [Tooltip("Soft light around the boatman.")]
+        public SpriteRenderer halo;
+        [Tooltip("Camera zoom from the talk to the end of the ride (below 1 pulls back to show the river).")]
+        public float endZoom = 0.6f;
+        [Tooltip("Fireflies that wake around the boat when the ride starts (off until then).")]
+        public ParticleSystem[] endFireflies;
+        [Tooltip("Distant pictures (the sacred tree) that should barely move while the boat carries the camera along.")]
+        public BackdropProp[] holdBackdrops;
+        [Tooltip("Their share of the camera's motion during the ride (1 = fixed on screen).")]
+        public float holdFollow = 0.88f;
         [Tooltip("Lantern glows that flicker.")]
         public SpriteRenderer[] glows;
 
@@ -55,7 +74,7 @@ namespace Game.Stages
             tx.fontSize = 2.4f;
             tx.alignment = TextAlignmentOptions.Center;
             tx.color = new Color(0.92f, 0.97f, 1f, 0f);
-            tx.outlineWidth = 0.18f; tx.outlineColor = new Color32(4, 12, 16, 220);
+            // no outline: game text carries a soft drop shadow from its material instead
             tx.textWrappingMode = TextWrappingModes.NoWrap;
             tx.rectTransform.sizeDelta = new Vector2(3f, 0.5f);
             tx.rectTransform.localPosition = new Vector3(0, 2.3f, 0);
@@ -86,8 +105,12 @@ namespace Game.Stages
             {
                 label.text = GameText.Get(labelKey, labelText);
                 var c = label.color; c.a = labelA; label.color = c;
-                label.enabled = labelA > 0.01f;
+                label.enabled = false; // the HUD's InteractPrompt shows the key and the verb now
             }
+            if (near && !DialogueBox.Active && ferryman)
+                InteractPrompt.Offer(this, (Vector2)ferryman.transform.position + promptOffset, GameText.Get(labelKey, labelText), ferryman);
+            Animate(now);
+            if (phase != Phase.Done) LeanIn(Time.unscaledDeltaTime);
 
             switch (phase)
             {
@@ -104,6 +127,37 @@ namespace Game.Stages
             }
         }
 
+        float rowT = -1, halo0 = -1;
+
+        // once the boat is moving the camera keeps following the hero on the boat and slowly pulls back over
+        // the whole ride, until the black closes over it
+        void LeanIn(float dt)
+        {
+            var cam = World.Camera;
+            if (!cam || !boat || phase != Phase.Ride) return;
+            float k = Mathf.Clamp01(t / (fadeAt + fadeTime));
+            float e = k * k * (3 - 2 * k);
+            cam.Zoom = Mathf.Lerp(1f, endZoom, e);
+        }
+
+        // waits with the idle loop; once the hero is aboard, poles the boat away
+        void Animate(float now)
+        {
+            if (!ferryman) return;
+            if (halo0 < 0 && halo) halo0 = halo.transform.localScale.x;
+            bool rowing = phase == Phase.Ride || phase == Phase.Done;
+            var frames = rowing && rowFrames != null && rowFrames.Length > 0 ? rowFrames : idleFrames;
+            if (frames == null || frames.Length == 0) return;
+            if (rowing && rowT < 0) rowT = now;
+            float t0 = rowing ? now - rowT : now;
+            var s = frames[(int)(t0 * fps) % frames.Length];
+            if (s) ferryman.sprite = s;
+            // a slow breathing light, never quite steady, so he reads as not of this world
+            float breathe = 0.5f + 0.5f * Mathf.Sin(now * 1.7f) * 0.7f + 0.15f * Mathf.PerlinNoise(now * 0.9f, 3.1f);
+            if (glowCopy) { glowCopy.sprite = ferryman.sprite; var c = glowCopy.color; c.a = 0.35f + 0.3f * breathe; glowCopy.color = c; }
+            if (halo) { var c = halo.color; c.a = 0.22f + 0.18f * breathe; halo.color = c; halo.transform.localScale = Vector3.one * (halo0 * (0.95f + 0.08f * breathe)); }
+        }
+
         void Board()
         {
             var p = World.Player;
@@ -112,6 +166,17 @@ namespace Game.Stages
             p.Held = true;
             p.Motor.useGravity = false;
             p.Facing = 1;
+            // the sacred tree across the river should read as standing far away, not sliding past
+            if (holdBackdrops != null) foreach (var b in holdBackdrops) if (b) b.SetFollow(holdFollow);
+            // the river fills with fireflies as the boat sets off; prewarmed so they are already there
+            if (endFireflies != null)
+                foreach (var ps in endFireflies)
+                {
+                    if (!ps) continue;
+                    ps.gameObject.SetActive(true);
+                    ps.Simulate(4f, true, true);
+                    ps.Play(true);
+                }
             // the bounds stay: the camera stops at the map's end and the boat drifts on out of the frame
             Sfx.Reward();
             World.Telemetry("ending", "{\"ferry\":true}");

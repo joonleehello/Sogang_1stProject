@@ -23,6 +23,8 @@ namespace Game.Enemies
         public SilhouetteSprite Sprite;
         [Tooltip("Shield, knots, cords and talismans drawn just above the body.")]
         public ShapeBatch Deco;
+        /// <summary>Painted decorations over the body: the talismans stuck on it, the boss's knots (effect atlas).</summary>
+        [System.NonSerialized] public SpriteBatch DecoSprites;
 
         // ---- actor state (same members as the player)
         [System.NonSerialized] public int Facing = 1;
@@ -157,6 +159,15 @@ namespace Game.Enemies
                 Deco = dgo.AddComponent<ShapeBatch>();
             }
             Deco.SetSorting(Sprite.sortingLayer, Sprite.sortingOrder * 10 + 5);
+            if (!DecoSprites)
+            {
+                var sgo = new GameObject("Deco Sprites", typeof(MeshFilter), typeof(MeshRenderer));
+                sgo.transform.SetParent(transform, false);
+                sgo.SetActive(false);
+                DecoSprites = sgo.AddComponent<SpriteBatch>();
+                sgo.SetActive(true);
+            }
+            DecoSprites.SetSorting(Sprite.sortingLayer, Sprite.sortingOrder * 10 + 6);
         }
 
         /// <summary>Raise this enemy's sprite and decorations together (execution cinematic). 0 resets.</summary>
@@ -164,6 +175,7 @@ namespace Game.Enemies
         {
             if (Sprite) Sprite.SetSortingBoost(boost);
             if (Deco && Sprite) Deco.SetSorting(Sprite.sortingLayer, (Sprite.sortingOrder + boost) * 10 + 5);
+            if (DecoSprites && Sprite) DecoSprites.SetSorting(Sprite.sortingLayer, (Sprite.sortingOrder + boost) * 10 + 6);
         }
 
         // ---------------------------------------------------------------- actor helpers

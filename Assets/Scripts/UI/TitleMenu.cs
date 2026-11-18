@@ -67,6 +67,7 @@ namespace Game.UI
             GameInput.UseAllKeys();
             GameInput.ClearPresses();
             if (startAmbience) Sfx.StartAmbient(false);
+            Music.CaveAmount = 0; Music.ClearEmitters(); Music.Want("field");
             rowRest = new Vector2[itemRows.Length];
             for (int i = 0; i < itemRows.Length; i++) if (itemRows[i]) rowRest[i] = itemRows[i].anchoredPosition;
             if (titleGroup) titleRest = ((RectTransform)titleGroup.transform).anchoredPosition;

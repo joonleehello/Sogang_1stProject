@@ -249,7 +249,7 @@ namespace Game.EditorTools
 
         static Def Boss()
         {
-            var d = new Def("boss", "Boss", "朧", "안개 장수 오보로", theme: 2, w: 38, h: 18, sx: 3, sy: 15) { kind = StageKind.Boss, exit = 1e9f };
+            var d = new Def("boss", "Boss", "影", "안개 검객 무영", theme: 2, w: 38, h: 18, sx: 3, sy: 15) { kind = StageKind.Boss, exit = 1e9f };
             d.Solid(0, 15, 38, 3);
             d.Arena("boss", B(6, 0, 2, 16), min: 0.5f, max: 37.5f, floor: 15, waves: "", boss: true);
             return d;

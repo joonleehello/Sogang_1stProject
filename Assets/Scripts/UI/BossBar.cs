@@ -15,7 +15,7 @@ namespace Game.UI
     {
         public GameObject panel;
         public TMP_Text nameText;
-        public string bossName = "안개 장수 오보로";
+        public string bossName = "안개 검객 무영";
         [Tooltip("Shown for an oath-duel foe (not a boss).")]
         public string oathName = "붉은 매듭의 검객";
 

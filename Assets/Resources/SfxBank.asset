@@ -16,12 +16,30 @@ MonoBehaviour:
   ambienceVolume: 0.55
   pitchJitter: 0.06
   groups:
+  - name: ambCave
+    clips:
+    - {fileID: 8300000, guid: e0e49c44416f91f49826912a5855dd7f, type: 3}
   - name: ambDay
     clips:
     - {fileID: 8300000, guid: 6c12051cd1766d341aac5ca456b4e4bb, type: 3}
+  - name: ambFall
+    clips:
+    - {fileID: 8300000, guid: 66cc8606079404b4cbc8bf121b46523b, type: 3}
+  - name: ambRiver
+    clips:
+    - {fileID: 8300000, guid: 1e04fdd4ae37c5a40bcb6cb6f1ab8e9c, type: 3}
   - name: ambWind
     clips:
     - {fileID: 8300000, guid: 7c44a30d1e49cc64c824be3af5a4b661, type: 3}
+  - name: bell
+    clips:
+    - {fileID: 8300000, guid: a54284069a45b534c90a02b4efbdc5c8, type: 3}
+    - {fileID: 8300000, guid: 8a79a4ca574f8f34aa69c10e2939f5d5, type: 3}
+  - name: chime
+    clips:
+    - {fileID: 8300000, guid: f25d36930cd646e42af73eebb9651bde, type: 3}
+    - {fileID: 8300000, guid: c8397d3cac099ca4aa91e94c712c9e15, type: 3}
+    - {fileID: 8300000, guid: 38f488ca2f9178446ae22ffe7853abd6, type: 3}
   - name: chop
     clips:
     - {fileID: 8300000, guid: c38206a52e5010b4f93941d2f7c46187, type: 3}
@@ -43,9 +61,42 @@ MonoBehaviour:
     - {fileID: 8300000, guid: dbc6f4b8802c34f45b5fcdfe2775c897, type: 3}
     - {fileID: 8300000, guid: 9f0e3604f55bdcc46a92b96c822df7af, type: 3}
     - {fileID: 8300000, guid: 966860cf18d3ca744932d7575424a3e0, type: 3}
+  - name: coin
+    clips:
+    - {fileID: 8300000, guid: 11ff5e0f787688644956673bba0e219a, type: 3}
+    - {fileID: 8300000, guid: b46d336c3ca3f5e42ba4b55d5e6db9b5, type: 3}
+    - {fileID: 8300000, guid: 9f751a681556f574388b33dee03aa5a6, type: 3}
+    - {fileID: 8300000, guid: bd2f640228c2811459f705ee3943d1d6, type: 3}
+  - name: confirm
+    clips:
+    - {fileID: 8300000, guid: 4ea48f1d642cc634db884c70b9544c4f, type: 3}
+  - name: death
+    clips:
+    - {fileID: 8300000, guid: 9605ac5c3ea87454783e80202a387e80, type: 3}
+  - name: deny
+    clips:
+    - {fileID: 8300000, guid: 7d1efe0cdf997a840800a0ea39d42989, type: 3}
+    - {fileID: 8300000, guid: c46f9a57ebf6320459636e3f75fbef96, type: 3}
   - name: draw
     clips:
     - {fileID: 8300000, guid: 751c935a8b5ccc947b858f1145a1cf3b, type: 3}
+  - name: drink
+    clips:
+    - {fileID: 8300000, guid: 353d55cf36f93474b8cb9ca634760017, type: 3}
+    - {fileID: 8300000, guid: 863a13d33b5bf1f4f893415e8c21fe34, type: 3}
+    - {fileID: 8300000, guid: 06c62368d61b2ef49a1039ab78945551, type: 3}
+  - name: fire
+    clips:
+    - {fileID: 8300000, guid: f059f431f877a674dbe5017c146d2eea, type: 3}
+    - {fileID: 8300000, guid: f1ae21c811bad6f48ac662188f21a27d, type: 3}
+    - {fileID: 8300000, guid: 966f295a3fa61ac4795aba0d9bd2a2bb, type: 3}
+  - name: gong
+    clips:
+    - {fileID: 8300000, guid: 354915be9452bb742a277067b3dec6e5, type: 3}
+    - {fileID: 8300000, guid: f017626d697480a4181fbacf10174a5e, type: 3}
+  - name: magic
+    clips:
+    - {fileID: 8300000, guid: 8199099b37a15014794d28019a54ad60, type: 3}
   - name: metalH
     clips:
     - {fileID: 8300000, guid: d2ec5eb484cd1954890d1964ed505b35, type: 3}
@@ -56,14 +107,50 @@ MonoBehaviour:
     - {fileID: 8300000, guid: b5453546b4e9d274cb486e9695e83dd2, type: 3}
     - {fileID: 8300000, guid: 0d28195c62e8caf43a2ea567dc1cb32b, type: 3}
     - {fileID: 8300000, guid: 21fb309901378734aba200091c7db5de, type: 3}
+  - name: paper
+    clips:
+    - {fileID: 8300000, guid: 0549426a0f1e8674485759e5ca421459, type: 3}
+    - {fileID: 8300000, guid: 33c90cd254876ad4f9949b10f815a458, type: 3}
+    - {fileID: 8300000, guid: fa15723c28773534bbf70fa531c78ce5, type: 3}
+    - {fileID: 8300000, guid: e0c820fe6dc1c0949b159f402df98386, type: 3}
   - name: plate
     clips:
     - {fileID: 8300000, guid: 0e854f4af8daf594ea28a1de4dccf972, type: 3}
     - {fileID: 8300000, guid: efd0e073c5486f94cb94d38a8a80ced0, type: 3}
+  - name: pot
+    clips:
+    - {fileID: 8300000, guid: 48205ef1d0264f64ea89a592bd34630a, type: 3}
+    - {fileID: 8300000, guid: 79afda7423d04f0468b76753a7a929de, type: 3}
+  - name: revive
+    clips:
+    - {fileID: 8300000, guid: 7d9558b61a923ff4d88252a4646069ba, type: 3}
+  - name: ring
+    clips:
+    - {fileID: 8300000, guid: 3421cf7b725e46e44999654af3ab07bc, type: 3}
+  - name: roar
+    clips:
+    - {fileID: 8300000, guid: 880aec45bd443f44a8f0be9542b50049, type: 3}
+  - name: roarS
+    clips:
+    - {fileID: 8300000, guid: d584f3ebcd54a2145b9f44db5596c194, type: 3}
+    - {fileID: 8300000, guid: fd7d7cc7502393d46a5d9c752d8915b6, type: 3}
+  - name: rope
+    clips:
+    - {fileID: 8300000, guid: 73d9ff062ed1dc44ba166336461fd25c, type: 3}
+    - {fileID: 8300000, guid: c07fc267bad7ddc45ae8cc297de8d803, type: 3}
+    - {fileID: 8300000, guid: fc4846691f7e42b45812bee931bf35ee, type: 3}
   - name: slice
     clips:
     - {fileID: 8300000, guid: da5cbcd6a5460c441b6c0c7a4004a699, type: 3}
     - {fileID: 8300000, guid: 267cbc90bf956314f8472c35ef62003e, type: 3}
+  - name: soul
+    clips:
+    - {fileID: 8300000, guid: 699505aa13195214b88fc80b9ea8b4e2, type: 3}
+  - name: splash
+    clips:
+    - {fileID: 8300000, guid: 6409aebc7aa42ce4184632d2ebf32837, type: 3}
+    - {fileID: 8300000, guid: 8c0409924e0b5454296cf634a2ebe3e2, type: 3}
+    - {fileID: 8300000, guid: 38d61232857101c4dbdf56f923884c1b, type: 3}
   - name: step
     clips:
     - {fileID: 8300000, guid: 9afd9cc82e650924aa253517b58673fb, type: 3}
@@ -99,6 +186,15 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: a86ea6f9a78fa694482df590391c62fe, type: 3}
     - {fileID: 8300000, guid: e45feb410df62844b994abdfb0fdda18, type: 3}
+  - name: ui
+    clips:
+    - {fileID: 8300000, guid: 039a1933313554340a69f54aaa0e1802, type: 3}
+  - name: wade
+    clips:
+    - {fileID: 8300000, guid: 86cd5cd92ec30364e9475af708fab32a, type: 3}
+    - {fileID: 8300000, guid: a14ee9b8328e98d468ba36320b3a5b91, type: 3}
+    - {fileID: 8300000, guid: 3ff01259d441a30459a15fa67a4798c5, type: 3}
+    - {fileID: 8300000, guid: 0fc769ce41c925c46b502c1ddd69f703, type: 3}
   - name: wood
     clips:
     - {fileID: 8300000, guid: 0ecad46f18cdf1943bbba6a5b0264309, type: 3}

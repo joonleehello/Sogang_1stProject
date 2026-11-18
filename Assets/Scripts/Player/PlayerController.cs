@@ -173,6 +173,7 @@ namespace Game.Player
             World.HitStop(CombatTuning.I.hitstopHurt); World.Shake(0.09f, 0.22f); Sfx.Hurt();
             Fx?.Directional(p + new Vector2(0, 0.8f), 14, Palette.Red, -Facing, 1.2f, 6f, PartKind.Spark, new PartOpts(size: 0.03f));
             Fx?.Burst(p + new Vector2(0, 0.8f), 10, Palette.RedDark, 2.6f, PartKind.Ink, new PartOpts(size: 0.05f, max: 0.6f));
+            BloodFx.Spray(p + new Vector2(0, 0.85f), new Vector2(-Facing, 0.35f), 0.8f, BloodFx.BloodDark);
             if (Hp <= 0) { Hp = 0; Dead = true; Set("dead"); } else Set("hurt");
         }
 
@@ -193,7 +194,7 @@ namespace Game.Player
         /// </summary>
         public void ResetForRespawn(Vector2 feet)
         {
-            Dead = false; Set("free");
+            Dead = false; Set("free"); MoveScale = 1f; Hidden = false;
             Motor.Teleport(feet, true);
             Motor.gravityMultiplier = 1f;
             IframesUntil = World.Now + 1f; DashCharges = Tuning.dashCharges; dashRefillT = 0; ParryLockUntil = -9; holdT = 0;

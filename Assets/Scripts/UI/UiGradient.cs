@@ -12,6 +12,8 @@ namespace Game.UI
     {
         public Color top = new(0, 0, 0, 0.05f);
         public Color bottom = new(0, 0, 0, 0.7f);
+        [Tooltip("Ramp left to right instead: top is the left edge's colour, bottom the right edge's.")]
+        public bool horizontal;
 
         public override void ModifyMesh(VertexHelper vh)
         {
@@ -21,13 +23,15 @@ namespace Game.UI
             for (int i = 0; i < vh.currentVertCount; i++)
             {
                 vh.PopulateUIVertex(ref v, i);
-                yMin = Mathf.Min(yMin, v.position.y); yMax = Mathf.Max(yMax, v.position.y);
+                float q = horizontal ? v.position.x : v.position.y;
+                yMin = Mathf.Min(yMin, q); yMax = Mathf.Max(yMax, q);
             }
             float h = Mathf.Max(0.0001f, yMax - yMin);
             for (int i = 0; i < vh.currentVertCount; i++)
             {
                 vh.PopulateUIVertex(ref v, i);
-                var c = Color.Lerp(bottom, top, (v.position.y - yMin) / h);
+                float q = horizontal ? v.position.x : v.position.y;
+                var c = horizontal ? Color.Lerp(top, bottom, (q - yMin) / h) : Color.Lerp(bottom, top, (q - yMin) / h);
                 v.color = (Color32)(c * (Color)v.color);
                 vh.SetUIVertex(v, i);
             }

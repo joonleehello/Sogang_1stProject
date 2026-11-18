@@ -23,10 +23,12 @@ namespace Game.Enemies
         {
             if (!inited || !Sprite) return;
             if (Deco) { Deco.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity); Deco.Clear(); }
+            if (DecoSprites) { DecoSprites.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity); DecoSprites.Clear(); }
             if (State == "dead" || Removed || State == "dying")
             {
                 Sprite.Hide();
                 if (Deco) Deco.Flush();
+                if (DecoSprites) DecoSprites.Flush();
                 return;
             }
             var feet = Feet;
@@ -45,6 +47,7 @@ namespace Game.Enemies
             Sprite.Draw(Facing, body, World.Rim, side, alpha, fxTint, glow, glowA);
             FitAttackFx(showFx);
             if (Deco) { DrawDeco(Deco, side, body); Deco.Flush(); }
+            if (DecoSprites) DecoSprites.Flush();
             // World.WorldUi is cleared at order 790 and flushed at 850 by CombatDirector
             if (World.WorldUi) DrawGauge(World.WorldUi);
         }
@@ -107,18 +110,37 @@ namespace Game.Enemies
                 // red knot cord: the oath-duel elite
                 var h = Hip(); float wave = Mathf.Sin(real * 6) * 0.04f * s, w = 0.04f * s;
                 var k = new Vector2(h.x - Facing * 0.08f * s, h.y);
-                g.Arc(k, 0.05f * s, 0, Mathf.PI * 2, w, Palette.Red);
-                g.Line(new Vector2(k.x, h.y - 0.04f * s), new Vector2(h.x - Facing * 0.26f * s + wave, h.y - 0.30f * s), w, Palette.Red);
-                g.Line(new Vector2(k.x, h.y - 0.04f * s), new Vector2(h.x - Facing * 0.34f * s - wave, h.y - 0.20f * s), w, Palette.Red);
+                if (DecoSprites)
+                {
+                    // the oath elite's red knot at the belt
+                    float ks = 0.36f * s;
+                    DecoSprites.Sprite(SpriteBatch.Knot, new Vector2(k.x, h.y - ks * 0.38f), ks * 0.62f, ks, wave * 2.5f, Color.white);
+                }
+                else
+                {
+                    g.Arc(k, 0.05f * s, 0, Mathf.PI * 2, w, Palette.Red);
+                    g.Line(new Vector2(k.x, h.y - 0.04f * s), new Vector2(h.x - Facing * 0.26f * s + wave, h.y - 0.30f * s), w, Palette.Red);
+                    g.Line(new Vector2(k.x, h.y - 0.04f * s), new Vector2(h.x - Facing * 0.34f * s - wave, h.y - 0.20f * s), w, Palette.Red);
+                }
             }
             if (IsBoss)
             {
                 var h = Hip(); float w = 0.04f * s;
                 for (int i = 0; i < Knots; i++)
                 {
-                    float kx = h.x - Facing * (0.08f + i * 0.12f) * s;
-                    g.Arc(new Vector2(kx, h.y), 0.05f * s, 0, Mathf.PI * 2, w, Palette.Red);
-                    g.Line(new Vector2(kx, h.y - 0.04f * s), new Vector2(kx - Facing * 0.08f * s, h.y - (0.30f + i * 0.06f) * s), w, Palette.Red);
+                    float kx = h.x - Facing * (0.08f + i * 0.14f) * s;
+                    if (DecoSprites)
+                    {
+                        // a red maedeup knot at the belt, swaying a little
+                        float sway = Mathf.Sin(real * 2.6f + i * 1.7f) * 0.12f;
+                        float ks = 0.34f * s;
+                        DecoSprites.Sprite(SpriteBatch.Knot, new Vector2(kx, h.y - ks * 0.38f), ks * 0.62f, ks, sway, Color.white);
+                    }
+                    else
+                    {
+                        g.Arc(new Vector2(kx, h.y), 0.05f * s, 0, Mathf.PI * 2, w, Palette.Red);
+                        g.Line(new Vector2(kx, h.y - 0.04f * s), new Vector2(kx - Facing * 0.08f * s, h.y - (0.30f + i * 0.06f) * s), w, Palette.Red);
+                    }
                 }
             }
             bool sealedNow = State == "sealed";
@@ -139,6 +161,15 @@ namespace Game.Enemies
                 bool burning = nextBurnAt > 0 && i == 0 && !sealedNow;
                 float w = 0.06f * s, hh = 0.11f * s, cs = Mathf.Cos(wob), sn = Mathf.Sin(wob);
                 if (gl > 0) g.Circle(p, 0.16f * s, new Color(Palette.Red.r, Palette.Red.g, Palette.Red.b, gl * 0.5f));
+                if (DecoSprites)
+                {
+                    // the plain seal is the yellow paper as painted; elements lean it toward their colour
+                    var tint = el == Element.Basic ? Color.white : Color.Lerp(Color.white, col, 0.55f);
+                    if (burning) tint = Color.Lerp(tint, Palette.Hex(0xff8a3a), 0.6f + Mathf.Sin(real * 20) * 0.2f);
+                    float th = hh * 2.6f;
+                    DecoSprites.Sprite(SpriteBatch.Talisman, p, th * 0.42f, th, wob, tint);
+                    continue;
+                }
                 pts.Clear();
                 foreach (var (cx, cy) in new[] { (-w, -hh), (w, -hh), (w, hh), (-w, hh) })
                     pts.Add(new Vector2(p.x + cx * cs - cy * sn, p.y + cx * sn + cy * cs));

@@ -39,7 +39,7 @@ namespace Game.Stages
             new("s1", "一. 황금빛 대숲", 2, true),
             new("s2", "二. 해 질 녘 돌계단 (간이판)", 2, false),
             new("s3", "三. 밤의 신사 (간이판)", 2, false),
-            new("boss", "朧. 안개 장수 오보로", 0, false),
+            new("boss", "影. 안개 검객 무영", 0, false),
         };
 
         /// <summary>Scroll id to its name in the bag.</summary>

@@ -14,6 +14,23 @@ namespace Game.Stages
         public SpriteRenderer glow;
 
         [System.NonSerialized] public bool reached;
+        [Tooltip("Pictures lit while the F prompt is up. Empty: the shrine picture, or the prop standing on this spot.")]
+        public SpriteRenderer[] highlight = new SpriteRenderer[0];
+
+        /// <summary>What the interact prompt lights: the set list, the shrine picture, or the nearest small prop over this spot.</summary>
+        public SpriteRenderer[] Highlight
+        {
+            get
+            {
+                if (highlight != null && highlight.Length > 0) return highlight;
+                if (shrine) return highlight = new[] { shrine };
+                // the lantern placed on this spot by the map tools is the child "Art"
+                foreach (var r in GetComponentsInChildren<SpriteRenderer>())
+                    if (r != glow && r.name == "Art") return highlight = new[] { r };
+                var best = Game.UI.InteractPrompt.PropAt(Pos + new Vector2(0, 0.45f), 2.2f, 3f, transform);
+                return highlight = best ? new[] { best } : new SpriteRenderer[0];
+            }
+        }
 
         public Vector2 Pos => transform.position;
 

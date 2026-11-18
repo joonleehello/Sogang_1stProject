@@ -15,6 +15,9 @@ namespace Game.FinalBoss
     /// </summary>
     public class FinalBossArena : MonoBehaviour, IGameTick, IRealTick
     {
+        /// <summary>Music for this scene (Resources/Music).</summary>
+        public string MusicTrack = "boss_final";
+
         public Parallax parallax;
         [Header("Level (world units)")]
         public float minX = 0f;
@@ -65,6 +68,7 @@ namespace Game.FinalBoss
             World.Rim = Palette.At(theme).rim;
             if (parallax) { parallax.theme = theme; parallax.light = false; parallax.levelTop = 0; }
             Sfx.StartAmbient(theme > 1.5f);
+            Music.CaveAmount = 0; Music.ClearEmitters(); Music.Want(MusicTrack);
         }
 
         void SpawnBoss(bool intro)

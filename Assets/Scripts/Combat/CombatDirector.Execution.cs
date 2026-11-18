@@ -93,6 +93,13 @@ namespace Game.Combat
             {
                 x.done = true;
                 World.Shake(x.final ? 0.14f : 0.08f, 0.25f);
+                // the cut lands: blood thrown both ways along the stroke and a white flash where it crosses
+                var hitAt = e.Feet + new Vector2(0, e.H * 0.55f);
+                var along = new Vector2(Mathf.Cos(x.ang), Mathf.Sin(x.ang));
+                float pw = x.final ? 2.4f : x.knot ? 1.9f : 1.6f;
+                BloodFx.Spray(hitAt, along, pw);
+                BloodFx.Spray(hitAt, -along, pw * 0.6f);
+                BloodFx.Flash(hitAt, x.final ? 2.2f : 1.5f);
                 if (World.FxTop)
                     for (int i = 0; i < e.Seals.Count; i++)
                         World.FxTop.Burst(e.SealPos(i), 10, Palette.Hex(0xff6a2a), 2.6f, PartKind.Dot, new PartOpts(size: 0.03f, grav: 3f, max: 0.9f));
@@ -117,6 +124,7 @@ namespace Game.Combat
                 Sfx.Knot(); World.Shake(0.1f, 0.4f);
                 if (World.FxTop) World.FxTop.Ring(e.Feet + new Vector2(0, 1.2f), 0.3f, 4.2f, Palette.Red, 0.9f, 0.1f, 0.4f);
                 if (World.Fx) World.Fx.Burst(e.Feet + new Vector2(0, 0.9f), 30, Palette.Red, 4.2f, PartKind.Paper, new PartOpts(size: 0.04f, grav: -5f, max: 1.2f));
+                BloodFx.Flash(e.Feet + new Vector2(0, 1.2f), 2f, new Color(1f, 0.55f, 0.5f, 1f));
                 OnKnot?.Invoke(e);
                 return;
             }
@@ -148,6 +156,7 @@ namespace Game.Combat
             RestoreSorting();
             Lift(p, World.Player ? World.Player.Sprite : null, PlayerLift);
             Lift(e, e.Sprite, EnemyLift);
+            BloodFx.Lift(true);
             var top = World.FxTop ? World.FxTop.Batch : null;
             if (top)
             {
@@ -180,6 +189,27 @@ namespace Game.Combat
             savedSorts.Clear();
             if (fxTopLifted && World.FxTop && World.FxTop.Batch) World.FxTop.Batch.SetSorting(fxTopLayer, fxTopOrder);
             fxTopLifted = false;
+            BloodFx.Lift(false);
+        }
+
+        // a brush stroke along the cut: thin at both ends, swelling in the middle, its edges broken a little
+        static readonly System.Collections.Generic.List<Vector2> cutA = new(), cutB = new();
+        static void BrushCut(ShapeBatch o, Vector2 c, Vector2 n, float L, float width, Color col, float seed)
+        {
+            cutA.Clear(); cutB.Clear();
+            var side = new Vector2(-n.y, n.x);
+            const int N = 24;
+            for (int i = 0; i <= N; i++)
+            {
+                float u = i / (float)N;
+                float prof = Mathf.Pow(Mathf.Sin(u * Mathf.PI), 0.55f) * (1f - 0.35f * u); // heavier where the stroke starts
+                float j1 = (Mathf.PerlinNoise(seed * 3.1f, u * 9f) - 0.5f) * 0.35f;
+                float j2 = (Mathf.PerlinNoise(seed * 5.7f + 2, u * 11f) - 0.5f) * 0.35f;
+                var pt = c + n * L * (u * 2f - 1f);
+                cutA.Add(pt + side * width * 0.5f * prof * (1 + j1));
+                cutB.Add(pt - side * width * 0.5f * prof * (1 + j2));
+            }
+            o.Strip(cutA, cutB, col);
         }
 
         // ---------------------------------------------------------------- overlay
@@ -206,8 +236,8 @@ namespace Game.Combat
                     float grow = Mathf.Min(1, (x.t - 0.07f) / 0.06f);
                     float L = 1.5f * e.H * grow;
                     var n = new Vector2(Mathf.Cos(x.ang), Mathf.Sin(x.ang));
-                    o.Line(c - n * L, c + n * L, e.H * 0.08f, new Color(Palette.Red.r, Palette.Red.g, Palette.Red.b, a));
-                    o.Line(c - n * L * 0.9f, c + n * L * 0.9f, 0.03f, new Color(1, 1, 1, a));
+                    BrushCut(o, c, n, L, e.H * 0.11f, new Color(Palette.Red.r, Palette.Red.g, Palette.Red.b, a), x.ang);
+                    BrushCut(o, c, n, L * 0.92f, 0.035f, new Color(1, 1, 1, a), x.ang + 1f);
                 }
             }
             o.Flush();

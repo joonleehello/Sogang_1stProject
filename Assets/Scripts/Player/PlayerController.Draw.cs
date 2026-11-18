@@ -13,6 +13,13 @@ namespace Game.Player
         public void RealTick(float dtR)
         {
             if (!Sprite) return;
+            if (Hidden)
+            {
+                // the soul is flying back to the shrine: no body, no ribbon
+                Sprite.Hide();
+                if (ribbonBatch) { ribbonBatch.Clear(); ribbonBatch.Flush(); }
+                return;
+            }
             float gameNow = World.Now;
             // the cinematic stops game time, so hold the execution pose here too
             if (State == "execute") Sprite.Set("atk1", 5);

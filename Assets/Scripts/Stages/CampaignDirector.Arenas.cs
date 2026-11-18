@@ -78,15 +78,16 @@ namespace Game.Stages
                 if (brain) { boss = brain.E ? brain.E : brain.GetComponent<Enemy>(); bossSpawned = boss; }
                 bossName = GameText.Get("boss.final", Game.FinalBoss.FinalBossSpawner.DisplayName);
                 Sfx.Knot();
-                if (bossSpawned) return;
+                if (bossSpawned) { StartBossIntro(boss, bossName, true); return; }
             }
             if (a.boss)
             {
                 boss = EnemyFactory.Spawn(EnemyKind.Boss, a.max - 2.6f, new SpawnOpts(y: a.floor, idle: true));
                 boss.Cd = 2.2f; boss.Facing = -1; bossSpawned = true;
                 if (!a.endsRun && a.midBossKnots > 0) boss.Knots = a.midBossKnots; // the mid boss goes down in two
-                bossName = GameText.Get("boss.name", "안개 장수 오보로");
+                bossName = GameText.Get("boss.name", "안개 검객 무영");
                 Sfx.Knot();
+                StartBossIntro(boss, bossName, a.endsRun);
                 return;
             }
             if (a.waves.Count > 0) SpawnWave(a);

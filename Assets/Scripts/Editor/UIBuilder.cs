@@ -26,7 +26,7 @@ namespace Game.EditorTools
     /// prefab. Text outlines are TMP material presets saved under Prefabs/UI Materials.
     /// Re-running overwrites the prefab and the scene.
     /// </summary>
-    public static class UIBuilder
+    public static partial class UIBuilder
     {
         const string Root = "Assets";
         const string PrefabPath = Root + "/Prefabs/HUD.prefab";
@@ -120,7 +120,7 @@ namespace Game.EditorTools
             var bar = go.gameObject.AddComponent<BossBar>();
             var panel = Group("Panel", go, MC);
             bar.panel = panel.gameObject;
-            bar.nameText = Txt("Name", panel, "안개 장수 오보로", 1280, 1312, 32, 0xf3e7dc, true, MC, stroke: 6);
+            bar.nameText = Txt("Name", panel, "안개 검객 무영", 1280, 1312, 32, 0xf3e7dc, true, MC, stroke: 6);
             Img("HpBack", panel, "white", 760, 1332, 1040, 14, TL, new Color(0, 0, 0, 0.55f));
             bar.hpFill = Img("HpFill", panel, "white", 760, 1332, 1040, 14, TL, Hex(0xf3ece2));
             Fill(bar.hpFill);
@@ -373,7 +373,7 @@ namespace Game.EditorTools
 
             var shop = Node("ShopHeader", fold, 0, 0, 1440, 150, TL);
             bag.shopHeader = shop.gameObject;
-            Txt("Label", shop, "혼을 바쳐 강해집니다. 바친 것은 되돌릴 수 없습니다.", 110, 76, 32, 0x5a4e44, false, TL);
+            Txt("Label", shop, "엽전을 바쳐 강해집니다. 바친 것은 되돌릴 수 없습니다.", 110, 76, 32, 0x5a4e44, false, TL);
 
             bag.columnTitles = new TMP_Text[2];
             for (int i = 0; i < 2; i++) bag.columnTitles[i] = Txt("ColumnTitle" + i, fold, i == 0 ? "몸에 지닌 것" : "얻은 것", 110 + i * 680, 76, 36, 0x5a4e44, true, TL);
@@ -737,7 +737,7 @@ namespace Game.EditorTools
         static readonly Dictionary<string, string> StaticTextKeys = new()
         {
             { "인장 칸", "ui.bag.slots" },
-            { "혼을 바쳐 강해집니다. 바친 것은 되돌릴 수 없습니다.", "ui.bag.shopNote" },
+            { "엽전을 바쳐 강해집니다. 바친 것은 되돌릴 수 없습니다.", "ui.bag.shopNote" },
             { "닫기", "ui.bag.close" },
             { "방향키, 마우스 고르기   ·   Backspace 타이틀로", "ui.bag.footer" },
             { "흰 점 나   노란 점 사당   붉은 원 맹세 결투", "ui.bag.mapLegend" },
@@ -876,6 +876,8 @@ namespace Game.EditorTools
             cam.orthographic = true; cam.orthographicSize = 3.6f;
             cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Hex(0x0b0a08);
             camGo.transform.position = new Vector3(6.4f, -3.6f, -10);
+            // the title plays music and menu sounds: it needs an ear
+            camGo.AddComponent<AudioListener>();
 
             var es = new GameObject("EventSystem", typeof(EventSystem));
             es.AddComponent<InputSystemUIInputModule>();
@@ -1119,12 +1121,8 @@ namespace Game.EditorTools
             }
             else m.CopyPropertiesFromMaterial(font.material);
             m.shaderKeywords = font.material.shaderKeywords;
-            m.EnableKeyword(ShaderUtilities.Keyword_Outline);
-            m.SetFloat("_OutlineWidth", width);
-            m.SetColor("_OutlineColor", color);
-            // TMP centres the outline on the glyph edge and shrinks the face by half of it; Phaser draws the
-            // fill over its stroke, so grow the face back to keep letters their full size and colour
-            m.SetFloat(ShaderUtilities.ID_FaceDilate, width * 0.5f);
+            // the old stroke became a soft drop shadow (no rim around letters)
+            UiFonts.SoftShadow(m);
             EditorUtility.SetDirty(m);
             mats[key] = m;
             return m;

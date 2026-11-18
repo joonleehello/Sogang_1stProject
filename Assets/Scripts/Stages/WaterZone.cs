@@ -23,6 +23,10 @@ namespace Game.Stages
         MaterialPropertyBlock mpb;
         Vector2 lastPlayer; float lastRipple; bool hadPlayer;
 
+        Vector4 reg;
+        void OnEnable() { reg = new Vector4(x0, x1, bottom, top); LevelQuery.Water.Add(reg); }
+        void OnDisable() => LevelQuery.Water.Remove(reg);
+
         void Update()
         {
             var p = World.Player;
@@ -34,7 +38,7 @@ namespace Game.Stages
                 {
                     bool entered = hadPlayer && lastPlayer.y >= top + 0.06f;
                     float speed = Mathf.Abs(f.x - lastPlayer.x) / Mathf.Max(Time.deltaTime, 1e-4f);
-                    if (entered) { Ripple(f.x, true); Splash(f.x, 16); }
+                    if (entered) { Ripple(f.x, true); Splash(f.x, 16); Sfx.Splash(); }
                     else if (speed > 0.8f && Time.time - lastRipple > 0.32f) Ripple(f.x, false);
                 }
                 lastPlayer = f; hadPlayer = true;

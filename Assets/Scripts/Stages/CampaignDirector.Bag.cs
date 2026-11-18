@@ -74,7 +74,7 @@ namespace Game.Stages
                         new BagItem { id = "gourd", name = GameText.Get("item.gourd", "환약 호리병"), icon = "gourd", tag = p ? $"{p.Potions} / {p.MaxPotions}" : "" },
                         new BagItem { id = "pouch", name = GameText.Get("item.pouch", "부적 주머니"), icon = "pouch", tag = p ? GameText.Format("bag.ammoCount", "{0} / {1}장", p.Ammo, p.MaxAmmo) : "" },
                         new BagItem { id = "shard", name = GameText.Get("item.shard", "환약 조각"), icon = "shard", tag = $"{RunState.Shards % 3} / 3" },
-                        new BagItem { id = "souls", name = "魂", icon = "souls", tag = $"{RunState.Souls}" },
+                        new BagItem { id = "souls", name = GameText.Get("item.souls", "엽전"), icon = "souls", tag = $"{RunState.Souls}" },
                     },
                 };
                 var got = new BagColumn { title = GameText.Get("bag.found", "얻은 것") };

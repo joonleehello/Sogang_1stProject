@@ -191,6 +191,7 @@ namespace Game.Combat
                         World.HitStop(T.hitstopHit * 1.8f); World.Shake(0.05f, 0.1f); Sfx.Hit();
                         var top = e.Feet + new Vector2(0, e.H * 0.9f);
                         if (fxTop) fxTop.Star(top, 0.4f, Color.white, 0.2f);
+                        BloodFx.Flash(top, 0.8f);
                         if (fx) fx.Burst(top, 10, Palette.PlayerFx, 3f, PartKind.Dot, new PartOpts(size: 0.03f, grav: -2f, max: 0.4f));
                         World.Telemetry("plunge", J("kind", KindName(e)));
                         break;
@@ -209,6 +210,7 @@ namespace Game.Combat
                         Sfx.Block(); World.HitStop(T.hitstopBlock); World.Shake(0.02f, 0.06f);
                         if (fx) fx.Directional(contact, 12, Color.white, -p.Facing, 1.4f, 6f, PartKind.Spark);
                         if (fxTop) fxTop.Star(contact, 0.26f, Color.white, 0.14f);
+                        BloodFx.Flash(contact, 0.55f);
                         p.Motor.Vx = -p.Facing * 2.4f; e.Knock(p.Facing, 1.6f);
                         continue;
                     }
@@ -228,6 +230,9 @@ namespace Game.Combat
                         fx.Burst(contact, heavy ? 10 : 6, Palette.PlayerFx, heavy ? 3.2f : 2.2f, PartKind.Dot, new PartOpts(size: 0.03f, grav: -1.2f, max: 0.35f));
                         fx.Directional(contact, 6, Palette.RedDark, p.Facing, 0.7f, 3.8f, PartKind.Ink, new PartOpts(size: 0.05f, grav: -9f, max: 0.6f));
                     }
+                    // blood thrown along the cut; a flash of light on a heavy blow
+                    BloodFx.Spray(contact, new Vector2(p.Facing, 0.25f), heavy ? 1.35f : 0.85f);
+                    if (heavy) BloodFx.Flash(contact, 0.7f);
                     World.Telemetry("hit", J("kind", KindName(e)));
                 }
             }
@@ -265,6 +270,7 @@ namespace Game.Combat
                 if (perfect && World.Passives.Contains("parryHeal")) p.Hp = Mathf.Min(p.MaxHp, p.Hp + 3);
                 var c = p.Feet + new Vector2(f * 0.34f, 1f);
                 if (fxTop) { fxTop.Star(c, 0.7f, Color.white, 0.26f); fxTop.Ring(c, 0.1f, 0.7f, Color.white, 0.25f, 0.05f); }
+                BloodFx.Flash(c, 1.2f, new Color(1f, 0.93f, 0.75f, 1f));
                 if (fx) fx.Directional(c, 16, Color.white, -f, 2.2f, 9f, PartKind.Spark, new PartOpts(size: 0.025f));
                 Sfx.Parry(perfect); World.HitStop(T.hitstopParry); World.Shake(perfect ? 0.07f : 0.05f, 0.1f);
                 // a perfect parry briefly slows the world so the counter window reads

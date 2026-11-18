@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Game.UI;
 using UnityEngine.InputSystem;
 using Game.Core;
 using Game.Combat;
@@ -46,7 +47,8 @@ namespace Game.Stages
         {
             get
             {
-                if (boss && boss.Alive()) return boss;
+                // the bar waits for the entrance to finish (the name is written over the lower bar meanwhile)
+                if (boss && boss.Alive()) return InBossIntro && introT < introGlide * 2 + introHold - 0.3f ? null : boss;
                 if (oath && oath.state == OathState.Fight && oath.enemy && oath.enemy.Alive()) return oath.enemy;
                 if (SideBoss && SideBoss.Alive()) return SideBoss;
                 return null;
@@ -128,6 +130,7 @@ namespace Game.Stages
         void Start()
         {
             if (!info) { Debug.LogError("[Game] CampaignDirector: no StageInfo in the scene"); enabled = false; return; }
+            PlaceSounds();
             id = StageFlow.Claim(info.id, out bool fresh);
             if (fresh) RunState.Reset();
             World.DashLocked = lockDash && !RunState.DashUnlocked;
@@ -239,6 +242,10 @@ namespace Game.Stages
         public void RealTick(float dtR)
         {
             if (GameClock.Paused) Step(dtR);
+            TickBossIntro(dtR);
+            TickMusic();
+            var dp = World.Player;
+            if (dp && (dp.Dead || deathPhase != DeathPhase.None) && Bag == null && !Game.UI.DialogueBox.Active) TickDeath();
             // dev shortcut for testers: F4 skips to the next level
             if (GameInput.DebugKeyDown(Key.F4) && Over == null) GoNext();
             // F7 for testers: the fight going on now (arena waves, a boss, the oath duel, the wraith) is won at once
@@ -259,7 +266,7 @@ namespace Game.Stages
             }
             var p = World.Player;
             if (!p) return;
-            if (p.Dead) { deathT += dt; if (deathT > 1.6f) { deathT = 0; DoRespawn(); } return; }
+            if (p.Dead) return; // the death sequence runs on real time (RealTick)
             if (p.Feet.y < World.LevelBottom - 0.6f)
             {
                 // fell off the map: lose a little health, back to the last safe footing
@@ -345,10 +352,33 @@ namespace Game.Stages
                 }
             }
             if (shrine && Mathf.Abs(pf.x - shrine.Pos.x) < shrine.reach) nearShrine = "big";
-            if (nearShrine != null && !fighting && TakeInteract()) { Refill(); OpenBag(nearShrine); }
+            if (nearShrine != null && !fighting)
+            {
+                // the key cap over the shrine, and its picture lit
+                if (nearShrine == "big") InteractPrompt.Offer(shrine, shrine.Pos + new Vector2(0, 1.75f), GameText.Get("prompt.shrineBig", "공양 드리기"), shrine.shrine);
+                else foreach (var c in checks)
+                    if (Mathf.Abs(pf.x - c.Pos.x) < 0.7f && Mathf.Abs(pf.y - c.Pos.y) < 0.6f)
+                    { InteractPrompt.Offer(c, c.Pos + new Vector2(0, 1.7f), GameText.Get("prompt.shrine", "사당에서 쉬기"), c.Highlight); break; }
+            }
+            if (nearShrine != null && !fighting && TakeInteract())
+            {
+                // an offering at the big shrine makes it the place the soul returns to, like the small ones
+                if (nearShrine == "big") { respawn = new Vector2(Mathf.Clamp(pf.x, shrine.Pos.x - 0.6f, shrine.Pos.x + 0.6f), shrine.Pos.y); p.SafePos = respawn; }
+                Refill(); OpenBag(nearShrine);
+            }
         }
 
         void DoRespawn()
+        {
+            ResetStageForRespawn();
+            var p = World.Player;
+            p.ResetForRespawn(respawn);
+            Refill();
+            if (World.Camera) World.Camera.Snap();
+        }
+
+        /// <summary>Everything but the player goes back to how it was: arenas reopen, foes return to their posts.</summary>
+        void ResetStageForRespawn()
         {
             if (cur) { cur.done = false; fighting = false; cur = null; }
             foreach (var e in arenaFoes) Despawn(e);
@@ -367,10 +397,6 @@ namespace Game.Stages
             World.Enemies.RemoveAll(e => !e || e.Removed);
             if (World.Projectiles) World.Projectiles.Clear();
             World.Bounds = World.LevelBounds;
-            var p = World.Player;
-            p.ResetForRespawn(respawn);
-            Refill();
-            if (World.Camera) World.Camera.Snap();
         }
 
         static void Despawn(Enemy e)
@@ -412,7 +438,7 @@ namespace Game.Stages
                     GameText.Format("result.time", "걸린 시간 {0}", CampaignData.FmtTime(time)),
                     GameText.Format("result.counts", "피격 {0}회    정확한 튕겨내기 {1}회    처형 {2}회", s.hitsTaken, s.perfect, s.executions),
                     GameText.Format("result.secrets", "숨은 길 {0} / {1}", found, info.secrets) + (oathTxt != null ? GameText.Format("result.oath", "    맹세 결투 {0}", oathTxt) : ""),
-                    $"魂 {RunState.Souls}",
+                    $"{UiUtil.Coin} {RunState.Souls}",
                     GameText.Format("result.grade", "등급  {0}", grade),
                 },
             };
@@ -453,7 +479,7 @@ namespace Game.Stages
                     GameText.Format("ending.time", "전체 시간 {0}", CampaignData.FmtTime(RunState.TotalTime)),
                     GameText.Format("ending.counts", "튕겨내기 {0}회 (정확 {1})    처형 {2}회    피격 {3}회", RunState.TotalParries, RunState.TotalPerfect, RunState.TotalExecutions, RunState.TotalHitsTaken),
                     GameText.Format("ending.found", "숨은 길 {0} / {1}    맹세 결투 {2} / 1    두루마리 {3} / 2", sec, secT, RunState.Oaths.Count, RunState.Scrolls.Count),
-                    GameText.Format("ending.seals", "모은 인장 {0}개    남은 魂 {1}", RunState.Owned.Count, RunState.Souls),
+                    GameText.Format("ending.seals", "모은 인장 {0}개    남은 엽전 " + UiUtil.Coin + " {1}", RunState.Owned.Count, RunState.Souls),
                     RunState.Scrolls.Count >= 2 ? GameText.Get("ending.scrollsAll", "두루마리를 모두 모아 안개 너머의 이야기를 읽었습니다.") : GameText.Get("ending.scrollsMissing", "못 찾은 두루마리가 남아 있습니다."),
                 },
             };

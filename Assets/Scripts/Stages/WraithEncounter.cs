@@ -12,7 +12,8 @@ namespace Game.Stages
     /// interact to talk. The conversation ends on a choice line: the right answer (<see cref="correctChoice"/>)
     /// and it hands over the ultimate and fades; a wrong one and it attacks (a leaper in its own coloured
     /// art, <see cref="definitionPath"/>), and once beaten its remains can be inspected for the ultimate.
-    /// Dying in the fight puts it back by the lantern, ready to talk again.
+    /// Dying in the fight puts it back by the lantern, ready to talk again. The fight is off by default
+    /// (<see cref="fightOnWrongChoice"/>): the conversation simply ends in the gift.
     /// </summary>
     public class WraithEncounter : MonoBehaviour
     {
@@ -24,6 +25,8 @@ namespace Game.Stages
         public string fightId = "wraith_fight";
         [Tooltip("Index of the right answer on the conversation's (last) choice line.")]
         public int correctChoice = 1;
+        [Tooltip("Off (the current design): every conversation ends in peace and the ultimate. On: a wrong answer starts the fight.")]
+        public bool fightOnWrongChoice;
 
         [Header("Fight")]
         [Tooltip("Resources path of the wraith's EnemyDefinition (a leaper with the coloured sheet).")]
@@ -40,6 +43,12 @@ namespace Game.Stages
         public SpriteRenderer figure;
         public Sprite[] idleFrames;
         public float fps = 7f;
+        [Tooltip("Hover and breathe in the air (the old ghost art). Off: stand on the floor (the NPC art).")]
+        public bool hover;
+        [Tooltip("The idle frames face left: flip the other way to face the player.")]
+        public bool artFacesLeft = true;
+        [Tooltip("Empty pixels under the feet in the idle frames, so the feet (not the frame) rest on the floor.")]
+        public float feetPaddingPx = 15f;
         [Tooltip("Warm glow behind the figure.")]
         public SpriteRenderer aura;
         public Vector2 reach = new(2.4f, 2f);
@@ -57,8 +66,25 @@ namespace Game.Stages
         void Start()
         {
             if (figure) figureRest = figure.transform.localPosition;
+            if (figure && !hover) StandOnFloor();
             if (remains) remains.hidden = true;
             label = MakeLabel();
+        }
+
+        // put the figure's feet on the floor under it (the art was placed for a hovering ghost)
+        void StandOnFloor()
+        {
+            if (idleFrames != null && idleFrames.Length > 0) figure.sprite = idleFrames[0];
+            var s = figure.sprite;
+            if (!s) return;
+            Vector2 at = figure.transform.position;
+            float? floor = LevelQuery.FloorBelow(at + Vector2.up * 0.5f);
+            if (!floor.HasValue) return;
+            float pad = feetPaddingPx / s.pixelsPerUnit * Mathf.Abs(figure.transform.lossyScale.y);
+            float dy = floor.Value - (figure.bounds.min.y + pad);
+            figure.transform.position += new Vector3(0, dy, 0);
+            figureRest = figure.transform.localPosition;
+            if (aura) aura.transform.position += new Vector3(0, dy, 0);
         }
 
         TextMeshPro MakeLabel()
@@ -70,7 +96,7 @@ namespace Game.Stages
             t.fontSize = 2.4f;
             t.alignment = TextAlignmentOptions.Center;
             t.color = new Color(1f, 0.94f, 0.8f, 0f);
-            t.outlineWidth = 0.18f; t.outlineColor = new Color32(20, 12, 4, 220);
+            // no outline: game text carries a soft drop shadow from its material instead
             t.textWrappingMode = TextWrappingModes.NoWrap;
             t.rectTransform.sizeDelta = new Vector2(3f, 0.5f);
             t.rectTransform.localPosition = new Vector3(0, 2.0f, 0);
@@ -97,8 +123,10 @@ namespace Game.Stages
             {
                 label.text = GameText.Get(labelKey, labelText);
                 var c = label.color; c.a = labelA; label.color = c;
-                label.enabled = labelA > 0.01f;
+                label.enabled = false; // the HUD's InteractPrompt shows the key and the verb now
             }
+            if (canTalk && !DialogueBox.Active)
+                InteractPrompt.Offer(this, (figure ? (Vector2)figure.transform.position : (Vector2)transform.position) + new Vector2(0, 1.9f), GameText.Get(labelKey, labelText), figure);
 
             switch (state)
             {
@@ -118,7 +146,7 @@ namespace Game.Stages
 
         void AfterTalk()
         {
-            if (picked == correctChoice)
+            if (!fightOnWrongChoice || picked == correctChoice)
             {
                 state = State.Peace;
                 if (!DialogueBox.Play(peaceId, GiveInPeace)) GiveInPeace();
@@ -194,9 +222,14 @@ namespace Game.Stages
                 if (idleFrames != null && idleFrames.Length > 0)
                     figure.sprite = idleFrames[(int)(t * fps) % idleFrames.Length];
                 float rise = state == State.Peace ? (1 - fade) * 0.8f : 0f;
-                figure.transform.localPosition = figureRest + new Vector3(0, Mathf.Sin(t * 1.4f) * 0.05f + rise, 0);
+                float bob = hover ? Mathf.Sin(t * 1.4f) * 0.05f : 0f;
+                figure.transform.localPosition = figureRest + new Vector3(0, bob + rise, 0);
                 var p = World.Player;
-                if (p && state is State.Idle or State.Talking) figure.flipX = p.Feet.x < figure.transform.position.x;
+                if (p && state is State.Idle or State.Talking)
+                {
+                    bool playerLeft = p.Feet.x < figure.transform.position.x;
+                    figure.flipX = artFacesLeft ? !playerLeft : playerLeft;
+                }
                 figure.color = new Color(1f, 1f, 1f, fade * (0.88f + 0.06f * Mathf.Sin(t * 2.3f)));
                 figure.enabled = fade > 0.01f;
             }

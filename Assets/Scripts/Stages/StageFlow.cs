@@ -73,6 +73,6 @@ namespace Game.Stages
         public static float ShrineTheme(string id) => id == "shrine1" ? 0.55f : id == "shrine2" ? 1.45f : 2f;
 
         /// <summary>Name of the stage after a shrine (its subtitle reads "다음은 …입니다").</summary>
-        public static string ShrineNext(string id) => id == "shrine1" ? GameText.Get("shrine.next1", "二. 해 질 녘 돌계단") : id == "shrine2" ? GameText.Get("shrine.next2", "三. 밤의 신사") : GameText.Get("shrine.next3", "안개 장수 오보로");
+        public static string ShrineNext(string id) => id == "shrine1" ? GameText.Get("shrine.next1", "二. 해 질 녘 돌계단") : id == "shrine2" ? GameText.Get("shrine.next2", "三. 밤의 신사") : GameText.Get("shrine.next3", "안개 검객 무영");
     }
 }

@@ -148,7 +148,7 @@ MonoBehaviour:
   - id: slot_locked
     sprite: {fileID: 21300000, guid: 7ee6be3b9d9ec9946bba17b372686cb4, type: 3}
   - id: souls
-    sprite: {fileID: 21300000, guid: 0dcd4bfb7a296c14ba2affb318dbd60f, type: 3}
+    sprite: {fileID: 21300000, guid: 23089aba0671db347b6c55472e97f280, type: 3}
   - id: souls_locked
     sprite: {fileID: 21300000, guid: d8d6b1de4400a6a4b9b500cb81ae4c6d, type: 3}
   - id: sword

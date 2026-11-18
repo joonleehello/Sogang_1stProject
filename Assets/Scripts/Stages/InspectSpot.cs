@@ -31,10 +31,15 @@ namespace Game.Stages
         public Color glintColor = new(1f, 0.93f, 0.7f, 1f);
         public float glintSize = 0.32f;
         public bool hidden;
+        [Tooltip("Pictures that get the warm halo while the prompt is up (the corpse, the remains).")]
+        public SpriteRenderer[] highlight = new SpriteRenderer[0];
+        [Tooltip("Where the prompt floats, relative to this object.")]
+        public Vector2 promptOffset = new(0f, 1.3f);
         [Tooltip("Additive material for the glint (GameMap_Glow). Plain sprite material if empty.")]
         public Material glowMaterial;
 
         [NonSerialized] public bool used;
+        bool searched;
         /// <summary>Called once the reward is given.</summary>
         public event Action OnUsed;
 
@@ -71,7 +76,7 @@ namespace Game.Stages
             t.fontSize = 2.4f;
             t.alignment = TextAlignmentOptions.Center;
             t.color = new Color(0.97f, 0.94f, 0.86f, 0f);
-            t.outlineWidth = 0.18f; t.outlineColor = new Color32(10, 12, 12, 220);
+            // no outline: game text carries a soft drop shadow from its material instead
             t.textWrappingMode = TextWrappingModes.NoWrap;
             t.rectTransform.sizeDelta = new Vector2(3f, 0.5f);
             t.rectTransform.localPosition = new Vector3(glintOffset.x, glintOffset.y + 0.75f, 0);
@@ -111,7 +116,18 @@ namespace Game.Stages
             {
                 label.text = GameText.Get(labelKey, labelText);
                 var c = label.color; c.a = labelA; label.color = c;
-                label.enabled = labelA > 0.01f;
+                label.enabled = false; // the HUD's InteractPrompt shows the key and the verb now
+            }
+            if (near && !DialogueBox.Active)
+            {
+                // the picture to light is usually a separate prop under the glint: find it once
+                if ((highlight == null || highlight.Length == 0) && !searched)
+                {
+                    searched = true;
+                    var r = InteractPrompt.PropAt((Vector2)transform.position + new Vector2(0, 0.25f), 4f, 3.5f, transform);
+                    if (r) highlight = new[] { r };
+                }
+                InteractPrompt.Offer(this, (Vector2)transform.position + promptOffset, GameText.Get(labelKey, labelText), highlight);
             }
             if (!near || DialogueBox.Active || GameClock.Paused) return;
             if (!CampaignDirector.TakeInteract()) return;

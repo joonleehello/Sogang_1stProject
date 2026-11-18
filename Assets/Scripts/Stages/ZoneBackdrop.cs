@@ -277,6 +277,8 @@ namespace Game.Stages
 
         // horizontally tiled picture scaled to l.height, scrolled by l.scroll, covering the view
         static float zoomK = 1f;
+        /// <summary>How much the backdrop layers are grown this frame because the view is pulled back (1 = normal).</summary>
+        public static float ZoomK => zoomK;
 
         static void PlaceTiled(SpriteRenderer r, Layer l, Vector2 c, float halfW, float halfH, float refY, float? fixedBottom = null)
         {

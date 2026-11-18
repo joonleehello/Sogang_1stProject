@@ -335,6 +335,16 @@ namespace Game.Core
         /// <summary>Is the point inside solid ground (not platforms)?</summary>
         public static bool PointSolid(Vector2 p) => Physics2D.OverlapPoint(p, Ground);
 
+        /// <summary>Pools the player can wade in, as (x0, x1, bed, surface); WaterZone keeps it filled.</summary>
+        public static readonly System.Collections.Generic.List<Vector4> Water = new();
+
+        /// <summary>Are these feet standing in water?</summary>
+        public static bool InWater(Vector2 feet)
+        {
+            foreach (var w in Water) if (feet.x > w.x && feet.x < w.y && feet.y < w.w + 0.06f && feet.y > w.w - 3f) return true;
+            return false;
+        }
+
         /// <summary>Is there a one-way platform right under these feet?</summary>
         public static bool OnPlank(Vector2 feet) => Physics2D.Raycast(feet + new Vector2(0, 0.03f), Vector2.down, 0.08f, OneWay);
     }

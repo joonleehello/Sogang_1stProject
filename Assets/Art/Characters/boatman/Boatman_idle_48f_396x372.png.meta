@@ -1,0 +1,1221 @@
+fileFormatVersion: 2
+guid: a9e76b009e2f6a34ab55befcf9871b2d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 73
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2232
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b95403269415700800000000000000
+      internalID: 527283317444549493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_1
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 2232
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0267df06c54892e0800000000000000
+      internalID: -2118866907706203634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_2
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 2232
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00fa5a1d568e19120800000000000000
+      internalID: 2418969998881304320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_3
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 2232
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cc44cd6c6731b670800000000000000
+      internalID: 8552678106190859457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_4
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 2232
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 650c5989e536df800800000000000000
+      internalID: 647783179349246038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_5
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 2232
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 410e85411f1037880800000000000000
+      internalID: -8614539527289511916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_6
+      rect:
+        serializedVersion: 2
+        x: 2376
+        y: 2232
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 526b118343869f510800000000000000
+      internalID: 1583411317485712933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1860
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 547574793c6753a20800000000000000
+      internalID: 3041467705787373381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_8
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 1860
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4630d77fe3be317c0800000000000000
+      internalID: -4101676179931724956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_9
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 1860
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35a557d6a5fcb5850800000000000000
+      internalID: 6366910485508741715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_10
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 1860
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3bb2a122fa052450800000000000000
+      internalID: 6063264508386917180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_11
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 1860
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d04477f5f5d8fdbd0800000000000000
+      internalID: -2603206618833796083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_12
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 1860
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4b36e3e50c38e600800000000000000
+      internalID: 497713754820459340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_13
+      rect:
+        serializedVersion: 2
+        x: 2376
+        y: 1860
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de6e6210ea154e0e0800000000000000
+      internalID: -2241576906738178323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1488
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9108606fbb2aab570800000000000000
+      internalID: 8483271776275955737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_15
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 1488
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e7a06b449cd14e90800000000000000
+      internalID: -7043105812752848920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_16
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 1488
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99ef8ae214a8aeda0800000000000000
+      internalID: -5914763148037390695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_17
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 1488
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c88185fff961af80800000000000000
+      internalID: -8097074106978957115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_18
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 1488
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d86de3b9367df7a40800000000000000
+      internalID: 5368246103655241357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_19
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 1488
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aba0545e69bab4070800000000000000
+      internalID: 8091749820081179322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_20
+      rect:
+        serializedVersion: 2
+        x: 2376
+        y: 1488
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927f2323a8f4506f0800000000000000
+      internalID: -719081110529444055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1116
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b11b07fdb1305a0800000000000000
+      internalID: -6556365986038998176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_22
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 1116
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ac32e7f87a773850800000000000000
+      internalID: 6356684059030207650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_23
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 1116
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a85db21522147070800000000000000
+      internalID: 8103121579983853730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_24
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 1116
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60cca60e19d4e7580800000000000000
+      internalID: -8827532930668901370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_25
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 1116
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13ca5ac72328fa650800000000000000
+      internalID: 6246354361537375281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_26
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 1116
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c7a9aa0e86132400800000000000000
+      internalID: 298106799656642501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_27
+      rect:
+        serializedVersion: 2
+        x: 2376
+        y: 1116
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9444e4f8cfe3b8360800000000000000
+      internalID: 7172896085974598729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 744
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18650b8650497fed0800000000000000
+      internalID: -2380271127089883519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_29
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 744
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8645d7cc3dc6edfb0800000000000000
+      internalID: -4621136510710885272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_30
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 744
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcc68578ede3b5e60800000000000000
+      internalID: 7952018692527123663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_31
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 744
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd35f0c7d2454030800000000000000
+      internalID: 3478259781636275698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_32
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 744
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b649c272afd8450800000000000000
+      internalID: 6092800917060741927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_33
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 744
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0d6bad0768f5a4f0800000000000000
+      internalID: -817974635803218678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_34
+      rect:
+        serializedVersion: 2
+        x: 2376
+        y: 744
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e234aaf3157795ad0800000000000000
+      internalID: -2713006109669833938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 372
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c786ca0d43d6a3350800000000000000
+      internalID: 5997225927403923580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_36
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 372
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c71c4c989e977c630800000000000000
+      internalID: 3947257642359243132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_37
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 372
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff0d784ba2778d550800000000000000
+      internalID: 6185825113494507775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_38
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 372
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d841f6d4f14ca47b0800000000000000
+      internalID: -5239159577769995123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_39
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 372
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05fd8057cfe97c650800000000000000
+      internalID: 6253141414759685968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_40
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 372
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c94c7971253ef890800000000000000
+      internalID: -7422436717971617337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_41
+      rect:
+        serializedVersion: 2
+        x: 2376
+        y: 372
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78d00fc0b61b3a240800000000000000
+      internalID: 4801876701043756423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e52e224e0193a1c0800000000000000
+      internalID: -4493588512759732766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_43
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 0
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fd6aef1423578010800000000000000
+      internalID: 1191012041082170869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_44
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 0
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccd9ff908439c9210800000000000000
+      internalID: 1341108726664240588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_45
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 0
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21accccf98d52b630800000000000000
+      internalID: 3941315471135787538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_46
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 0
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e08c5900a8052c20800000000000000
+      internalID: 3180958195251970274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boatman_idle_48f_396x372_47
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 0
+        width: 396
+        height: 372
+      alignment: 9
+      pivot: {x: 0.43055555, y: 0.32795697}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b435ccc031bd974f0800000000000000
+      internalID: -830391781407567029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boatman_idle_48f_396x372_0: 527283317444549493
+      Boatman_idle_48f_396x372_1: -2118866907706203634
+      Boatman_idle_48f_396x372_10: 6063264508386917180
+      Boatman_idle_48f_396x372_11: -2603206618833796083
+      Boatman_idle_48f_396x372_12: 497713754820459340
+      Boatman_idle_48f_396x372_13: -2241576906738178323
+      Boatman_idle_48f_396x372_14: 8483271776275955737
+      Boatman_idle_48f_396x372_15: -7043105812752848920
+      Boatman_idle_48f_396x372_16: -5914763148037390695
+      Boatman_idle_48f_396x372_17: -8097074106978957115
+      Boatman_idle_48f_396x372_18: 5368246103655241357
+      Boatman_idle_48f_396x372_19: 8091749820081179322
+      Boatman_idle_48f_396x372_2: 2418969998881304320
+      Boatman_idle_48f_396x372_20: -719081110529444055
+      Boatman_idle_48f_396x372_21: -6556365986038998176
+      Boatman_idle_48f_396x372_22: 6356684059030207650
+      Boatman_idle_48f_396x372_23: 8103121579983853730
+      Boatman_idle_48f_396x372_24: -8827532930668901370
+      Boatman_idle_48f_396x372_25: 6246354361537375281
+      Boatman_idle_48f_396x372_26: 298106799656642501
+      Boatman_idle_48f_396x372_27: 7172896085974598729
+      Boatman_idle_48f_396x372_28: -2380271127089883519
+      Boatman_idle_48f_396x372_29: -4621136510710885272
+      Boatman_idle_48f_396x372_3: 8552678106190859457
+      Boatman_idle_48f_396x372_30: 7952018692527123663
+      Boatman_idle_48f_396x372_31: 3478259781636275698
+      Boatman_idle_48f_396x372_32: 6092800917060741927
+      Boatman_idle_48f_396x372_33: -817974635803218678
+      Boatman_idle_48f_396x372_34: -2713006109669833938
+      Boatman_idle_48f_396x372_35: 5997225927403923580
+      Boatman_idle_48f_396x372_36: 3947257642359243132
+      Boatman_idle_48f_396x372_37: 6185825113494507775
+      Boatman_idle_48f_396x372_38: -5239159577769995123
+      Boatman_idle_48f_396x372_39: 6253141414759685968
+      Boatman_idle_48f_396x372_4: 647783179349246038
+      Boatman_idle_48f_396x372_40: -7422436717971617337
+      Boatman_idle_48f_396x372_41: 4801876701043756423
+      Boatman_idle_48f_396x372_42: -4493588512759732766
+      Boatman_idle_48f_396x372_43: 1191012041082170869
+      Boatman_idle_48f_396x372_44: 1341108726664240588
+      Boatman_idle_48f_396x372_45: 3941315471135787538
+      Boatman_idle_48f_396x372_46: 3180958195251970274
+      Boatman_idle_48f_396x372_47: -830391781407567029
+      Boatman_idle_48f_396x372_5: -8614539527289511916
+      Boatman_idle_48f_396x372_6: 1583411317485712933
+      Boatman_idle_48f_396x372_7: 3041467705787373381
+      Boatman_idle_48f_396x372_8: -4101676179931724956
+      Boatman_idle_48f_396x372_9: 6366910485508741715
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

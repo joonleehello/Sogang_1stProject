@@ -3,7 +3,7 @@ using Game.Core;
 
 namespace Game.Combat
 {
-    public enum PartKind { Dot, Ink, Paper, Spark, Ash }
+    public enum PartKind { Dot, Ink, Paper, Spark, Ash, Shard }
 
     /// <summary>
     /// Optional particle overrides. Null fields use the call's defaults. <c>grav</c> is u/s² on the

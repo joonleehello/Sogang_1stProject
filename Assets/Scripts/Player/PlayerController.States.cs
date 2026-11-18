@@ -22,6 +22,10 @@ namespace Game.Player
         /// the idle pose and whoever set this moves it (<see cref="CharacterMotor2D.Teleport"/>).
         /// </summary>
         [System.NonSerialized] public bool Held;
+        /// <summary>Not drawn at all (the death sequence: the soul flies to the shrine without its body).</summary>
+        [System.NonSerialized] public bool Hidden;
+        /// <summary>Scales walking speed (a lift ride slows the player to a careful shuffle). 1 = normal.</summary>
+        [System.NonSerialized] public float MoveScale = 1f;
 
         public void GameTick(float dt)
         {
@@ -106,7 +110,7 @@ namespace Game.Player
                     // a footstep on each of the two frames where a foot plants (0 and 5)
                     if (cur != prev && cur % 5 == 0)
                     {
-                        Sfx.Step(LevelQuery.OnPlank(Feet));
+                        if (LevelQuery.InWater(Feet)) Sfx.Wade(); else Sfx.Step(LevelQuery.OnPlank(Feet));
                         if (Rng.Value < 0.35f)
                             Fx?.Directional(Feet + new Vector2(-Facing * 0.1f, 0.04f), 2, Dust, -Facing, 0.8f, 0.9f, PartKind.Ash, new PartOpts(size: 0.03f, grav: 0.3f, max: 0.45f));
                     }
@@ -280,7 +284,7 @@ namespace Game.Player
         void RunAccel(float dt, float mult = 1f)
         {
             bool sprint = mult >= 1f && Sprinting;
-            float target = ax * (sprint ? T.sprintSpeed : T.runSpeed) * mult;
+            float target = ax * (sprint ? T.sprintSpeed : T.runSpeed) * mult * MoveScale;
             float acc = onGround ? T.accelGround : T.accelAir;
             float vx = Motor.Vx;
             // above run speed the sprint builds up gently instead of jumping straight to its top speed

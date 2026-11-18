@@ -51,6 +51,21 @@ namespace Game.UI
         public float talismanFan = 3f;
 
         public TMP_Text slots, souls;
+        [Tooltip("Gap after the last talisman before the slot names.")]
+        public float slotsGap = 18f;
+
+        [Header("Gourd and money (Hollow Knight layout)")]
+        [Tooltip("The one healing gourd; when set it replaces the row of gourds.")]
+        public HudVessel vessel;
+        [Tooltip("엽전 and the gain popup at the top right; when set the souls line in the cluster stays hidden.")]
+        public HudCoins coins;
+        [Tooltip("Ultimate emblem under the talismans: hidden until unlocked, a ring fills while it cools down.")]
+        public Image ultIcon;
+        [Tooltip("Image Type Filled, Radial 360, over the ultimate emblem.")]
+        public Image ultRing;
+        public TMP_Text ultKey;
+        [Tooltip("Gap between the last talisman and the ultimate emblem, which follows the talisman row.")]
+        public float ultGap = 22f;
 
         [Header("Top right")]
         public TMP_Text modeLabel;
@@ -74,12 +89,26 @@ namespace Game.UI
         [Tooltip("Conversations: portraits, hanji bubble, choices. F6 plays the test conversation.")]
         public DialogueBox dialogue;
 
+        [Header("Prompts and cinematics")]
+        [Tooltip("Key cap and verb over whatever F would use, and the halo on it.")]
+        public InteractPrompt prompt;
+        [Tooltip("능력 획득 card for the dash and the ultimate.")]
+        public AbilityScreen ability;
+        [Tooltip("Cinema bars for conversations, the boss entrance and scene changes.")]
+        public Letterbox letterbox;
+        [Tooltip("What was just picked up: picture, name, description.")]
+        public ItemCard itemCard;
+        [Tooltip("Fades the player cluster in and out (the bars and the cards take the screen).")]
+        public CanvasGroup clusterGroup;
+
         [Header("Debug (F1, shared with the hitbox view)")]
         public TMP_Text debugText;
 
         UiPool<Image> gourds, talismans;
         Vector2 gourd0, tal0;
-        float trail = -1, legendT;
+        float[] talPunch = new float[12];
+        int lastAmmo = -1;
+        float trail = -1, legendT, clusterFade = 1;
         bool showLegend = true;
         readonly StringBuilder sb = new();
 
@@ -120,10 +149,25 @@ namespace Game.UI
             // the pause menu and conversations take the whole screen: the health cluster and the legend step aside
             bool talking = dialogue && dialogue.IsOpen;
             bool paused = (pause && pause.IsOpen) || talking;
-            UiUtil.Show(cluster, p && !paused);
+            Letterbox.Hold("dialogue", talking);
+            if (letterbox) letterbox.Tick(dt);
+            bool carding = ability && ability.Tick(dt);
+            // conversations, cards and cinema bars take the screen: the cluster fades out of their way
+            bool clusterOn = p && !paused && !carding && Letterbox.Amount < 0.4f;
+            if (clusterGroup)
+            {
+                clusterFade = Mathf.MoveTowards(clusterFade, clusterOn ? 1f : 0f, dt * 4f);
+                clusterGroup.alpha = clusterFade;
+                UiUtil.Show(cluster, p && clusterFade > 0.001f);
+            }
+            else UiUtil.Show(cluster, clusterOn);
+            if (prompt) prompt.Tick(paused || carding || Letterbox.Any || (camp && camp.Bag != null), dt);
+            if (itemCard) itemCard.Tick(paused || carding || (camp && camp.Bag != null), dt);
             if (!p) return;
+            paused = paused || carding;
 
-            if (pause && pause.IsOpen)
+            if (carding) { }
+            else if (pause && pause.IsOpen)
             {
                 pause.Tick(dt);
                 var pick = pause.HandleInput();
@@ -150,7 +194,8 @@ namespace Game.UI
 
             string label = stage ? camp.Label : duel ? duel.Label : "";
             UiUtil.Text(modeLabel, label + (CombatDirector.ShowHitboxes ? "  [디버그]" : ""));
-            UiUtil.Show(modeLabel, !paused);
+            // the mode name is a debug aid now: the HUD itself stays pictures only
+            UiUtil.Show(modeLabel, !paused && CombatDirector.ShowHitboxes);
 
             // low-health pulse and hurt flash
             if (vignette)
@@ -234,7 +279,8 @@ namespace Game.UI
                 hpFill.color = p.Hp < p.MaxHp * lowHpFraction ? hpLowColor : hpColor;
             }
 
-            for (int i = 0; i < p.MaxPotions; i++)
+            if (vessel) vessel.Tick(p.Potions, p.MaxPotions, p.Motor ? p.Motor.Vx : 0f, GameClock.RealDt);
+            for (int i = 0; i < (vessel ? 0 : p.MaxPotions); i++)
             {
                 var g = gourds.Get(i);
                 if (!g) break;
@@ -242,23 +288,60 @@ namespace Game.UI
                 var s = i < p.Potions ? gourdFull : gourdEmpty;
                 if (g.sprite != s) g.sprite = s;
             }
-            gourds.HideFrom(Mathf.Max(0, p.MaxPotions));
+            gourds.HideFrom(vessel ? 0 : Mathf.Max(0, p.MaxPotions));
 
+            // a slip that is thrown or comes back gives a little jump
+            if (lastAmmo >= 0 && p.Ammo != lastAmmo)
+                for (int i = Mathf.Min(p.Ammo, lastAmmo); i < Mathf.Max(p.Ammo, lastAmmo) && i < talPunch.Length; i++) talPunch[i] = 1f;
+            lastAmmo = p.Ammo;
             for (int i = 0; i < p.MaxAmmo; i++)
             {
                 var g = talismans.Get(i);
                 if (!g) break;
-                g.rectTransform.anchoredPosition = tal0 + talismanStep * i + new Vector2(0, -(i % 2) * talismanFan);
+                float k = i < talPunch.Length ? talPunch[i] : 0;
+                if (i < talPunch.Length) talPunch[i] = Mathf.MoveTowards(k, 0, GameClock.RealDt * 4f);
+                float jump = Mathf.Sin(k * Mathf.PI) * 10f;
+                g.rectTransform.anchoredPosition = tal0 + talismanStep * i + new Vector2(0, -(i % 2) * talismanFan + jump);
+                g.rectTransform.localRotation = Quaternion.Euler(0, 0, ((i % 2) * 2 - 1) * 2.5f + Mathf.Sin(k * Mathf.PI * 2) * 6f);
                 var s = i < p.Ammo ? talismanFull : talismanEmpty;
                 if (g.sprite != s) g.sprite = s;
             }
             talismans.HideFrom(Mathf.Max(0, p.MaxAmmo));
+            // the ultimate emblem rides at the end of the talisman row, so more talismans push it right
+            if (ultIcon && ultIcon.transform.parent is RectTransform un && talismanTemplate)
+            {
+                var ts = talismanTemplate.rectTransform.sizeDelta;
+                int n = Mathf.Max(1, p.MaxAmmo);
+                float x = tal0.x + talismanStep.x * (n - 1) + ts.x + ultGap + un.sizeDelta.x * 0.5f;
+                un.anchoredPosition = new Vector2(x, tal0.y - ts.y * 0.5f);
+            }
+            if (vessel && slots)
+            {
+                // the slot names follow the talisman row, however long it is
+                var sp = tal0 + talismanStep * Mathf.Max(0, p.MaxAmmo - 1) + new Vector2(talismanTemplate ? talismanTemplate.rectTransform.sizeDelta.x : 0, 0);
+                slots.rectTransform.anchoredPosition = new Vector2(sp.x + slotsGap, slots.rectTransform.anchoredPosition.y);
+            }
 
             string s1, s2;
             if (stage) (s1, s2) = camp.SlotNames();
             else { s1 = Seals.ElementName(Element.Basic); s2 = p.Slot2.HasValue ? Seals.ElementName(p.Slot2.Value) : null; }
             string ult = "";
-            if (p.UltUnlocked)
+            if (ultIcon)
+            {
+                bool on = p.UltUnlocked;
+                // the emblem, its ring and all: nothing shows before the ultimate is earned
+                UiUtil.Show(ultIcon.transform.parent ? ultIcon.transform.parent.gameObject : ultIcon.gameObject, on);
+                if (on && !ultIcon.gameObject.activeSelf) ultIcon.gameObject.SetActive(true);
+                if (on)
+                {
+                    float cd = p.UltCooldownLeft, full = Mathf.Max(0.01f, PlayerTuning.I ? PlayerTuning.I.ultCooldown : 1f);
+                    bool ready = cd <= 0;
+                    ultIcon.color = ready ? Color.white : new Color(0.6f, 0.6f, 0.6f, 0.6f);
+                    if (ultRing) { ultRing.fillAmount = ready ? 1f : 1f - cd / full; ultRing.color = ready ? hpColor : new Color(hpColor.r, hpColor.g, hpColor.b, 0.45f); }
+                    if (ultKey) ultKey.text = ready ? GameInput.KeyName(Act.Ultimate) : Mathf.CeilToInt(cd).ToString();
+                }
+            }
+            else if (p.UltUnlocked)
             {
                 // the ultimate once it is unlocked: its key, then ready or the seconds left
                 float cd = p.UltCooldownLeft;
@@ -266,8 +349,15 @@ namespace Game.UI
             }
             UiUtil.Text(slots, $"I {s1}" + (!string.IsNullOrEmpty(s2) ? $"    O {s2}" : "") + ult);
 
-            UiUtil.Show(souls, stage);
-            if (stage) UiUtil.Text(souls, $"魂 {RunState.Souls}");
+            UiUtil.Show(souls, stage && !coins);
+            if (stage && !coins) UiUtil.Text(souls, $"魂 {RunState.Souls}");
+            if (coins)
+            {
+                UiUtil.Show(coins.gameObject, stage);
+                if (stage) coins.Tick(RunState.Souls, GameClock.RealDt);
+                var cg = coins.GetComponent<CanvasGroup>();
+                if (cg) cg.alpha = clusterGroup ? clusterFade : 1f;
+            }
         }
 
         void OnPause(PauseMenu.Choice c, CampaignDirector camp)

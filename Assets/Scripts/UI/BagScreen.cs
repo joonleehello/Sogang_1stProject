@@ -302,7 +302,7 @@ namespace Game.UI
             UiUtil.Text(title, TabName(tab));
             UiUtil.Show(shrineLabel, shrine);
             UiUtil.Text(shrineLabel, b.shrine == "big" ? GameText.Get("bag.shrineBig", "사당") : GameText.Get("bag.shrineSmall", "작은 사당"));
-            UiUtil.Text(souls, $"魂 {RunState.Souls}");
+            UiUtil.Text(souls, $"{UiUtil.Coin} {RunState.Souls}");
             for (int i = 0; i < tabDiscs.Length; i++)
             {
                 var d = tabDiscs[i];
@@ -561,7 +561,7 @@ namespace Game.UI
             string sub = null; Color subColor = sealSubColor;
             if (tab == "shop" && sel.cost > 0)
             {
-                sub = sel.state == "sold" ? GameText.Get("bag.alreadyOffered", "이미 바쳤습니다") : GameText.Format("bag.price", "魂 {0}", sel.cost) + (RunState.Souls < sel.cost ? GameText.Get("bag.notEnough", "  (모자람)") : "");
+                sub = sel.state == "sold" ? GameText.Get("bag.alreadyOffered", "이미 바쳤습니다") : GameText.Format("bag.price", UiUtil.Coin + " {0}", sel.cost) + (RunState.Souls < sel.cost ? GameText.Get("bag.notEnough", "  (모자람)") : "");
                 subColor = sel.state == "locked" ? costShortColor : costColor;
             }
             else if (tab == "seal" && sel.state != "locked")

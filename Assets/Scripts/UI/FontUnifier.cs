@@ -39,16 +39,13 @@ namespace Game.UI
         {
             if (!t || !t.font || t.font == serif || !t.font.name.Contains("Sans")) return;
             var old = t.fontSharedMaterial;
-            bool outline = old && old != t.font.material && old.IsKeywordEnabled(ShaderUtilities.Keyword_Outline);
+            bool outline = old && old != t.font.material && (old.IsKeywordEnabled(ShaderUtilities.Keyword_Outline) || old.IsKeywordEnabled(ShaderUtilities.Keyword_Underlay));
             Material mat = serif.material;
             if (outline && !swapped.TryGetValue(old, out mat))
             {
                 mat = new Material(serif.material) { name = old.name.Replace("Sans", "Serif") + " (runtime)" };
                 mat.shaderKeywords = serif.material.shaderKeywords;
-                mat.EnableKeyword(ShaderUtilities.Keyword_Outline);
-                if (old.HasProperty("_OutlineWidth")) mat.SetFloat("_OutlineWidth", old.GetFloat("_OutlineWidth"));
-                if (old.HasProperty(ShaderUtilities.ID_FaceDilate)) mat.SetFloat(ShaderUtilities.ID_FaceDilate, old.GetFloat(ShaderUtilities.ID_FaceDilate));
-                if (old.HasProperty("_OutlineColor")) mat.SetColor("_OutlineColor", old.GetColor("_OutlineColor"));
+                UiFonts.SoftShadow(mat);
                 swapped[old] = mat;
             }
             t.font = serif;

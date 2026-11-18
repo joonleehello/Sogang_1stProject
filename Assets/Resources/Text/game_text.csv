@@ -55,7 +55,7 @@ ending.title,봉인 완료,CampaignDirector
 ending.time,전체 시간 {0},CampaignDirector
 ending.counts,튕겨내기 {0}회 (정확 {1})    처형 {2}회    피격 {3}회,CampaignDirector
 ending.found,숨은 길 {0} / {1}    맹세 결투 {2} / 1    두루마리 {3} / 2,CampaignDirector
-ending.seals,모은 인장 {0}개    남은 魂 {1},CampaignDirector
+ending.seals,"모은 인장 {0}개    남은 엽전 <sprite=""Coin"" name=""coin"" tint=1> {1}",CampaignDirector
 ending.scrollsAll,두루마리를 모두 모아 안개 너머의 이야기를 읽었습니다.,CampaignDirector
 ending.scrollsMissing,못 찾은 두루마리가 남아 있습니다.,CampaignDirector
 # ---- 결과 화면
@@ -64,13 +64,13 @@ time.minsec,{0}분 {1:00}초,CampaignData
 mode.stage,스테이지식,CampaignDirector
 mode.duel,결투 연습,DuelDirector
 # ---- 보스
-boss.name,안개 장수 오보로,CampaignDirector.Arenas
+boss.name,안개 검객 무영,CampaignDirector.Arenas
 # ---- 맹세 결투
 oath.name,붉은 매듭의 검객,맹세 결투 상대 이름 (보스 바)
 # ---- 사당
 shrine.next1,二. 해 질 녘 돌계단,StageFlow
 shrine.next2,三. 밤의 신사,StageFlow
-shrine.next3,안개 장수 오보로,StageFlow
+shrine.next3,안개 검객 무영,StageFlow
 # ---- 스테이지
 stage.tutorial,수련터,결과 화면 제목
 stage.s1,一. 황금빛 대숲,결과 화면 제목
@@ -80,11 +80,11 @@ stage.s3,三. 밤의 신사,결과 화면 제목
 map.s1,一. 황금빛 대숲,CampaignData
 map.s2,二. 해 질 녘 돌계단 (간이판),CampaignData
 map.s3,三. 밤의 신사 (간이판),CampaignData
-map.boss,朧. 안개 장수 오보로,CampaignData
+map.boss,影. 안개 검객 무영,CampaignData
 # ---- 행낭
 bag.slotCost,칸 {0},CampaignDirector.Bag
 bag.offered,바쳤음,CampaignDirector.Bag
-bag.price,魂 {0},CampaignDirector.Bag
+bag.price,"<sprite=""Coin"" name=""coin"" tint=1> {0}",CampaignDirector.Bag
 bag.carried,몸에 지닌 것,CampaignDirector.Bag
 bag.ammoCount,{0} / {1}장,CampaignDirector.Bag
 bag.found,얻은 것,CampaignDirector.Bag
@@ -109,7 +109,7 @@ bag.offer,바치기,BagScreen
 bag.specialSet,[특수부적]로 던지는 부적입니다,BagScreen
 bag.setSpecial,[특수부적]에 걸기,BagScreen
 ui.bag.slots,인장 칸,행낭 인장 탭 머리글
-ui.bag.shopNote,혼을 바쳐 강해집니다. 바친 것은 되돌릴 수 없습니다.,행낭 공양 탭 안내
+ui.bag.shopNote,엽전을 바쳐 강해집니다. 바친 것은 되돌릴 수 없습니다.,행낭 공양 탭 안내
 ui.bag.close,닫기,행낭 닫기 버튼
 ui.bag.footer,"방향키, 마우스 고르기   ·   [메뉴] 닫기",행낭 아래 안내
 ui.bag.mapLegend,흰 점 나   노란 점 사당   붉은 원 맹세 결투,행낭 지도 탭 범례
@@ -147,27 +147,32 @@ shop.seal_slowBurn,인장 '느린 불씨',CampaignData
 scroll.scroll1,옛 두루마리 하나,CampaignData
 scroll.scroll3,옛 두루마리 둘,CampaignData
 # ---- 행낭 설명
-desc.locked,,BagScreen
-desc.perfectTwo,,행낭 설명 (인장)
-desc.chain,,행낭 설명 (인장)
-desc.longSeal,,행낭 설명 (인장)
-desc.recover,,행낭 설명 (인장)
-desc.slowBurn,,행낭 설명 (인장)
-desc.bloodPrice,,행낭 설명 (인장)
-desc.windCut,,행낭 설명 (인장)
-desc.thirdCut,,행낭 설명 (인장)
-desc.swift,,행낭 설명 (인장)
-desc.barrier,,행낭 설명 (인장)
-desc.wideParryLowHp,,행낭 설명 (인장)
-desc.slot,,행낭 설명 (공양)
-desc.heal,,행낭 설명 (공양)
-desc.ammo,,행낭 설명 (공양)
-desc.parryHeal,,행낭 설명 (공양)
-desc.seal_swift,,행낭 설명 (공양)
-desc.seal_slowBurn,,행낭 설명 (공양)
-desc.sword,,행낭 설명 (몸에 지닌 것)
-desc.gourd,,행낭 설명 (몸에 지닌 것)
-desc.pouch,,행낭 설명 (몸에 지닌 것)
-desc.shard,,행낭 설명 (몸에 지닌 것)
-desc.scroll1,,행낭 설명 (얻은 것)
-desc.scroll3,,행낭 설명 (얻은 것)
+desc.locked,아직 얻지 못한 물건입니다.,BagScreen
+desc.perfectTwo,정확한 튕겨내기가 봉인 부적을 두 장 붙입니다.,행낭 설명 (인장)
+desc.chain,적을 처형하면 가까이 있는 적들에게도 봉인 부적이 한 장씩 붙습니다.,행낭 설명 (인장)
+desc.longSeal,봉인된 적이 더 오래 움직이지 못합니다.,행낭 설명 (인장)
+desc.recover,처형할 때 부적을 두 장 돌려받습니다.,행낭 설명 (인장)
+desc.slowBurn,적에게 붙은 부적이 더 늦게 타 사라집니다.,행낭 설명 (인장)
+desc.bloodPrice,처형할 때 체력을 10 더 회복합니다.,행낭 설명 (인장)
+desc.windCut,정확한 튕겨내기가 앞으로 칼바람을 날립니다.,행낭 설명 (인장)
+desc.thirdCut,연속 베기의 마지막 일격이 세 번 벤 만큼 쌓입니다.,행낭 설명 (인장)
+desc.swift,회피와 질주를 더 빨리 다시 쓸 수 있습니다.,행낭 설명 (인장)
+desc.barrier,막는 중에 붉은 공격을 한 번 막아 냅니다. 6초마다 다시 차오릅니다.,행낭 설명 (인장)
+desc.wideParryLowHp,체력이 40% 아래로 떨어지면 튕겨내기 판정이 넓어집니다.,행낭 설명 (인장)
+desc.slot,인장을 하나 더 끼울 수 있습니다.,행낭 설명 (공양)
+desc.heal,환약 한 모금이 체력을 15 더 회복합니다.,행낭 설명 (공양)
+desc.ammo,부적을 한 장 더 지니고 다닙니다.,행낭 설명 (공양)
+desc.parryHeal,정확한 튕겨내기마다 체력을 조금 회복합니다.,행낭 설명 (공양)
+desc.seal_swift,인장 '날랜 발'을 얻습니다. 회피와 질주를 더 빨리 다시 쓸 수 있습니다.,행낭 설명 (공양)
+desc.seal_slowBurn,인장 '느린 불씨'를 얻습니다. 적에게 붙은 부적이 더 늦게 타 사라집니다.,행낭 설명 (공양)
+desc.sword,오래 함께한 칼입니다. 벨 때마다 손에 익은 무게가 느껴집니다.,행낭 설명 (몸에 지닌 것)
+desc.gourd,환약이 담긴 호리병입니다. [환약]으로 한 모금 마셔 체력을 회복합니다. 사당에서 다시 채워집니다.,행낭 설명 (몸에 지닌 것)
+desc.pouch,봉인 부적을 넣어 두는 주머니입니다. 처형하면 부적을 되찾습니다.,행낭 설명 (몸에 지닌 것)
+desc.shard,깨진 호리병 조각입니다. 세 개를 모으면 호리병이 한 모금 더 커집니다.,행낭 설명 (몸에 지닌 것)
+desc.scroll1,누군가 남긴 옛 두루마리입니다. 글씨가 반쯤 지워져 있습니다.,행낭 설명 (얻은 것)
+desc.scroll3,옛 두루마리의 나머지 조각입니다. 이어 붙이면 뜻이 조금 더 보입니다.,행낭 설명 (얻은 것)
+desc.basic,기본 봉인 부적입니다. 적에게 붙여 움직임을 묶습니다.,행낭 설명 (부적)
+desc.fire,"피해가 크고, 승려의 방패를 태워 없앱니다. 붙은 부적이 더 늦게 사라집니다.",행낭 설명 (부적)
+desc.bind,맞은 적을 잠깐 그 자리에 묶어 공격을 끊습니다.,행낭 설명 (부적)
+desc.wind,적을 꿰뚫고 날아가 줄지어 선 적에게 모두 붙습니다.,행낭 설명 (부적)
+desc.shadow,맞은 적의 등 뒤로 순간 이동합니다.,행낭 설명 (부적)

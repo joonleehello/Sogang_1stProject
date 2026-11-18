@@ -31,23 +31,33 @@ namespace Game.Stages
                     var s = Seals.ById(it.refId);
                     if (s == null) { Debug.LogWarning($"[Game] unknown seal '{it.refId}' on pickup {it.name}"); break; }
                     RunState.Owned.Add(s.id);
+                    Card(s.Icon, GameText.Get("seal." + s.id, s.name), "desc." + s.id);
                     break;
                 }
                 case PickupKind.Shard:
                     RunState.Shards++;
-                    if (RunState.Shards % 3 == 0) { RunState.Potions++; p.MaxPotions++; p.Potions = p.MaxPotions; }
+                    if (RunState.Shards % 3 == 0)
+                    {
+                        RunState.Potions++; p.MaxPotions++; p.Potions = p.MaxPotions;
+                        Card("gourd", GameText.Get("item.gourdUp", "호리병이 커졌습니다"), "desc.gourdUp", "조각이 다 모여 호리병에 한 모금이 더 들어갑니다.");
+                    }
+                    else Card("shard", GameText.Get("item.shard", "환약 조각") + $"  {RunState.Shards % 3} / 3", "desc.shard");
                     break;
                 case PickupKind.Bundle:
                     RunState.Ammo++; p.MaxAmmo++; p.Ammo = p.MaxAmmo;
+                    Card("pouch", GameText.Get("item.bundle", "부적 묶음"), "desc.ammo");
                     break;
                 case PickupKind.Scroll:
                     RunState.Scrolls.Add(it.id);
+                    Card("scroll", GameText.Get("scroll." + it.id, CampaignData.Scrolls.TryGetValue(it.id, out var sn) ? sn : it.id), "desc." + it.id);
                     break;
                 case PickupKind.Special:
                 {
                     var el = CampaignData.ParseEl(it.refId);
                     if (!RunState.Specials.Contains(el)) RunState.Specials.Add(el);
                     RunState.Special = el; p.Slot2 = el;
+                    string eid = CampaignData.ElId(el);
+                    Card("talisman_" + eid, Seals.ElementName(el), "desc." + eid);
                     break;
                 }
                 case PickupKind.Ultimate:
@@ -56,8 +66,15 @@ namespace Game.Stages
                 case PickupKind.Potion:
                     // not in the prototype: one gourd refilled
                     p.Potions = Mathf.Min(p.MaxPotions, p.Potions + 1);
+                    Card("gourd", GameText.Get("item.potion", "환약 한 모금"), "desc.potion", "호리병에 환약이 한 모금 찼습니다.");
                     break;
             }
+        }
+
+        /// <summary>The 획득 card: the item's picture, its name and its description (game_text desc.* row).</summary>
+        static void Card(string icon, string name, string descKey, string fallback = "")
+        {
+            Game.UI.ItemCard.Show(Game.UI.UiUtil.Icon(icon, false), name, GameText.Get(descKey, fallback));
         }
 
         // ------------------------------------------------------------ Combat hooks
@@ -69,12 +86,16 @@ namespace Game.Stages
                 if (!j || j.broken || hit.Contains(j)) continue;
                 if (!box.Overlaps(j.HitBox)) continue;
                 hit.Add(j); j.broken = true; RunState.Souls += j.souls;
+                // now and then a talisman tucked in the jar, when the pouch is not full
+                if (p && p.Ammo < p.MaxAmmo && Random.value < 0.3f) p.Ammo++;
                 Sfx.Shatter(); World.Shake(0.02f, 0.06f);
                 var c = j.Pos + new Vector2(0, 0.26f);
                 if (World.Fx)
                 {
-                    World.Fx.Burst(c, 16, Palette.Ink, 2.6f, PartKind.Ink, new PartOpts(size: 0.05f, grav: -7f, max: 0.6f));
-                    World.Fx.Burst(c, 14, Palette.Hex(0xfff2d0), 2.2f, PartKind.Dot, new PartOpts(size: 0.03f, grav: 1.6f, max: 0.9f));
+                    // painted clay shards thrown out and falling, a puff of dust, a few coin glints
+                    World.Fx.Burst(c, 9, Color.white, 3.4f, PartKind.Shard, new PartOpts(size: 0.06f, grav: -11f, max: 0.9f, drag: 1f));
+                    World.Fx.Burst(c, 6, new Color(0.35f, 0.3f, 0.26f, 0.5f), 1.2f, PartKind.Ink, new PartOpts(size: 0.12f, grav: 0.4f, max: 0.5f));
+                    World.Fx.Burst(c, 8, Palette.Hex(0xfff2d0), 2.2f, PartKind.Dot, new PartOpts(size: 0.03f, grav: 1.6f, max: 0.9f));
                 }
             }
             foreach (var t in thickets)

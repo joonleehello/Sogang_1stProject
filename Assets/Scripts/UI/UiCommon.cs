@@ -13,6 +13,24 @@ namespace Game.UI
     /// </summary>
     public static class UiFonts
     {
+        /// <summary>
+        /// The game's text look: no outline, a faint soft drop shadow down and to the right. Used for every
+        /// text that used to carry an outline (HUD, title, prompts), so it reads on bright art without a rim.
+        /// </summary>
+        public static void SoftShadow(Material m)
+        {
+            if (!m) return;
+            m.DisableKeyword(ShaderUtilities.Keyword_Outline);
+            if (m.HasProperty("_OutlineWidth")) m.SetFloat("_OutlineWidth", 0f);
+            if (m.HasProperty(ShaderUtilities.ID_FaceDilate)) m.SetFloat(ShaderUtilities.ID_FaceDilate, 0f);
+            m.EnableKeyword(ShaderUtilities.Keyword_Underlay);
+            if (m.HasProperty(ShaderUtilities.ID_UnderlayColor)) m.SetColor(ShaderUtilities.ID_UnderlayColor, new Color(0f, 0f, 0f, 0.55f));
+            if (m.HasProperty(ShaderUtilities.ID_UnderlayOffsetX)) m.SetFloat(ShaderUtilities.ID_UnderlayOffsetX, 0.45f);
+            if (m.HasProperty(ShaderUtilities.ID_UnderlayOffsetY)) m.SetFloat(ShaderUtilities.ID_UnderlayOffsetY, -0.55f);
+            if (m.HasProperty(ShaderUtilities.ID_UnderlayDilate)) m.SetFloat(ShaderUtilities.ID_UnderlayDilate, 0.1f);
+            if (m.HasProperty(ShaderUtilities.ID_UnderlaySoftness)) m.SetFloat(ShaderUtilities.ID_UnderlaySoftness, 0.55f);
+        }
+
         public const string SerifPath = "Fonts/Serif SDF", SansPath = "Fonts/Sans SDF";
         static TMP_FontAsset serif;
         public static TMP_FontAsset Serif => serif ? serif : serif = Load(SerifPath);
@@ -48,6 +66,9 @@ namespace Game.UI
         public static void Show(GameObject go, bool on) { if (go && go.activeSelf != on) go.SetActive(on); }
 
         public static void Text(TMP_Text t, string s) { if (t) t.text = s ?? ""; }
+
+        /// <summary>The 엽전 picture inside a TMP text (Resources/Sprite Assets/Coin, tinted with the text colour).</summary>
+        public const string Coin = "<sprite=\"Coin\" name=\"coin\" tint=1>";
 
         /// <summary>Prototype drawIcon names to IconSet ids ('tal_fire' -> talisman_fire, 'bundle' -> pouch).</summary>
         public static string IconId(string icon)

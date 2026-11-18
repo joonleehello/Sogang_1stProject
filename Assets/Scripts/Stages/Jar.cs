@@ -8,6 +8,8 @@ namespace Game.Stages
     {
         public int souls = 50;
         public SpriteRenderer body, glow;
+        [Tooltip("Colour the jar is multiplied by underground.")]
+        public Color caveTint = new(0.36f, 0.52f, 0.62f, 1f);
 
         [System.NonSerialized] public bool broken;
 
@@ -29,6 +31,12 @@ namespace Game.Stages
         {
             if (body) body.enabled = !broken;
             if (broken) { if (glow) glow.enabled = false; return; }
+            // underground the clay takes the cave's cold light, like the lift and the rest of the props there
+            if (body)
+            {
+                float k = ZoneBackdrop.CaveLight;
+                body.color = Color.Lerp(Color.white, caveTint, k);
+            }
             StageArt.Alpha(glow, Palette.Hex(0xfff2d0), 0.25f + Mathf.Sin(now * 3 + Pos.x * 100f) * 0.15f);
         }
 
