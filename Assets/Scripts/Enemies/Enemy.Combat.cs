@@ -44,7 +44,9 @@ namespace Game.Enemies
         public void AddSeal(Element el, int n = 1)
         {
             if (!Vulnerable()) return;
-            for (int i = 0; i < n && Seals.Count < Req; i++) Seals.Add(el);
+            int cap = HoldSeal ? Req - 1 : Req;
+            if (Seals.Count >= cap) { lastSealAt = World.Now; return; }
+            for (int i = 0; i < n && Seals.Count < cap; i++) Seals.Add(el);
             lastSealAt = World.Now; nextBurnAt = 0;
             Sfx.Seal();
             var p = SealPos(Seals.Count - 1);

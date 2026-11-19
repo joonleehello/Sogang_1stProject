@@ -44,6 +44,8 @@ namespace Game.Enemies
         // ---- boss and flags
         [System.NonSerialized] public int Phase, Knots = 1;
         [System.NonSerialized] public bool ShieldUp, Removed, Elite;
+        /// <summary>Talismans stop one short of sealing (tutorial partner before its seal step).</summary>
+        [System.NonSerialized] public bool HoldSeal;
         /// <summary>Fighting the player. Arena spawns start engaged; level enemies wake when the player comes near.</summary>
         [System.NonSerialized] public bool Engaged = true;
         [System.NonSerialized] public bool Dormant;

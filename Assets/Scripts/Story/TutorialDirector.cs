@@ -40,13 +40,15 @@ namespace Game.Story
         [Header("Sparring partner")]
         public int slashDamage = 4, thrustDamage = 6;
         public Vector2 partnerCooldown = new(1.1f, 1.9f);
+        [Tooltip("Seconds before a partner that died too early comes back.")]
+        public float partnerReturn = 1.5f;
 
         public Step Current => step;
 
         Step step = Step.Intro;
         bool talking, executed;
         int count, potions;
-        float lastCut;
+        float lastCut, goneAt;
         string lastState;
         Enemy dummy, partner;
         // red step: one red attack from windup to recovery, whether the player dashed in time and got hit
@@ -240,11 +242,29 @@ namespace Game.Story
             dummy.Dormant = true; dummy.Engaged = false;
         }
 
-        /// <summary>The partner cannot be cut down (only executed) and stands still while it should rest.</summary>
+        /// <summary>
+        /// The partner cannot be cut down and can only be sealed and executed in the seal step; before that
+        /// its talismans stop one short. If it is gone anyway before its execution, a fresh one walks back in.
+        /// </summary>
         void KeepPartner(Game.Player.PlayerController p)
         {
-            if (!partner) return;
-            if (partner.Removed || !partner.Alive()) { partner = null; return; }
+            if (partner && (partner.Removed || !partner.Alive())) { partner = null; goneAt = GameClock.Now; }
+            if (!partner)
+            {
+                bool needed = step is Step.Parry or Step.Red || (step == Step.Seal && !executed);
+                if (needed && !talking && !(World.Combat && World.Combat.Exec) && GameClock.Now - goneAt > partnerReturn)
+                {
+                    partner = Spawn(GameText.Get("tut.partner", "수련 상대"), partnerX, Partner(), p.Feet.x < partnerX ? -1 : 1);
+                    Arm(step == Step.Red ? "thrust" : "slash", step == Step.Red ? thrustDamage : slashDamage);
+                }
+                return;
+            }
+            partner.HoldSeal = step != Step.Seal;
+            if (partner.HoldSeal && partner.State == "sealed")
+            {
+                partner.Seals.Clear(); partner.Partial = 0;
+                partner.Set("idle"); partner.Cd = 0.4f;
+            }
             if (partner.State != "sealed" && partner.Hp < partner.MaxHp) partner.Hp = partner.MaxHp;
             bool fight = step is Step.Parry or Step.Red or Step.Seal;
             partner.Dormant = !fight;
