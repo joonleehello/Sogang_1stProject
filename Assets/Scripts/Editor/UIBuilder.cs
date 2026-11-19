@@ -741,7 +741,7 @@ namespace Game.EditorTools
             { "닫기", "ui.bag.close" },
             { "방향키, 마우스 고르기   ·   Backspace 타이틀로", "ui.bag.footer" },
             { "흰 점 나   노란 점 사당   붉은 원 맹세 결투", "ui.bag.mapLegend" },
-            { "프로토타입 (제목 미정)", "ui.title.name" },
+            { "묵령", "ui.title.name" },
             { "↑↓ 고르기 · Enter 시작 · M 소리 켜기/끄기", "ui.title.keys" },
         };
 
@@ -916,7 +916,7 @@ namespace Game.EditorTools
             // the name in blood red with a thin underline, like a logo
             var head = Node("Title", l, 0, 0, 1400, 520, TL);
             menu.titleGroup = head.gameObject.AddComponent<CanvasGroup>();
-            Txt("GameTitle", head, "프로토타입 (제목 미정)", 150, 250, 140, 0xd3283a, true, ML, stroke: 6, strokeColor: 0x120406);
+            Txt("GameTitle", head, "묵령", 150, 250, 140, 0xd3283a, true, ML, stroke: 6, strokeColor: 0x120406);
             Img("Underline", head, "white", 158, 345, 1180, 6, ML, new Color(0.83f, 0.16f, 0.23f, 0.9f));
 
             // plain menu: the chosen row is white with a red diamond and steps right

@@ -12,7 +12,7 @@ controls.arrows,방향키 + Z X C V,조작 방식 카드 제목
 title.stage,시작하기,타이틀 메뉴
 title.duel,결투 연습,타이틀 메뉴
 title.quit,게임 종료,타이틀 메뉴
-ui.title.name,프로토타입 (제목 미정),타이틀 게임 이름
+ui.title.name,묵령,타이틀 게임 이름
 ui.title.keys,↑↓ 고르기 · Enter 시작 · M 소리 켜기/끄기,타이틀 오른쪽 아래 안내
 # ---- HUD
 hud.specialCycle, ([특수부적]마다 바뀜),CampaignDirector
