@@ -131,7 +131,8 @@ namespace Game.Enemies
             if (now - lastHitAt > 0.9f) hitsInRow = 0;
             lastHitAt = now; hitsInRow++;
             int limit = IsBoss ? 4 : 3; // a full three-hit combo lands; the fourth unanswered hit is turned
-            if (hitsInRow > limit && (State == "idle" || State == "move" || State == "flinch"))
+            // an enemy with no attacks (tutorial dummy) has no counter, so it never turns the blade
+            if (hitsInRow > limit && Def.attacks.Count > 0 && (State == "idle" || State == "move" || State == "flinch"))
             {
                 hitsInRow = 0; Set("block"); blockUntil = now + 0.32f;
                 Tel("enemyBlock");

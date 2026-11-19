@@ -281,6 +281,8 @@ namespace Game.Enemies
                 case "block":
                 {
                     Face(); vx *= Mathf.Exp(-dt * 10);
+                    // nothing to counter with (tutorial dummy, a resting partner): just stand back up
+                    if (Def.attacks.Count == 0) { Set("idle"); break; }
                     var first = Def.attacks[0];
                     Anim(first.anim, first.wf.y);
                     if (now >= blockUntil)

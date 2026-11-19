@@ -10,12 +10,14 @@ namespace Game.Rendering
     /// _WaterGrabTex, then draws every renderer whose shader has a "GameWater" pass (Game/WaterBody),
     /// which refracts and mirrors that copy. Water is therefore drawn over the actors that stand in
     /// it, bending their submerged part. Tools/Game/Build Game Map Scene adds it to the PC renderer.
+    /// It asks for an intermediate colour texture: without one (WebGL renders straight to the back
+    /// buffer) there is nothing to copy and the water would not be drawn at all.
     /// </summary>
     public class WaterFeature : ScriptableRendererFeature
     {
         WaterPass pass;
 
-        public override void Create() => pass = new WaterPass { renderPassEvent = RenderPassEvent.AfterRenderingTransparents };
+        public override void Create() => pass = new WaterPass { renderPassEvent = RenderPassEvent.AfterRenderingTransparents, requiresIntermediateTexture = true };
 
         public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData data)
         {

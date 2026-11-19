@@ -426126,6 +426126,7 @@ MonoBehaviour:
   lockedUntil: {fileID: 838796922}
   autoStart: 0
   hiddenWhileLocked: 1
+  landingCover: {fileID: 1953889219}
   caveTint: {r: 0.42, g: 0.6, b: 0.68, a: 1}
 --- !u!4 &1141042105
 Transform:

@@ -39,6 +39,8 @@ namespace Game.Stages
         public bool hiddenWhileLocked = true;
         /// <summary>The lift is hidden (its arena is still to be won): no prompts, no plank.</summary>
         public bool Hidden => hiddenWhileLocked && Locked;
+        [Tooltip("A fixed plank over the top landing that covers the shaft while the lift is hidden; it goes away once the lift appears, so the moving plank is not doubled.")]
+        public GameObject landingCover;
         float vis = -1;
         Collider2D[] plankCols; Renderer[] extras;
 
@@ -51,6 +53,7 @@ namespace Game.Stages
             else vis = Mathf.MoveTowards(vis, want, Time.deltaTime / 0.6f);
             if (plankCols == null && plank) plankCols = plank.GetComponentsInChildren<Collider2D>(true);
             if (plankCols != null) foreach (var c in plankCols) if (c) c.enabled = vis > 0.5f;
+            if (landingCover) landingCover.SetActive(vis <= 0.5f);
             if (extras == null)
             {
                 var l = new System.Collections.Generic.List<Renderer>();
